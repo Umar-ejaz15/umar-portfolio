@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/Bits";
 import { ArrowDown, Scribble } from "@/components/Icons";
+import BootGate from "@/components/BootGate";
 import HeroPortrait from "@/components/HeroPortrait";
 import { HoverToy } from "@/components/Toys2";
 import { Marquee, Parallax, Scramble, Terminal } from "@/components/motion/Fx";
@@ -23,7 +24,7 @@ export default function Home() {
       {/* 1. Hero: full screen */}
       <section className="dots relative overflow-hidden border-b border-line" aria-labelledby="hero-title">
         <div className="wrap relative grid min-h-[calc(100svh-4rem)] items-center gap-6 pb-24 pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pb-20 lg:pt-6">
-          <div className="relative z-10">
+          <BootGate className="relative z-10">
             <Reveal className="flex items-center gap-3" y={12}>
               <span className="grid size-12 place-items-center rounded-xl bg-ink text-white shadow-lg" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4" /></svg>
@@ -59,8 +60,8 @@ export default function Home() {
               <HoverToy name="coffee"><Magnetic><Link href="/work" className="btn btn-line">SEE PROJECTS</Link></Magnetic></HoverToy>
               
             </Reveal>
-          </div>
-          <div className="relative h-[52vh] min-h-[360px] lg:h-[min(76svh,46rem)]">
+          </BootGate>
+          <div id="hero-portrait" className="relative h-[52vh] min-h-[360px] lg:h-[min(76svh,46rem)]">
             <HeroPortrait />
           </div>
         </div>

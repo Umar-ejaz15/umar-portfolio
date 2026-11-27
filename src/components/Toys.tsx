@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { use3D } from "./Scenes";
+import { WhenVisible } from "./Lazy";
 
 const DuckScene = dynamic(() => import("./three/Toys").then((m) => m.DuckScene), { ssr: false });
 const KeycapsScene = dynamic(() => import("./three/Toys").then((m) => m.KeycapsScene), { ssr: false });
@@ -39,7 +40,7 @@ export function Duck({ className = "h-64 w-64" }: { className?: string }) {
           </motion.p>
         )}
       </AnimatePresence>
-      <DuckScene onSqueak={() => setQ((v) => (v === null ? 0 : v + 1))} />
+      <WhenVisible><DuckScene onSqueak={() => setQ((v) => (v === null ? 0 : v + 1))} /></WhenVisible>
       <p className="sr-only">A 3D rubber duck wearing glasses. Click it for debugging advice.</p>
     </div>
   );
@@ -54,7 +55,7 @@ export function Keycaps({ labels }: { labels: string[] }) {
       </ul>
     );
   }
-  return <KeycapsScene labels={labels} reduced={s.reduced} />;
+  return <WhenVisible><KeycapsScene labels={labels} reduced={s.reduced} /></WhenVisible>;
 }
 
 export function Bug() {

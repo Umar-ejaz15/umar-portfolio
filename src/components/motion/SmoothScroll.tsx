@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { boot } from "@/lib/boot";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,7 +23,15 @@ export default function SmoothScroll() {
     const tick = (time: number) => lenis?.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+    // no scrolling while the loader is up
+    const sync = () => (boot.phase() === "done" ? lenis?.start() : lenis?.stop());
+    sync();
+    const off = boot.subscribe(() => {
+      sync();
+      if (boot.phase() === "done") ScrollTrigger.refresh();
+    });
     return () => {
+      off();
       gsap.ticker.remove(tick);
       lenis?.destroy();
       lenis = null;

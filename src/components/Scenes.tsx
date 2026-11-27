@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { WhenVisible } from "./Lazy";
 
 const HeroScene = dynamic(() => import("./three/HeroScene"), { ssr: false });
 const DevicesScene = dynamic(() => import("./three/DevicesScene"), { ssr: false });
@@ -42,25 +43,25 @@ function Still({ src, alt }: { src?: string; alt: string }) {
 export function Hero3D({ images }: { images: string[] }) {
   const s = use3D();
   if (!s.ready || !s.webgl) return <Still src={images[0]} alt="" />;
-  return <HeroScene images={images} reduced={s.reduced} />;
+  return <WhenVisible><HeroScene images={images} reduced={s.reduced} /></WhenVisible>;
 }
 
 export function Devices3D({ pairs }: { pairs: { desktop: string; mobile: string }[] }) {
   const s = use3D();
   if (!s.ready || !s.webgl) return <Still src={pairs[0]?.desktop} alt="" />;
-  return <DevicesScene pairs={pairs} reduced={s.reduced} />;
+  return <WhenVisible><DevicesScene pairs={pairs} reduced={s.reduced} /></WhenVisible>;
 }
 
 export function Trophy3D() {
   const s = use3D();
   if (!s.ready || !s.webgl) return <Still alt="" />;
-  return <TrophyScene reduced={s.reduced} />;
+  return <WhenVisible><TrophyScene reduced={s.reduced} /></WhenVisible>;
 }
 
 export function Laptop3D({ src }: { src: string }) {
   const s = use3D();
   if (!s.ready || !s.webgl) return <Still src={src} alt="" />;
-  return <LaptopScene src={src} reduced={s.reduced} />;
+  return <WhenVisible><LaptopScene src={src} reduced={s.reduced} /></WhenVisible>;
 }
 
 const JourneyScene = dynamic(() => import("./three/StoryScenes").then((m) => m.JourneyScene), { ssr: false });
@@ -69,13 +70,13 @@ const WalkScene = dynamic(() => import("./three/StoryScenes").then((m) => m.Walk
 export function Journey3D({ active }: { active: number }) {
   const s = use3D();
   if (!s.ready || !s.webgl) return null;
-  return <JourneyScene active={active} reduced={s.reduced} screen="/projects/zp-battle-zone/cover.jpg" photo="/events/agrithon-2025.jpg" />;
+  return <WhenVisible><JourneyScene active={active} reduced={s.reduced} screen="/projects/zp-battle-zone/cover.jpg" photo="/events/agrithon-2025.jpg" /></WhenVisible>;
 }
 
 export function Walk3D({ images, active, phoneAt }: { images: string[]; active: number; phoneAt: number }) {
   const s = use3D();
   if (!s.ready || !s.webgl) return null;
-  return <WalkScene images={images} active={active} phoneAt={phoneAt} reduced={s.reduced} />;
+  return <WhenVisible><WalkScene images={images} active={active} phoneAt={phoneAt} reduced={s.reduced} /></WhenVisible>;
 }
 
 const ServicesScene = dynamic(() => import("./three/StoryScenes").then((m) => m.ServicesScene), { ssr: false });
@@ -83,5 +84,5 @@ const ServicesScene = dynamic(() => import("./three/StoryScenes").then((m) => m.
 export function Services3D({ active }: { active: number }) {
   const s = use3D();
   if (!s.ready || !s.webgl) return null;
-  return <ServicesScene active={active} reduced={s.reduced} />;
+  return <WhenVisible><ServicesScene active={active} reduced={s.reduced} /></WhenVisible>;
 }

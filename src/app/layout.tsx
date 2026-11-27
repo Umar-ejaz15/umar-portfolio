@@ -4,6 +4,8 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import Loader from "@/components/Loader";
+import { preload } from "react-dom";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import { ScrollProgress } from "@/components/motion/Fx";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, JsonLd, KEYWORDS, SITE_NAME, SITE_URL, siteJsonLd } from "@/lib/seo";
@@ -28,9 +30,15 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // the hero portrait is the first thing the loader needs
+  preload("/events/profile-photo.png", { as: "image", fetchPriority: "high" });
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
+        <noscript>
+          <style>{"#boot-loader{display:none}"}</style>
+        </noscript>
+        <Loader />
         <JsonLd data={siteJsonLd()} />
         <a
           href="#main"

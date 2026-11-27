@@ -1,5 +1,8 @@
 "use client";
 
+import { WhenVisible } from "../Lazy";
+export { WhenVisible };
+
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
@@ -11,22 +14,6 @@ const StackOrbit = dynamic(() => import("../three/StackOrbit"), { ssr: false });
 const CatScene = dynamic(() => import("../three/Cat"), { ssr: false });
 
 /** Mounts its children only while near the viewport, so off-screen 3D scenes cost nothing. */
-export function WhenVisible({ children, className = "", margin = "300px" }: { children: React.ReactNode; className?: string; margin?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    if (!ref.current) return;
-    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { rootMargin: margin });
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, [margin]);
-  return (
-    <div ref={ref} className={className}>
-      {on && children}
-    </div>
-  );
-}
-
 /** Pinned while you scroll: a rocket flies the four project steps in 3D, and the copy follows along. */
 export function ScrollPipeline() {
   const s = use3D();

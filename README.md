@@ -92,3 +92,11 @@ Then refresh the preview image `public/resume/preview.png` (screenshot of the PD
 ## Deploy
 
 Push to GitHub and import the repo on Vercel. No environment variables needed.
+
+## First-load screen
+
+`src/components/Loader.tsx` covers the page on a full load. A dot robot (`three/LoaderScene.tsx`) builds up as the fonts, the hero portrait's dot cloud, the hero canvas and the code for the home page's 3D scenes load. At 100% the robot flies to `#hero-portrait` and lands on the exact pixels the hero canvas draws (same camera, pixel ratio and dot cloud from `three/cloud.ts`), then the hero takes over. The shared phase (`loading`, `morph`, `done`) lives in `src/lib/boot.ts`. Pages without the portrait get a burst exit instead. Without WebGL or with reduced motion it is a short fade, and a 14 s cap means nobody is stuck behind a slow asset.
+
+## Performance
+
+Every 3D canvas mounts only near the viewport (`components/Lazy.tsx`) and is released when it scrolls far away, so the GPU only works on what you can see.

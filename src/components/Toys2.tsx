@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { WhenVisible } from "./Lazy";
 import { use3D } from "./Scenes";
 import type { ToyName } from "./three/Toys2";
 
@@ -30,7 +31,7 @@ export function Toy({ name, lines, className = "h-72 w-72", label, camZ }: { nam
           </motion.p>
         )}
       </AnimatePresence>
-      <ToyStage name={name} kick={n} label={label} camZ={camZ} onClick={() => setN((v) => v + 1)} />
+      <WhenVisible><ToyStage name={name} kick={n} label={label} camZ={camZ} onClick={() => setN((v) => v + 1)} /></WhenVisible>
     </div>
   );
 }

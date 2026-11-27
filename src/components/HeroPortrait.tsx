@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { use3D } from "./Scenes";
+import { useBootPhase } from "@/lib/boot";
 
 const DotPortrait = dynamic(() => import("./three/DotPortrait"), { ssr: false });
 
@@ -13,6 +14,8 @@ export default function HeroPortrait() {
   const s = use3D();
   const [revealed, setRevealed] = useState(false);
   const toggle = () => setRevealed((v) => !v);
+  const phase = useBootPhase();
+  const live = phase === "done";
 
   if (s.ready && !s.webgl) {
     return (
@@ -24,9 +27,22 @@ export default function HeroPortrait() {
 
   return (
     <div className="relative h-full w-full">
-      {s.ready && <DotPortrait src="/events/profile-photo.png" revealed={revealed} onToggle={toggle} reduced={s.reduced} />}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-paper via-paper/85 to-transparent" />
-      <button
+      {/* drawn behind the loader, shown the frame the loader's robot lands */}
+      <div className="h-full w-full" style={{ opacity: live ? 1 : 0 }}>
+        {s.ready && <DotPortrait src="/events/profile-photo.png" revealed={revealed} onToggle={toggle} reduced={s.reduced} />}
+      </div>
+      <motion.div
+        aria-hidden="true"
+        initial={false}
+        animate={{ opacity: live ? 1 : 0 }}
+        transition={{ duration: 0.6 }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-paper via-paper/85 to-transparent"
+      />
+      {live && (
+      <motion.button
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ type: "spring", stiffness: 260, damping: 24, delay: 0.15 }}
         type="button"
         onClick={toggle}
         aria-pressed={revealed}
@@ -61,7 +77,8 @@ export default function HeroPortrait() {
           </span>
           {revealed ? "Click to put the dots back" : "Click to pull back the curtain"}
         </span>
-      </button>
+      </motion.button>
+      )}
     </div>
   );
 }
