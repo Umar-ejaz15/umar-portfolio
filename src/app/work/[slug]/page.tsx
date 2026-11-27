@@ -147,7 +147,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <section className="overflow-hidden bg-wash py-14 md:py-24" aria-label="Device mockup">
         <div className="wrap">
           <Parallax speed={0.08}>
-            <Image quality={90} src={`/projects/${p.slug}/mockup.png`} alt={`${p.name} on a laptop and a phone`} width={2400} height={1520} sizes="(min-width: 1024px) 66rem, 100vw" className="mx-auto h-auto w-full max-w-[66rem]" />
+            <Image quality={90} src={`/tex/projects/${p.slug}/card.webp`} alt={`${p.name} on a laptop and a phone`} width={1600} height={928} sizes="(min-width: 1024px) 66rem, 100vw" className="mx-auto h-auto w-full max-w-[66rem]" />
           </Parallax>
         </div>
       </section>

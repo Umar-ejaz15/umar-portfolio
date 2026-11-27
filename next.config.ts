@@ -1,16 +1,16 @@
 import type { NextConfig } from "next";
 
-// Static files in public/ are fingerprint-free, so cache them for a month and
+// Static files in public/ keep their names when replaced, so cache them for a day and
 // refresh quietly in the background rather than marking them immutable.
-const assetCache = [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=604800" }];
+const assetCache = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
 
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 90],
     deviceSizes: [640, 828, 1080, 1280, 1600, 1920, 2400, 2880],
-    // optimised images are reused for a month instead of being re-encoded
-    minimumCacheTTL: 2592000,
+    // optimised images are reused for a day, so a replaced screenshot shows up quickly
+    minimumCacheTTL: 86400,
   },
   experimental: {
     // import only the pieces of these libraries a page actually uses

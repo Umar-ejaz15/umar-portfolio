@@ -17,13 +17,31 @@ export default function Story({ items, visual }: { items?: StoryItem[]; visual?:
   const { scrollYProgress } = useScroll({ target: wrap, offset: ["start 60%", "end 60%"] });
   const line = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
+  // The active step is the last one whose top has passed the middle of the screen.
+  // Checked on every scroll, so a fast scroll or a jump can never skip a step
+  // (an IntersectionObserver band misses steps it jumps over, like the last one).
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(Number((e.target as HTMLElement).dataset.i))),
-      { rootMargin: "-45% 0px -45% 0px" },
-    );
-    refs.current.forEach((r) => r && io.observe(r));
-    return () => io.disconnect();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.55;
+      let a = 0;
+      refs.current.forEach((r, i) => {
+        if (r && r.getBoundingClientRect().top < line) a = i;
+      });
+      setActive(a);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (

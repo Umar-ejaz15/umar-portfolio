@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import Image from "next/image";
+import DeviceCard from "@/components/DeviceCard";
 import Link from "next/link";
 import { CtaBand, PageHead } from "@/components/Bits";
 import { archive, profile, projects } from "@/data/site";
@@ -25,15 +25,16 @@ export default function ArchivePage() {
       <section className="py-16 md:py-24">
         <div className="wrap">
           <h2 className="h2"><SplitWords text="Earlier projects" /></h2>
-          <Stagger as="ul" className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger as="ul" className="mt-10 grid gap-x-10 gap-y-14 md:grid-cols-2">
             {earlier.map((p) => (
               <StaggerItem key={p.slug}>
                 <Link href={`/work/${p.slug}`} className="group block">
-                  <div className="overflow-hidden rounded-2xl border border-line bg-wash transition-transform duration-500 group-hover:-translate-y-1">
-                    <Image quality={90} src={`/projects/${p.slug}/mockup.png`} alt={`${p.name} on a laptop and a phone`} width={1200} height={760} sizes="(min-width: 1024px) 22rem, 100vw" className="aspect-[16/10] w-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.04]" />
+                  <DeviceCard slug={p.slug} name={p.name} sizes="(min-width: 768px) 40rem, 100vw" />
+                  <div className="mt-5 flex items-baseline justify-between gap-4">
+                    <h3 className="text-2xl transition-colors group-hover:text-blue md:text-[1.7rem]">{p.name}</h3>
+                    <span className="shrink-0 font-mono text-[0.78rem] text-faint">{p.category}, {p.year}</span>
                   </div>
-                  <h3 className="mt-4 text-xl group-hover:text-blue">{p.name}</h3>
-                  <p className="font-mono text-[0.8rem] text-body">{p.tagline}, {p.year}</p>
+                  <p className="mt-1 font-mono text-[0.85rem] text-body">{p.tagline}</p>
                 </Link>
               </StaggerItem>
             ))}

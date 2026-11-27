@@ -216,7 +216,7 @@ export function WalkScene({ images, active, phoneAt, reduced }: { images: string
         <Look>
           <Devices images={images} active={active} phoneAt={phoneAt} reduced={reduced} />
         </Look>
-        <ContactShadows position={[0, -1.12, 0]} opacity={0.3} scale={9} blur={2.4} far={3} color="#1b2a55" />
+        <ContactShadows position={[0, -0.94, 0]} opacity={0.3} scale={9} blur={2.4} far={3} color="#1b2a55" />
       </Suspense>
     </Canvas>
   );
@@ -229,7 +229,7 @@ function Devices({ images, active, phoneAt, reduced }: { images: string[]; activ
   return (
     <>
       <Stage on={!isPhone} reduced={reduced}>
-        <group position={[0, -1.05, 0]} rotation-y={-0.08}>
+        <group position={[0.05, -0.87, 0]} rotation-y={-0.08}>
           <Laptop tex={laptopTex} />
         </group>
       </Stage>

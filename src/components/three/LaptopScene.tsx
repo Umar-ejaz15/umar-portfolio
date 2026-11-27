@@ -30,11 +30,11 @@ export default function LaptopScene({ src, reduced }: { src: string; reduced: bo
       <FitWidth width={4.2} z={6.6} y={1.5} />
       <Suspense fallback={null}>
         <Rig reduced={reduced}>
-          <group position={[0, -1, 0]}>
+          <group position={[0.04, -0.9, 0]}>
             <One src={src} />
           </group>
         </Rig>
-        <ContactShadows position={[0, -1.07, 0]} opacity={0.3} color="#1b2a55" scale={9} blur={2.5} far={3} />
+        <ContactShadows position={[0, -0.97, 0]} opacity={0.3} color="#1b2a55" scale={9} blur={2.5} far={3} />
       </Suspense>
     </Canvas>
   );

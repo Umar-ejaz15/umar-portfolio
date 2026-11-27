@@ -5,7 +5,7 @@ import { useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import type { Category, Project } from "@/data/site";
 import { Tilt } from "./motion/Reveal";
-import Shot from "./Shot";
+import DeviceCard from "./DeviceCard";
 
 const filters: ("All" | Category)[] = ["All", "Client work", "SaaS", "Data & AI", "Commerce"];
 
@@ -37,7 +37,7 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
         })}
       </div>
 
-      <motion.ul layout className="mt-12 grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2">
+      <motion.ul layout className="mt-12 grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2 md:gap-x-10">
         <AnimatePresence mode="popLayout">
           {shown.map((p) => (
             <motion.li
@@ -51,8 +51,8 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
               <Link href={`/work/${p.slug}`} className="group block">
-                <Tilt className="rounded-[14px]" max={4}>
-                  <Shot src={p.image} alt={`${p.name} home page`} url={p.url} sizes="(min-width: 768px) 36rem, 100vw" />
+                <Tilt className="rounded-3xl" max={4}>
+                  <DeviceCard slug={p.slug} name={p.name} sizes="(min-width: 768px) 40rem, 100vw" />
                 </Tilt>
                 <div className="mt-5 flex items-baseline justify-between gap-4">
                   <h2 className="text-2xl transition-colors group-hover:text-blue md:text-[1.7rem]">{p.name}</h2>
