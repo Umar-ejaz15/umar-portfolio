@@ -4,7 +4,7 @@ import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Float, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
-import { FitWidth, Laptop, Phone, Studio, clay, toy, useScreens } from "./parts";
+import { BrowserCard, FitWidth, Laptop, Phone, Studio, clay, toy, useScreens } from "./parts";
 import { CoffeeModel, FloppyModel, RocketModel } from "./Toys2";
 import { Cup, Medal } from "./TrophyScene";
 import { DuckModel } from "./Toys";
@@ -243,5 +243,104 @@ function Devices({ images, active, phoneAt, reduced }: { images: string[]; activ
         </Stage>
       )}
     </>
+  );
+}
+
+/* ---------------- Services: one 3D scene per service ---------------- */
+
+function ShoppingBag() {
+  const m = useMemo(() => ({ bag: clay(toy.pink), handle: clay("#0e0f14"), tag: clay(toy.yellow), box: clay(toy.blue) }), []);
+  return (
+    <group>
+      <RoundedBox args={[1.5, 1.7, 0.8]} radius={0.08} smoothness={4} material={m.bag} position={[0, 0.85, 0]} />
+      {[-0.35, 0.35].map((x) => (
+        <mesh key={x} material={m.handle} position={[x, 1.75, 0]} rotation-z={0}>
+          <torusGeometry args={[0.2, 0.035, 12, 32, Math.PI]} />
+        </mesh>
+      ))}
+      <RoundedBox args={[0.45, 0.28, 0.04]} radius={0.04} material={m.tag} position={[0.35, 1.25, 0.42]} rotation-z={-0.15} />
+      <Float speed={1.8} floatIntensity={0.6} rotationIntensity={0.6}>
+        <RoundedBox args={[0.6, 0.6, 0.6]} radius={0.07} material={m.box} position={[-1.3, 0.4, 0.6]} rotation={[0.3, 0.5, 0]} />
+      </Float>
+    </group>
+  );
+}
+
+function Gauge({ on }: { on: boolean }) {
+  const needle = useRef<THREE.Group>(null);
+  const m = useMemo(() => ({ face: clay("#ffffff"), red: clay("#ff3b5c"), yellow: clay(toy.yellow), green: clay("#28c26a"), dark: clay("#0e0f14") }), []);
+  useFrame((_, dt) => {
+    if (!needle.current) return;
+    // sweeps from slow (left) to fast (right) when the stage is shown
+    needle.current.rotation.z = THREE.MathUtils.damp(needle.current.rotation.z, on ? -1.1 : 1.3, 2.2, dt);
+  });
+  return (
+    <group>
+      <mesh material={m.face} rotation-x={Math.PI / 2}>
+        <cylinderGeometry args={[1.3, 1.3, 0.12, 64, 1, false, 0, Math.PI]} />
+      </mesh>
+      {[m.red, m.yellow, m.green].map((mat, i) => (
+        <mesh key={i} material={mat} position={[0, 0, 0.08]} rotation-z={Math.PI - (i + 1) * (Math.PI / 3)}>
+          <torusGeometry args={[1.05, 0.1, 12, 40, Math.PI / 3]} />
+        </mesh>
+      ))}
+      <group ref={needle} position={[0, 0, 0.14]}>
+        <mesh material={m.dark} position={[0, 0.45, 0]}>
+          <boxGeometry args={[0.07, 0.9, 0.05]} />
+        </mesh>
+      </group>
+      <mesh material={m.dark} position={[0, 0, 0.15]}>
+        <cylinderGeometry args={[0.1, 0.1, 0.06, 24]} />
+      </mesh>
+    </group>
+  );
+}
+
+function SaasStack() {
+  return (
+    <>
+      {[0, 1, 2].map((i) => (
+        <Float key={i} speed={1.2 + i * 0.3} floatIntensity={0.5} rotationIntensity={0.15}>
+          <group position={[-0.7 + i * 0.7, 0.9 - i * 0.55, -i * 0.5]} rotation={[0.05, 0.35 - i * 0.15, 0]} scale={1.15}>
+            <BrowserCard />
+          </group>
+        </Float>
+      ))}
+    </>
+  );
+}
+
+export function ServicesScene({ active, reduced }: { active: number; reduced: boolean }) {
+  return (
+    <Canvas dpr={[1, 1.75]} camera={{ position: [0, 1.1, 8.4], fov: 34 }} gl={{ antialias: true, alpha: true }}>
+      <Studio />
+      <FitWidth width={4.9} z={8.4} y={1.1} />
+      <Suspense fallback={null}>
+        <Look>
+          <Stage on={active === 0} reduced={reduced}>
+            <Platform screen="/projects/techeon/cover.jpg" />
+          </Stage>
+          <Stage on={active === 1} reduced={reduced}>
+            <SaasStack />
+          </Stage>
+          <Stage on={active === 2} reduced={reduced}>
+            <group position={[0.2, -1.25, 0]}>
+              <ShoppingBag />
+            </group>
+          </Stage>
+          <Stage on={active === 3} reduced={reduced}>
+            <group position={[0, -1.1, 0]}>
+              <BarChart on={active === 3} />
+            </group>
+          </Stage>
+          <Stage on={active === 4} reduced={reduced}>
+            <group position={[0, -0.6, 0]} scale={1.2}>
+              <Gauge on={active === 4} />
+            </group>
+          </Stage>
+        </Look>
+        <ContactShadows position={[0, -1.3, 0]} opacity={0.3} scale={8} blur={2.4} far={3} color="#1b2a55" />
+      </Suspense>
+    </Canvas>
   );
 }

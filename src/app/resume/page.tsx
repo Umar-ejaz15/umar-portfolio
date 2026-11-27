@@ -3,6 +3,7 @@ import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { Magnetic, Reveal, SplitWords } from "@/components/motion/Reveal";
 import { profile, resumeUrl } from "@/data/site";
+import { Toy } from "@/components/Toys2";
 
 export const metadata: Metadata = pageMeta({ title: "Résumé (One-Page PDF)", description: "Download the one-page, ATS-friendly résumé of Umer Ejaz, full-stack developer (Next.js, MERN) in Multan, Pakistan.", path: "/resume" });
 
@@ -24,7 +25,8 @@ export default function ResumePage() {
               <Magnetic><a href={resumeUrl} download className="btn btn-blue">DOWNLOAD PDF</a></Magnetic>
               <Magnetic><a href={resumeUrl} target="_blank" rel="noreferrer" className="btn btn-line">OPEN IN NEW TAB</a></Magnetic>
             </div>
-            <p className="mt-8 font-mono text-[0.85rem] text-body">
+            <Toy name="paper" className="mt-6 h-64 w-64" lines={["Stamped: ATS-friendly.", "One page. Promise.", "Parsed cleanly by robots."]} />
+            <p className="mt-4 font-mono text-[0.85rem] text-body">
               Prefer to talk? <a href={`mailto:${profile.email}`} className="mlink">{profile.email}</a>
             </p>
           </Reveal>

@@ -77,3 +77,11 @@ export function Walk3D({ images, active, phoneAt }: { images: string[]; active: 
   if (!s.ready || !s.webgl) return null;
   return <WalkScene images={images} active={active} phoneAt={phoneAt} reduced={s.reduced} />;
 }
+
+const ServicesScene = dynamic(() => import("./three/StoryScenes").then((m) => m.ServicesScene), { ssr: false });
+
+export function Services3D({ active }: { active: number }) {
+  const s = use3D();
+  if (!s.ready || !s.webgl) return null;
+  return <ServicesScene active={active} reduced={s.reduced} />;
+}

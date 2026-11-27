@@ -9,6 +9,7 @@ import { GitHubIcon, LinkedInIcon } from "./Icons";
 const items = [
   { href: "/about", label: "About" },
   { href: "/work", label: "Projects" },
+  { href: "/services", label: "Services" },
   { href: "/wins", label: "Wins" },
   { href: "/archive", label: "Archive" },
   { href: "/contact", label: "Contact" },
@@ -27,7 +28,7 @@ export default function Nav() {
           Hi, I&apos;m Umer
         </Link>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
           {items.map((i) => (
             <li key={i.href}>
               <Link
@@ -50,7 +51,7 @@ export default function Nav() {
           </a>
           <button
             type="button"
-            className="ml-1 grid size-9 place-items-center rounded-full border border-line md:hidden"
+            className="ml-1 grid size-9 place-items-center rounded-full border border-line lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -63,7 +64,7 @@ export default function Nav() {
         </div>
       </nav>
       {open && (
-        <ul id="mobile-menu" className="wrap grid gap-1 pb-4 md:hidden">
+        <ul id="mobile-menu" className="wrap grid gap-1 pb-4 lg:hidden">
           {items.map((i) => (
             <li key={i.href}>
               <Link href={i.href} onClick={() => setOpen(false)} aria-current={isOn(i.href) ? "page" : undefined} className={`block rounded-md px-3 py-2.5 font-mono text-sm ${isOn(i.href) ? "bg-wash text-blue" : ""}`}>

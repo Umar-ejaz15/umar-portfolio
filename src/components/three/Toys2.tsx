@@ -237,13 +237,97 @@ export function CoffeeModel({ kick = 0 }: { kick?: number }) {
   );
 }
 
+/* ---------------- Résumé sheet: click to stamp it ---------------- */
+
+function sheetTex() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 660;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#ffffff";
+  g.fillRect(0, 0, 512, 660);
+  const family = getComputedStyle(document.body).getPropertyValue("--font-geist-sans").trim() || "sans-serif";
+  g.fillStyle = "#0e0f14";
+  g.font = `700 40px ${family}`;
+  g.fillText("Umer Ejaz", 40, 72);
+  g.fillStyle = "#545b6a";
+  g.font = `400 20px ${family}`;
+  g.fillText("Full-Stack Developer (Next.js, MERN)", 40, 104);
+  let y = 140;
+  for (const sec of ["EXPERIENCE", "PROJECTS", "ACHIEVEMENTS", "EDUCATION"]) {
+    g.fillStyle = "#1463ff";
+    g.font = `700 18px ${family}`;
+    g.fillText(sec, 40, y + 22);
+    g.fillStyle = "#0e0f14";
+    g.fillRect(40, y + 30, 432, 2);
+    g.fillStyle = "#cfd4de";
+    for (let k = 0; k < 4; k++) g.fillRect(40, y + 46 + k * 18, 432 - (k % 3) * 70, 8);
+    y += 124;
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+
+function stampTex() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const g = c.getContext("2d")!;
+  g.strokeStyle = "#28c26a";
+  g.lineWidth = 14;
+  g.beginPath();
+  g.arc(128, 128, 104, 0, Math.PI * 2);
+  g.stroke();
+  g.fillStyle = "#28c26a";
+  g.font = "800 64px sans-serif";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText("ATS ✓", 128, 132);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+export function PaperModel({ kick = 0 }: { kick?: number }) {
+  const g = useRef<THREE.Group>(null);
+  const stamp = useRef<THREE.Mesh>(null);
+  const since = useKick(kick);
+  const m = useMemo(() => ({ top: new THREE.MeshStandardMaterial({ map: sheetTex(), roughness: 0.8 }), under: clay("#eef1f6"), stamp: new THREE.MeshBasicMaterial({ map: stampTex(), transparent: true, opacity: 0, depthWrite: false }) }), []);
+  useFrame((s, dt) => {
+    if (!g.current || !stamp.current) return;
+    const t = since(s.clock.elapsedTime);
+    const stamped = t < 100 && kick > 0;
+    // a quick press, then the stamp stays
+    const press = t < 0.35 ? Math.sin((t / 0.35) * Math.PI) * 0.08 : 0;
+    g.current.position.y = -press;
+    (stamp.current.material as THREE.MeshBasicMaterial).opacity = stamped ? Math.min(1, t * 5) : 0;
+    stamp.current.scale.setScalar(stamped ? 1 + Math.max(0, 0.4 - t) : 1);
+    g.current.rotation.y = THREE.MathUtils.damp(g.current.rotation.y, -0.3 + s.pointer.x * 0.35, 3, dt);
+    g.current.rotation.x = THREE.MathUtils.damp(g.current.rotation.x, -0.15 - s.pointer.y * 0.15, 3, dt);
+  });
+  return (
+    <group ref={g}>
+      {[2, 1].map((k) => (
+        <RoundedBox key={k} args={[1.55, 2, 0.02]} radius={0.01} material={m.under} position={[k * 0.06, -k * 0.05, -k * 0.05]} rotation-z={k * 0.04} />
+      ))}
+      <mesh material={m.top}>
+        <boxGeometry args={[1.55, 2, 0.02]} />
+      </mesh>
+      <mesh ref={stamp} material={m.stamp} position={[0.38, -0.55, 0.02]} rotation-z={-0.25}>
+        <planeGeometry args={[0.7, 0.7]} />
+      </mesh>
+    </group>
+  );
+}
+
 /* ---------------- Generic stage for a clickable toy ---------------- */
 
-export type ToyName = "rocket" | "plane" | "floppy" | "coffee";
+export type ToyName = "rocket" | "plane" | "floppy" | "coffee" | "paper";
 
 export function ToyStage({ name, kick, onClick, label, camZ = 4.2 }: { name: ToyName; kick: number; onClick?: () => void; label?: string; camZ?: number }) {
   const model =
-    name === "rocket" ? <RocketModel kick={kick} /> : name === "plane" ? <PlaneModel kick={kick} /> : name === "floppy" ? <FloppyModel kick={kick} label={label} /> : <CoffeeModel kick={kick} />;
+    name === "rocket" ? <RocketModel kick={kick} /> : name === "plane" ? <PlaneModel kick={kick} /> : name === "floppy" ? <FloppyModel kick={kick} label={label} /> : name === "paper" ? <PaperModel kick={kick} /> : <CoffeeModel kick={kick} />;
   const y = name === "coffee" ? -0.95 : name === "rocket" ? 0.3 : 0;
   const scale = name === "coffee" ? 1.15 : name === "rocket" ? 1.05 : name === "plane" ? 1.35 : 1;
   const tilt: [number, number, number] = name === "plane" ? [0.55, 0, -0.15] : [0, 0, 0];

@@ -3,7 +3,8 @@ import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { CtaBand } from "@/components/Bits";
 import { Check, Scribble } from "@/components/Icons";
-import { Duck, Keycaps } from "@/components/Toys";
+import { Keycaps } from "@/components/Toys";
+import { OfficeCat } from "@/components/sections/FunSections";
 import { Parallax } from "@/components/motion/Fx";
 import { Magnetic, Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { JourneyStory } from "@/components/sections/StoryBlocks";
@@ -146,7 +147,7 @@ export default function AboutPage() {
             </Reveal>
           </div>
           <Parallax speed={0.1}>
-            <Duck className="mx-auto h-72 w-72" />
+            <OfficeCat className="mx-auto h-72 w-72" />
           </Parallax>
         </div>
       </section>

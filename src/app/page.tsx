@@ -2,19 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/Bits";
 import { ArrowDown, Scribble } from "@/components/Icons";
-import { Hero3D } from "@/components/Scenes";
+import HeroPortrait from "@/components/HeroPortrait";
 import { HoverToy } from "@/components/Toys2";
 import { Marquee, Parallax, Scramble, Terminal } from "@/components/motion/Fx";
 import { CountUp, Magnetic, Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import DebugCorner from "@/components/sections/DebugCorner";
+import { ScrollPipeline, StackGlobe } from "@/components/sections/FunSections";
 import HorizontalWork from "@/components/sections/HorizontalWork";
 import { JourneyStory } from "@/components/sections/StoryBlocks";
-import { numbers, process, projects, resumeUrl, stackFlat, wins } from "@/data/site";
+import { numbers, projects, stackFlat, wins } from "@/data/site";
 
 export default function Home() {
   const featured = projects.filter((p) => p.featured);
   const bySlug = (s: string) => featured.find((p) => p.slug === s)!;
-  const screens = ["zp-battle-zone", "noor-ul-quran", "slidy", "mnsuam-research-portal", "commenty"].map((s) => bySlug(s).image);
   const picks = ["zp-battle-zone", "mnsuam-research-portal", "slidy", "noor-ul-quran"].map(bySlug);
   const firsts = wins.filter((w) => w.highlight);
 
@@ -25,7 +25,9 @@ export default function Home() {
         <div className="wrap relative grid min-h-[calc(100svh-4rem)] items-center gap-6 pb-24 pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pb-20 lg:pt-6">
           <div className="relative z-10">
             <Reveal className="flex items-center gap-3" y={12}>
-              <Image src="/events/profile-photo.png" alt="Umer Ejaz" width={160} height={160} quality={90} className="size-14 rounded-full border-[3px] border-white object-cover shadow-lg" priority />
+              <span className="grid size-12 place-items-center rounded-xl bg-ink text-white shadow-lg" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4" /></svg>
+              </span>
               <div className="font-mono text-[0.85rem] leading-tight">
                 <p className="font-semibold">Umer Ejaz</p>
                 <p className="flex items-center gap-1.5 text-body">
@@ -58,8 +60,8 @@ export default function Home() {
               
             </Reveal>
           </div>
-          <div className="relative h-[42vh] min-h-[320px] lg:h-[min(70svh,44rem)]" aria-hidden="true">
-            <Hero3D images={screens} />
+          <div className="relative h-[52vh] min-h-[360px] lg:h-[min(76svh,46rem)]">
+            <HeroPortrait />
           </div>
         </div>
         <a href="#story" className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 font-mono text-[0.7rem] text-body hover:text-blue">
@@ -93,7 +95,7 @@ export default function Home() {
         <div className="wrap">
           <div className="mb-12 grid gap-6 md:grid-cols-[1.2fr_1fr] md:items-end">
             <h2 id="play-title" className="h2"><SplitWords text="Take a break. Fix a bug." /></h2>
-            <Reveal><p className="copy md:justify-self-end">Half of this job is finding bugs, the other half is explaining them to a rubber duck. Try both. The bugs get faster.</p></Reveal>
+            <Reveal><p className="copy md:justify-self-end">Half of this job is finding bugs, the other half is explaining them to a rubber duck. The cat is just here for the warm laptop. Try all three. The bugs get faster.</p></Reveal>
           </div>
           <Reveal y={40}><DebugCorner /></Reveal>
         </div>
@@ -168,7 +170,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. A taste of the work */}
+      {/* 7. The stack, in 3D */}
+      <section className="overflow-hidden border-t border-line py-24 md:py-32" aria-labelledby="stack-title">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-[1fr_1.3fr]">
+          <div>
+            <p className="font-mono text-[0.85rem] text-body">The toolbox</p>
+            <h2 id="stack-title" className="h2 mt-3"><SplitWords text="18 tools, one globe." /></h2>
+            <Reveal>
+              <p className="copy mt-6">
+                Everything I build with, as real 3D logos. Drag the globe to spin it, hover a logo to see its name, click one to flip it. It also turns as
+                you scroll.
+              </p>
+              <Link href="/uses" className="mlink mt-7 inline-block">What I use each one for</Link>
+            </Reveal>
+          </div>
+          <StackGlobe />
+        </div>
+      </section>
+
+      {/* 8. A taste of the work */}
       <HorizontalWork
         projects={picks}
         heading={
@@ -179,30 +199,8 @@ export default function Home() {
         }
       />
 
-      {/* 8. Process */}
-      <section className="py-24 md:py-36" aria-labelledby="proc-title">
-        <div className="wrap">
-          <div className="grid gap-6 md:grid-cols-[1fr_1fr] md:items-end">
-            <h2 id="proc-title" className="h2"><SplitWords text="How a project runs" /></h2>
-            <Reveal><p className="copy md:justify-self-end">Four steps, the same every time, whether it&apos;s a landing page or a SaaS product.</p></Reveal>
-          </div>
-          <Stagger as="ol" className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {process.map((p, i) => (
-              <StaggerItem key={p.step} className="group bg-white p-8 transition-colors duration-300 hover:bg-wash">
-                <span className="grid size-11 place-items-center rounded-full border-[1.5px] border-ink font-mono text-sm font-semibold transition-colors duration-300 group-hover:border-blue group-hover:bg-blue group-hover:text-white">
-                  {i + 1}
-                </span>
-                <h3 className="mt-8 text-2xl">{p.step}</h3>
-                <p className="mt-3 font-mono text-[0.85rem] leading-relaxed text-body">{p.body}</p>
-              </StaggerItem>
-            ))}
-          </Stagger>
-          <Reveal className="mt-12 flex flex-wrap items-center gap-4">
-            <HoverToy name="floppy"><a href={resumeUrl} download className="btn btn-line">DOWNLOAD RÉSUMÉ (PDF)</a></HoverToy>
-            <Link href="/services" className="mlink">What I can build for you</Link>
-          </Reveal>
-        </div>
-      </section>
+      {/* 9. Process, as a scroll-driven 3D flight */}
+      <ScrollPipeline />
 
       <CtaBand />
     </>

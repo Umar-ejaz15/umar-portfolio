@@ -6,6 +6,7 @@ import { Check } from "@/components/Icons";
 import { HoverToy, Toy } from "@/components/Toys2";
 import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { process, profile } from "@/data/site";
+import { ServicesStory } from "@/components/sections/StoryBlocks";
 
 export const metadata: Metadata = pageMeta({ title: "Web Development Services", description: "Next.js websites, SaaS products, online stores, dashboards and speed and SEO audits by Umer Ejaz, each backed by a live project.", path: "/services" });
 
@@ -57,7 +58,18 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
+      <section className="py-20 md:py-32" aria-labelledby="tour">
+        <div className="wrap">
+          <div className="mb-14 max-w-3xl md:mb-20">
+            <p className="font-mono text-[0.85rem] text-body">Scroll through them</p>
+            <h2 id="tour" className="mt-3 text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.95]"><SplitWords text="Five ways I can help" /></h2>
+          </div>
+          <ServicesStory items={services.map((sv, i) => ({ year: `Service ${i + 1} of ${services.length}`, title: sv.title, body: `${sv.body} ${sv.points.join(". ")}.`, image: `/projects/${sv.proof.slug}/cover.jpg` }))} />
+        </div>
+      </section>
+
+      <section className="border-t border-line py-20 md:py-28" aria-labelledby="detail">
+        <div className="wrap mb-10"><h2 id="detail" className="h2"><SplitWords text="Each one, with proof" /></h2></div>
         <Stagger as="ol" className="wrap space-y-6">
           {services.map((s) => (
             <StaggerItem key={s.title} className="group grid gap-6 rounded-3xl border border-line bg-white p-7 transition-colors duration-300 hover:border-blue/40 hover:bg-wash md:grid-cols-[1.2fr_1fr_auto] md:items-center md:p-10">
