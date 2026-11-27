@@ -99,4 +99,8 @@ Push to GitHub and import the repo on Vercel. No environment variables needed.
 
 ## Performance
 
-Every 3D canvas mounts only near the viewport (`components/Lazy.tsx`) and is released when it scrolls far away, so the GPU only works on what you can see.
+- **3D textures** come from light WebP copies in `public/tex` (23 MB of screenshots become 4.6 MB). `npm run textures` makes them, and it also runs before every build.
+- **Every 3D canvas** mounts one screen before it scrolls into view and is released when far away (`components/Lazy.tsx`).
+- **No physics engine:** the keycaps use a few lines of hand-written physics instead of Rapier, which saved about 800 KB of compressed JavaScript on About and every project page.
+- **Caching:** images and textures in `public/` are cached for a month (`next.config.ts`).
+- **Budgets:** `npm run build && npm run audit:speed` checks chunk sizes, textures and raw image use, and fails when a budget breaks. The project skill `.claude/skills/speed-audit` explains the rules.

@@ -31,7 +31,7 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // the hero portrait is the first thing the loader needs
-  preload("/events/profile-photo.png", { as: "image", fetchPriority: "high" });
+  preload("/tex/events/profile-photo.webp", { as: "image", fetchPriority: "high" });
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>

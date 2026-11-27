@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { WhenVisible } from "./Lazy";
+import { tex } from "@/lib/tex";
 
 const HeroScene = dynamic(() => import("./three/HeroScene"), { ssr: false });
 const DevicesScene = dynamic(() => import("./three/DevicesScene"), { ssr: false });
@@ -35,7 +36,7 @@ function Still({ src, alt }: { src?: string; alt: string }) {
   return (
     <div className="grid h-full w-full place-items-center p-6">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} className="win max-h-full w-auto max-w-full" />
+      <img src={tex(src)} alt={alt} loading="lazy" decoding="async" className="win max-h-full w-auto max-w-full" />
     </div>
   );
 }

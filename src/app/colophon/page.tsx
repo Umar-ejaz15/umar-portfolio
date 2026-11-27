@@ -6,13 +6,13 @@ import { Terminal } from "@/components/motion/Fx";
 import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { profile } from "@/data/site";
 
-export const metadata: Metadata = pageMeta({ title: "How This Site Was Built", description: "The tech behind this portfolio: Next.js 16, React Three Fiber, Rapier physics, GSAP ScrollTrigger, Lenis and Motion.", path: "/colophon" });
+export const metadata: Metadata = pageMeta({ title: "How This Site Was Built", description: "The tech behind this portfolio: Next.js 16, React Three Fiber, GSAP ScrollTrigger, Lenis and Motion.", path: "/colophon" });
 
 const parts = [
   ["Framework", "Next.js 16 with the App Router, every page statically generated."],
   ["Styling", "Tailwind CSS v4. Geist Sans for headlines, Geist Mono for body text."],
   ["3D", "React Three Fiber and drei. Every model (laptop, duck, rocket, floppy, keycaps) is built from code, no downloaded model files."],
-  ["Physics", "Rapier, for the keycaps you can throw."],
+  ["Physics", "A few lines of hand-written physics for the keycaps you can flick. No 2 MB engine."],
   ["Scrolling", "Lenis smooth scroll synced with GSAP ScrollTrigger for the pinned project row and parallax."],
   ["Motion", "Motion (Framer Motion) for headline reveals, staggered lists, magnetic buttons and page transitions."],
   ["Screenshots", "Captured from each live site at 2× in a headless browser, so they stay sharp on retina screens."],

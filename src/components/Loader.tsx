@@ -7,7 +7,7 @@ import type { MorphTarget } from "./three/LoaderScene";
 
 const LoaderScene = dynamic(() => import("./three/LoaderScene"), { ssr: false });
 
-const PHOTO = "/events/profile-photo.png";
+const PHOTO = "/tex/events/profile-photo.webp";
 const MIN_MS = 1400; // long enough to see the robot, short enough not to annoy
 const MAX_MS = 14000; // never trap anyone behind a slow asset
 

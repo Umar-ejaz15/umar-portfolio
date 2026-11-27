@@ -79,6 +79,7 @@ export default function Gallery({ items, host }: { items: Item[]; host: string }
               alt={items[open].alt}
               width={items[open].kind === "mobile" ? 1170 : 2400}
               height={items[open].kind === "mobile" ? 2532 : 1500}
+              sizes="94vw"
               className="block max-h-[84vh] w-auto rounded-xl"
             />
             <figcaption className="mt-3 flex items-center justify-between gap-4 font-mono text-[0.8rem] text-white">

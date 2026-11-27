@@ -7,7 +7,7 @@ import { use3D } from "./Scenes";
 import { WhenVisible } from "./Lazy";
 
 const DuckScene = dynamic(() => import("./three/Toys").then((m) => m.DuckScene), { ssr: false });
-const KeycapsScene = dynamic(() => import("./three/Toys").then((m) => m.KeycapsScene), { ssr: false });
+const KeycapsScene = dynamic(() => import("./three/Keycaps").then((m) => m.KeycapsScene), { ssr: false });
 const BugScene = dynamic(() => import("./three/Toys").then((m) => m.BugScene), { ssr: false });
 
 const quotes = [

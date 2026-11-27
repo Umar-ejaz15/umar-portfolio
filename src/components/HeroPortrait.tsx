@@ -29,7 +29,7 @@ export default function HeroPortrait() {
     <div className="relative h-full w-full">
       {/* drawn behind the loader, shown the frame the loader's robot lands */}
       <div className="h-full w-full" style={{ opacity: live ? 1 : 0 }}>
-        {s.ready && <DotPortrait src="/events/profile-photo.png" revealed={revealed} onToggle={toggle} reduced={s.reduced} />}
+        {s.ready && <DotPortrait src="/tex/events/profile-photo.webp" revealed={revealed} onToggle={toggle} reduced={s.reduced} />}
       </div>
       <motion.div
         aria-hidden="true"

@@ -4,6 +4,8 @@ import { useMemo } from "react";
 import { Environment, Lightformer, RoundedBox, useTexture } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { tex } from "@/lib/tex";
+export { tex };
 
 export const toy = {
   blue: "#1463ff",
@@ -42,7 +44,7 @@ const bezel = new THREE.MeshStandardMaterial({ color: "#0b0d12", roughness: 0.4 
 
 /** Loads screenshots once so switching screens never suspends the scene. */
 export function useScreens(images: string[]) {
-  const t = useTexture(images);
+  const t = useTexture(images.map(tex));
   return Array.isArray(t) ? t : [t];
 }
 
