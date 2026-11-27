@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { CtaBand } from "@/components/Bits";
 import { Keycaps } from "@/components/Toys";
 import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 
-export const metadata: Metadata = {
-  title: "Uses",
-  description: "The languages, frameworks, tools and services Umer Ejaz uses to build websites and apps.",
-};
+export const metadata: Metadata = pageMeta({ title: "Tools & Stack I Use", description: "The languages, frameworks and tools Umer Ejaz uses: Next.js, React, TypeScript, Node.js, PostgreSQL, MongoDB, Prisma and Vercel.", path: "/uses" });
 
 const groups = [
   { title: "Building the front end", items: [["Next.js", "My default for every site and app: fast pages, good SEO"], ["React", "Components and interactivity"], ["TypeScript", "On every new project"], ["Tailwind CSS", "Styling that stays consistent"], ["GSAP & Motion", "Scroll and interface animation"], ["Three.js / R3F", "The 3D on this site"]] },

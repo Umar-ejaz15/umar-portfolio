@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { Environment, Lightformer, RoundedBox, useTexture } from "@react-three/drei";
+import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 export const toy = {
@@ -54,8 +55,10 @@ function useCropped(base: THREE.Texture, aspect: number) {
     const img = base.image as { width: number; height: number } | undefined;
     const ia = img ? img.width / img.height : 2;
     if (ia > aspect) {
-      t.repeat.set(aspect / ia, 1);
-      t.offset.set(0, 0);
+      // wider than the screen: crop both sides equally so the page stays centred
+      const r = aspect / ia;
+      t.repeat.set(r, 1);
+      t.offset.set((1 - r) / 2, 0);
     } else {
       const r = ia / aspect;
       t.repeat.set(1, r);
@@ -172,4 +175,22 @@ export function BrowserCard() {
       <RoundedBox args={[0.62, 0.08, 0.05]} radius={0.03} material={grey} position={[0.22, -0.2, 0.05]} />
     </group>
   );
+}
+
+/**
+ * Keeps a scene of the given width (in world units) fully in view and centred,
+ * pulling the camera back on narrow canvases (phones) instead of clipping the sides.
+ */
+export function FitWidth({ width, z, y = 0, lookY = 0 }: { width: number; z: number; y?: number; lookY?: number }) {
+  const { camera, size } = useThree();
+  const cam = camera as import("three").PerspectiveCamera;
+  const aspect = size.width / size.height;
+  const vfov = (cam.fov * Math.PI) / 180;
+  const hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspect);
+  const needed = width / 2 / Math.tan(hfov / 2);
+  const dist = Math.max(z, needed);
+  cam.position.set(0, y * (dist / z), dist);
+  cam.lookAt(0, lookY, 0);
+  cam.updateProjectionMatrix();
+  return null;
 }

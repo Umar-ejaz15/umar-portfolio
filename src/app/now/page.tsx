@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CtaBand } from "@/components/Bits";
 import { Toy } from "@/components/Toys2";
 import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 
-export const metadata: Metadata = {
-  title: "Now",
-  description: "What Umer Ejaz is working on right now.",
-};
+export const metadata: Metadata = pageMeta({ title: "What I’m Doing Now", description: "What Umer Ejaz is working on right now: VieroMind, TechEon Partners, the Data Science Society and freelance Next.js projects.", path: "/now" });
 
 const now = [
   { where: "VieroMind", what: "Founding Engineer on the backend: APIs, auth and the database behind a mental-wellbeing product.", link: "/work/moodflow" },

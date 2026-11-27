@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CtaBand } from "@/components/Bits";
 import { Check } from "@/components/Icons";
@@ -6,10 +7,7 @@ import { HoverToy, Toy } from "@/components/Toys2";
 import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { process, profile } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: "Websites, SaaS products, online stores and speed and SEO audits, built by Umer Ejaz with Next.js.",
-};
+export const metadata: Metadata = pageMeta({ title: "Web Development Services", description: "Next.js websites, SaaS products, online stores, dashboards and speed and SEO audits by Umer Ejaz, each backed by a live project.", path: "/services" });
 
 const services = [
   {

@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { Magnetic, Reveal, SplitWords } from "@/components/motion/Reveal";
 import { profile, resumeUrl } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Résumé",
-  description: "One-page résumé of Umer Ejaz, full-stack developer (Next.js, MERN). Download as PDF.",
-};
+export const metadata: Metadata = pageMeta({ title: "Résumé (One-Page PDF)", description: "Download the one-page, ATS-friendly résumé of Umer Ejaz, full-stack developer (Next.js, MERN) in Multan, Pakistan.", path: "/resume" });
 
 export default function ResumePage() {
   return (

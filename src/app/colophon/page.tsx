@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { CtaBand } from "@/components/Bits";
 import { Toy } from "@/components/Toys2";
 import { Terminal } from "@/components/motion/Fx";
 import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { profile } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Colophon",
-  description: "How this portfolio was built: Next.js, Three.js, GSAP, Lenis and Motion.",
-};
+export const metadata: Metadata = pageMeta({ title: "How This Site Was Built", description: "The tech behind this portfolio: Next.js 16, React Three Fiber, Rapier physics, GSAP ScrollTrigger, Lenis and Motion.", path: "/colophon" });
 
 const parts = [
   ["Framework", "Next.js 16 with the App Router, every page statically generated."],

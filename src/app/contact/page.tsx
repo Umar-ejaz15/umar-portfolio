@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { GitHubIcon, LinkedInIcon, Scribble } from "@/components/Icons";
 import { profile, resumeUrl } from "@/data/site";
 import { Toy, HoverToy } from "@/components/Toys2";
 import { Magnetic, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Hire Umer Ejaz for a Next.js website, web app or a speed and SEO audit.",
-};
+export const metadata: Metadata = pageMeta({ title: "Contact & Hire", description: "Hire Umer Ejaz for a Next.js website, SaaS product, online store, or a free speed and SEO audit. Reply via LinkedIn or email.", path: "/contact" });
 
 const services = [
   ["Business websites and landing pages", "Fast on mobile, set up for search from day one."],

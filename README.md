@@ -82,6 +82,13 @@ Then refresh the preview image `public/resume/preview.png` (screenshot of the PD
 2. Add the project to `projects` in `src/data/site.ts`.
 3. Add its extra images to `src/data/gallery.ts`.
 
+## SEO
+
+- Set `NEXT_PUBLIC_SITE_URL` to your real domain in Vercel (Settings → Environment Variables), e.g. `https://umerejaz.dev`. Canonical URLs, the sitemap and share images all use it.
+- Built in: per-page titles/descriptions/canonicals (`src/lib/seo.tsx`), `/sitemap.xml`, `/robots.txt`, web manifest, Person + WebSite + project JSON-LD, and generated share images for the site and every project.
+- After deploying, add the site to Google Search Console and submit `/sitemap.xml`.
+- Project skill: `.claude/skills/seo/SKILL.md` (checklist for new pages and audits).
+
 ## Deploy
 
 Push to GitHub and import the repo on Vercel. No environment variables needed.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { CtaBand } from "@/components/Bits";
 import { Scribble } from "@/components/Icons";
@@ -7,10 +8,7 @@ import { Parallax } from "@/components/motion/Fx";
 import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { glucoAgri, wins } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Wins",
-  description: "Competitions and hackathons: AgriThon 2025, Venture Spark, Entrevista 2026, DataFest 2025 and the VieroMind hackathon.",
-};
+export const metadata: Metadata = pageMeta({ title: "Wins: AgriThon, Venture Spark & Entrevista", description: "Three first places for GLUCO-AGRI, a needle-free diabetes monitor: AgriThon 2025 (UAF), Venture Spark (MNSUAM) and Entrevista 2026 (NCBA Multan).", path: "/wins" });
 
 export default function WinsPage() {
   const firsts = wins.filter((w) => w.highlight);

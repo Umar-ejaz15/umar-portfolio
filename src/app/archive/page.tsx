@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { CtaBand, PageHead } from "@/components/Bits";
@@ -6,10 +7,7 @@ import { archive, profile, projects } from "@/data/site";
 import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Toy } from "@/components/Toys2";
 
-export const metadata: Metadata = {
-  title: "Archive",
-  description: "Earlier projects, client portfolios and experiments by Umer Ejaz.",
-};
+export const metadata: Metadata = pageMeta({ title: "Archive of Earlier Projects", description: "Earlier projects, client portfolios and experiments by Umer Ejaz, from first React apps in 2024 to today.", path: "/archive" });
 
 export default function ArchivePage() {
   const earlier = projects.filter((p) => !p.featured);
@@ -31,7 +29,9 @@ export default function ArchivePage() {
             {earlier.map((p) => (
               <StaggerItem key={p.slug}>
                 <Link href={`/work/${p.slug}`} className="group block">
-                  <Image quality={90} src={p.image} alt={`${p.name} home page`} width={600} height={296} sizes="(min-width: 1024px) 22rem, 100vw" className="aspect-[2/1] w-full rounded-xl border border-line object-cover object-top shadow-[0_16px_30px_-22px_rgb(14_15_20/0.4)] transition-transform duration-500 group-hover:-translate-y-1" />
+                  <div className="overflow-hidden rounded-2xl border border-line bg-wash transition-transform duration-500 group-hover:-translate-y-1">
+                    <Image quality={90} src={`/projects/${p.slug}/mockup.png`} alt={`${p.name} on a laptop and a phone`} width={1200} height={760} sizes="(min-width: 1024px) 22rem, 100vw" className="aspect-[16/10] w-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.04]" />
+                  </div>
                   <h3 className="mt-4 text-xl group-hover:text-blue">{p.name}</h3>
                   <p className="font-mono text-[0.8rem] text-body">{p.tagline}, {p.year}</p>
                 </Link>

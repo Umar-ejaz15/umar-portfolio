@@ -45,10 +45,10 @@ export function Hero3D({ images }: { images: string[] }) {
   return <HeroScene images={images} reduced={s.reduced} />;
 }
 
-export function Devices3D({ images }: { images: string[] }) {
+export function Devices3D({ pairs }: { pairs: { desktop: string; mobile: string }[] }) {
   const s = use3D();
-  if (!s.ready || !s.webgl) return <Still src={images[0]} alt="" />;
-  return <DevicesScene images={images} reduced={s.reduced} />;
+  if (!s.ready || !s.webgl) return <Still src={pairs[0]?.desktop} alt="" />;
+  return <DevicesScene pairs={pairs} reduced={s.reduced} />;
 }
 
 export function Trophy3D() {
@@ -61,4 +61,19 @@ export function Laptop3D({ src }: { src: string }) {
   const s = use3D();
   if (!s.ready || !s.webgl) return <Still src={src} alt="" />;
   return <LaptopScene src={src} reduced={s.reduced} />;
+}
+
+const JourneyScene = dynamic(() => import("./three/StoryScenes").then((m) => m.JourneyScene), { ssr: false });
+const WalkScene = dynamic(() => import("./three/StoryScenes").then((m) => m.WalkScene), { ssr: false });
+
+export function Journey3D({ active }: { active: number }) {
+  const s = use3D();
+  if (!s.ready || !s.webgl) return null;
+  return <JourneyScene active={active} reduced={s.reduced} screen="/projects/zp-battle-zone/cover.jpg" photo="/events/agrithon-2025.jpg" />;
+}
+
+export function Walk3D({ images, active, phoneAt }: { images: string[]; active: number; phoneAt: number }) {
+  const s = use3D();
+  if (!s.ready || !s.webgl) return null;
+  return <WalkScene images={images} active={active} phoneAt={phoneAt} reduced={s.reduced} />;
 }

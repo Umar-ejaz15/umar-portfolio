@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd, pageMeta, projectJsonLd } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,7 +10,8 @@ import { Keycaps } from "@/components/Toys";
 import { HoverToy, Toy } from "@/components/Toys2";
 import { Parallax } from "@/components/motion/Fx";
 import { Magnetic, Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import Story, { type StoryItem } from "@/components/sections/Story";
+import { type StoryItem } from "@/components/sections/Story";
+import { WalkStory } from "@/components/sections/StoryBlocks";
 import { gallery } from "@/data/gallery";
 import { projects } from "@/data/site";
 
@@ -21,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
-  return { title: p.name, description: p.summary, openGraph: { title: `${p.name} | Umer Ejaz`, description: p.tagline, images: [p.image] } };
+  return pageMeta({ title: `${p.name}: ${p.tagline}`, description: p.summary, path: `/work/${p.slug}` });
 }
 
 // What each piece of the stack is for, in one plain line.
@@ -80,6 +82,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <article>
+      <JsonLd data={projectJsonLd(p.slug)} />
       {/* Hero */}
       <header className="dots border-b border-line">
         <div className="wrap grid min-h-[calc(100svh-4rem)] items-center gap-8 py-12 lg:grid-cols-[1fr_1.15fr] lg:py-8">
@@ -136,7 +139,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <span className="text-faint"><SplitWords text={p.name} delay={0.15} /></span>
             </h2>
           </div>
-          <Story items={walk} />
+          <WalkStory items={walk} />
         </div>
       </section>
 

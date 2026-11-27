@@ -8,7 +8,7 @@ import { chapters as defaultChapters } from "@/data/site";
 export type StoryItem = { year: string; title: string; body: string; image: string; fit?: "cover" | "contain" };
 
 /** Scroll-driven story: chapters on the left, a sticky picture on the right that changes with them. */
-export default function Story({ items }: { items?: StoryItem[] }) {
+export default function Story({ items, visual }: { items?: StoryItem[]; visual?: (active: number) => React.ReactNode }) {
   const chapters: StoryItem[] = items ?? defaultChapters;
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
@@ -27,7 +27,7 @@ export default function Story({ items }: { items?: StoryItem[] }) {
   }, []);
 
   return (
-    <div ref={wrap} className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+    <div ref={wrap} className="grid gap-10 lg:grid-cols-2 lg:gap-20">
       <ol className="relative">
         <span className="absolute bottom-2 left-[0.6rem] top-2 w-0.5 bg-line" aria-hidden="true" />
         <motion.span className="absolute left-[0.6rem] top-2 w-0.5 origin-top bg-blue" style={{ scaleY: reduce ? 1 : line, bottom: "0.5rem" }} aria-hidden="true" />
@@ -48,10 +48,16 @@ export default function Story({ items }: { items?: StoryItem[] }) {
             <h3 className={`mt-2 text-[clamp(1.9rem,3.6vw,2.75rem)] transition-opacity duration-500 ${i === active ? "opacity-100" : "lg:opacity-35"}`}>{c.title}</h3>
             <p className={`copy mt-4 transition-opacity duration-500 ${i === active ? "opacity-100" : "lg:opacity-50"}`}>{c.body}</p>
             {/* On small screens the picture sits under each chapter */}
-            <Image src={c.image} alt="" width={1200} height={800} quality={90} sizes="100vw" className={`mt-6 aspect-[3/2] w-full rounded-2xl border-[6px] border-white bg-wash shadow-xl lg:hidden ${c.fit === "contain" ? "object-contain" : "object-cover object-top"}`} />
+            {!visual && <Image src={c.image} alt="" width={1200} height={800} quality={90} sizes="100vw" className={`mt-6 aspect-[3/2] w-full rounded-2xl border-[6px] border-white bg-wash shadow-xl lg:hidden ${c.fit === "contain" ? "object-contain" : "object-cover object-top"}`} />}
           </li>
         ))}
       </ol>
+      {visual ? (
+        <div className="sticky top-16 z-10 order-first -mx-6 h-[34svh] self-start border-b border-line bg-white/90 backdrop-blur-sm lg:order-none lg:top-[16vh] lg:mx-0 lg:h-[68svh] lg:max-h-[38rem] lg:rounded-3xl lg:border lg:bg-wash" aria-hidden="true">
+          {visual(active)}
+          <span className="absolute bottom-3 left-4 rounded-full bg-ink px-3 py-1.5 font-mono text-[0.78rem] text-white lg:bottom-4">{chapters[active].year}</span>
+        </div>
+      ) : (
       <div className="hidden lg:block">
         <div className="sticky top-[18vh] aspect-[4/3.4] overflow-hidden rounded-3xl border-8 border-white bg-wash shadow-[0_40px_80px_-40px_rgb(14_15_20/0.5)]">
           <AnimatePresence mode="popLayout" initial={false}>
@@ -69,6 +75,7 @@ export default function Story({ items }: { items?: StoryItem[] }) {
           <span className="absolute bottom-4 left-4 rounded-full bg-ink px-3 py-1.5 font-mono text-[0.8rem] text-white">{chapters[active].year}</span>
         </div>
       </div>
+      )}
     </div>
   );
 }

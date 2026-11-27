@@ -9,7 +9,7 @@ import { Studio, clay, toy } from "./parts";
 
 /* ---------------- Rubber duck: the classic debugging partner ---------------- */
 
-function DuckModel({ squeak }: { squeak: number }) {
+export function DuckModel({ squeak }: { squeak: number }) {
   const root = useRef<THREE.Group>(null);
   const head = useRef<THREE.Group>(null);
   const m = useMemo(

@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CtaBand } from "@/components/Bits";
 import { Devices3D } from "@/components/Scenes";
 import WorkGrid from "@/components/WorkGrid";
+import { gallery } from "@/data/gallery";
 import { HoverToy, Toy } from "@/components/Toys2";
 import { Marquee } from "@/components/motion/Fx";
 import { CountUp, Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { process, projects, stackFlat } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description: "Live websites, SaaS products, dashboards and stores built by Umer Ejaz.",
-};
+export const metadata: Metadata = pageMeta({ title: "Projects & Case Studies", description: "21 live projects by Umer Ejaz: esports platforms, SaaS products, dashboards and online stores built with Next.js, each with HD screenshots.", path: "/work" });
 
 export default function WorkPage() {
   const featured = projects.filter((p) => p.featured);
@@ -42,7 +41,7 @@ export default function WorkPage() {
             </Reveal>
           </div>
           <div className="h-[42vh] min-h-[320px] lg:h-[62vh]" aria-hidden="true">
-            <Devices3D images={featured.map((p) => p.image)} />
+            <Devices3D pairs={featured.filter((p) => gallery[p.slug]?.mobile[0]).map((p) => ({ desktop: p.image, mobile: gallery[p.slug].mobile[0] }))} />
           </div>
         </div>
       </section>

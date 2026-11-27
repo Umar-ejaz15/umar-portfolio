@@ -6,22 +6,22 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import { ScrollProgress } from "@/components/motion/Fx";
-import { profile } from "@/data/site";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, JsonLd, KEYWORDS, SITE_NAME, SITE_URL, siteJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://umerejaz.vercel.app"),
-  title: {
-    default: "Umer Ejaz | Next.js & MERN developer",
-    template: "%s | Umer Ejaz",
-  },
-  description: profile.pitch,
-  openGraph: {
-    title: "Umer Ejaz | Next.js & MERN developer",
-    description: profile.pitch,
-    images: ["/projects/zp-battle-zone/cover.jpg"],
-    type: "website",
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: DEFAULT_TITLE, template: "%s | Umer Ejaz" },
+  description: DEFAULT_DESCRIPTION,
+  keywords: KEYWORDS,
+  applicationName: "Umer Ejaz Portfolio",
+  authors: [{ name: "Umer Ejaz", url: SITE_URL }],
+  creator: "Umer Ejaz",
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", locale: "en_US", url: "/", siteName: SITE_NAME, title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION },
+  twitter: { card: "summary_large_image", title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   icons: { icon: "/icon.svg" },
+  category: "technology",
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
@@ -31,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
+        <JsonLd data={siteJsonLd()} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-blue focus:px-3 focus:py-2 focus:text-white"

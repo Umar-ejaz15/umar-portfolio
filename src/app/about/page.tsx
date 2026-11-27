@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { CtaBand } from "@/components/Bits";
 import { Check, Scribble } from "@/components/Icons";
 import { Duck, Keycaps } from "@/components/Toys";
 import { Parallax } from "@/components/motion/Fx";
 import { Magnetic, Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import Story from "@/components/sections/Story";
+import { JourneyStory } from "@/components/sections/StoryBlocks";
 import { experience, profile, resumeUrl, skills } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "The story, experience, skills and education of Umer Ejaz, Next.js and MERN developer in Multan.",
-};
+export const metadata: Metadata = pageMeta({ title: "About Umer Ejaz", description: "The story of Umer Ejaz: Data Science student at MNSUAM, Founding Engineer at VieroMind, CTO at TechEon, and full-stack Next.js developer in Multan.", path: "/about" });
 
 const values = [
   ["Fast on a real phone", "I test on a mid-range Android on mobile data, not office Wi-Fi."],
@@ -65,7 +63,7 @@ export default function AboutPage() {
           <h2 id="story" className="mb-16 text-[clamp(2.75rem,6vw,4.75rem)] leading-[0.95] md:mb-24">
             <SplitWords text="The story so far" />
           </h2>
-          <Story />
+          <JourneyStory />
         </div>
       </section>
 

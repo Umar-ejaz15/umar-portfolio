@@ -601,26 +601,32 @@ export const chapters = [
   {
     year: "2023",
     title: "Data Science at MNSUAM",
-    body: "Started a BS in Data Science at MNS University of Agriculture, Multan, and joined the Data Science Society on day one.",
+    body: "Started a BS in Data Science at MNS University of Agriculture, Multan. Statistics, Pandas notebooks, and my first look at what clean data can do.",
     image: "/projects/census-dashboard/cover.jpg",
   },
   {
     year: "2024",
-    title: "From tutorials to a first client",
+    title: "Hello, world. Hello, client.",
     body: "Learned React through Sheryians Coding School, shared 20+ TypeScript and Python practice projects in public, then completed my first Fiverr order as a MERN developer.",
     image: "/projects/finpay/cover.jpg",
   },
   {
     year: "2025",
     title: "Building for real teams",
-    body: "Won AgriThon at UAF, competed at DataFest in Islamabad, got hired out of the VieroMind hackathon, became CTO at TechEon, and shipped ZP Battle Zone for ZindabadPlays.",
+    body: "Got hired out of the VieroMind hackathon, became CTO at TechEon, and shipped ZP Battle Zone, a full esports platform for YouTuber ZindabadPlays.",
+    image: "/projects/zp-battle-zone/cover.jpg",
+  },
+  {
+    year: "2025–26",
+    title: "Three first places",
+    body: "Our needle-free diabetes monitor GLUCO-AGRI won AgriThon at UAF, Venture Spark at MNSUAM and Entrevista at NCBA. I also became President of the Data Science Society.",
     image: "/events/agrithon-2025.jpg",
   },
   {
-    year: "2026",
-    title: "Three first places and a bigger room",
-    body: "GLUCO-AGRI won Venture Spark and Entrevista, I received my Founding Engineer certificate at VieroMind, was elected President of the Data Science Society, and passed 10,000 followers on LinkedIn.",
-    image: "/events/venture-spark-2026.jpg",
+    year: "Next",
+    title: "Your project?",
+    body: "10,000+ people follow along on LinkedIn, and I'm open to freelance work, startup roles and internships. The next chapter could be the thing you need built.",
+    image: "/projects/slidy/cover.jpg",
   },
 ];
 

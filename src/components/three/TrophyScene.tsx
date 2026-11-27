@@ -9,7 +9,7 @@ import { Studio, clay, toy } from "./parts";
 const gold = new THREE.MeshPhysicalMaterial({ color: "#e9b85c", metalness: 1, roughness: 0.22, clearcoat: 0.6, clearcoatRoughness: 0.15 });
 const plinth = clay("#f2f4f8");
 
-function Cup() {
+export function Cup() {
   const body = useMemo(() => {
     // Profile of the cup, stem and foot, revolved around Y.
     const pts = [
@@ -29,7 +29,7 @@ function Cup() {
   );
 }
 
-function Medal({ color, position, phase, reduced }: { color: string; position: [number, number, number]; phase: number; reduced: boolean }) {
+export function Medal({ color, position, phase, reduced }: { color: string; position: [number, number, number]; phase: number; reduced: boolean }) {
   const ref = useRef<THREE.Group>(null);
   const ribbon = useMemo(() => new THREE.MeshStandardMaterial({ color, roughness: 0.6 }), [color]);
   useFrame((s) => {

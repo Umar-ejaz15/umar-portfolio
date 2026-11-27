@@ -4,13 +4,13 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Float, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
-import { BrowserCard, Laptop, Mug, Studio, clay, toy, useScreens } from "./parts";
+import { BrowserCard, FitWidth, Laptop, Mug, Studio, clay, toy, useScreens } from "./parts";
 
 function Rig({ children }: { children: React.ReactNode }) {
   const g = useRef<THREE.Group>(null);
   useFrame((s, dt) => {
     if (!g.current) return;
-    g.current.rotation.y = THREE.MathUtils.damp(g.current.rotation.y, -0.35 + s.pointer.x * 0.25, 2.5, dt);
+    g.current.rotation.y = THREE.MathUtils.damp(g.current.rotation.y, -0.2 + s.pointer.x * 0.22, 2.5, dt);
     g.current.rotation.x = THREE.MathUtils.damp(g.current.rotation.x, 0.08 - s.pointer.y * 0.08, 2.5, dt);
   });
   return <group ref={g}>{children}</group>;
@@ -64,6 +64,7 @@ export default function HeroScene({ images, reduced }: { images: string[]; reduc
   return (
     <Canvas dpr={[1, 1.75]} camera={{ position: [0, 1.5, 9], fov: 34 }} gl={{ antialias: true, alpha: true }}>
       <Studio />
+      <FitWidth width={5.6} z={9} y={1.5} />
       <Suspense fallback={null}>
         <Rig>
           <group position={[0, -1.1, 0]}>
