@@ -1,0 +1,65 @@
+import type { Metadata } from "next";
+import { CtaBand } from "@/components/Bits";
+import { Toy } from "@/components/Toys2";
+import { Terminal } from "@/components/motion/Fx";
+import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { profile } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Colophon",
+  description: "How this portfolio was built: Next.js, Three.js, GSAP, Lenis and Motion.",
+};
+
+const parts = [
+  ["Framework", "Next.js 16 with the App Router, every page statically generated."],
+  ["Styling", "Tailwind CSS v4. Geist Sans for headlines, Geist Mono for body text."],
+  ["3D", "React Three Fiber and drei. Every model (laptop, duck, rocket, floppy, keycaps) is built from code, no downloaded model files."],
+  ["Physics", "Rapier, for the keycaps you can throw."],
+  ["Scrolling", "Lenis smooth scroll synced with GSAP ScrollTrigger for the pinned project row and parallax."],
+  ["Motion", "Motion (Framer Motion) for headline reveals, staggered lists, magnetic buttons and page transitions."],
+  ["Screenshots", "Captured from each live site at 2× in a headless browser, so they stay sharp on retina screens."],
+  ["Accessibility", "Keyboard focus on everything, alt text on every image, and all motion turns off with the system “reduce motion” setting."],
+];
+
+export default function ColophonPage() {
+  return (
+    <>
+      <section className="dots border-b border-line">
+        <div className="wrap grid min-h-[64svh] items-center gap-8 py-16 md:grid-cols-[1.3fr_1fr]">
+          <div>
+            <h1 className="text-[clamp(3rem,8vw,6.25rem)] leading-[0.92]"><SplitWords text="How this site was built" inView={false} /></h1>
+            <Reveal delay={0.2}><p className="copy mt-6">For the developers reading the source in DevTools. Hi. The code is on GitHub.</p></Reveal>
+          </div>
+          <Toy name="floppy" label="site.tsx" className="mx-auto h-64 w-64 md:h-80 md:w-80" lines={["Saved to disk.", "Ctrl+S, the original commit.", "1.44 MB of nostalgia."]} />
+        </div>
+      </section>
+      <section className="py-20 md:py-28">
+        <div className="wrap grid gap-14 lg:grid-cols-[1fr_1fr]">
+          <Stagger as="div" className="divide-y divide-line border-y border-line">
+            {parts.map(([k, v]) => (
+              <StaggerItem as="div" key={k} className="grid gap-1 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                <p className="font-semibold">{k}</p>
+                <p className="font-mono text-[0.86rem] leading-relaxed text-body">{v}</p>
+              </StaggerItem>
+            ))}
+          </Stagger>
+          <Reveal>
+            <Terminal
+              title="zsh — portfolio"
+              lines={[
+                { cmd: "npx create-next-app portfolio", out: "✓ created", tone: "ok" },
+                { cmd: "npm i three @react-three/fiber gsap lenis motion", out: "added 5 packages", tone: "muted" },
+                { cmd: "npm run build", out: "✓ 34 pages generated", tone: "ok" },
+                { cmd: "vercel --prod", out: "✓ live", tone: "ok" },
+              ]}
+            />
+            <p className="mt-6 font-mono text-[0.85rem] text-body">
+              Source: <a href={profile.links.github} target="_blank" rel="noreferrer" className="mlink">github.com/Umar-ejaz15</a>
+            </p>
+          </Reveal>
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  );
+}

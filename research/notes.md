@@ -1,0 +1,35 @@
+zpbattlezone | https://www.zpbattlezone.com | ZP Battle Zone - Pakistan's Premier Free Fire Tournament Platform (for YouTuber ZindabadPlays). Solo/Duo/Squad skill-based tournaments, leaderboard, 35,000+ active players, 100+ tournaments, 500+ winners. Blog, FAQ, auth.
+noorulquraan | https://www.noorulquraan.com | Noor ul Quran — Read, search & explore Holy Quran: multiple translations, audio recitations, navigate by Surah(114)/Juz(30)/Page/Sajda, instant verse search, dark mode. Next.js/TS.
+zainameen | https://www.zainameen.com | Client site: Zain Ul Abdin – SaaS growth marketing specialist. Services, case studies, pricing, blog, free SEO tools directory, editorial blog w/ sticky outline. Next.js, self-hosted fonts, mobile perf optimisation.
+moodflow (vieromind-mood-tracking) | https://vieromind-mood-tracking.vercel.app | MoodFlow – AI mood tracker built for VieroMind: log moods, uncover triggers, personalised AI insights, journal. Next.js + Prisma. Built for VieroMind (got the job via the VieroMind hackathon).
+mnsuam-portal (university-management) | https://university-management-beige.vercel.app | Peer Review Dashboard – MNSUAM Faculty & Research Management Portal: 153 faculty members, 27 projects, faculties, ORIC, central labs, research analytics charts, search. Next.js/TS + Prisma 7 + PostgreSQL.
+sprig (spring-habbit-tracking) | https://spring-habbit-tracking.vercel.app | Sprig – digital bullet-journal habit tracker: one-tap daily marks, streaks, daily/weekly/monthly/yearly insights, printable journal summary, auth. Next.js/TS.
+redline | https://redline-six-virid.vercel.app | REDLINE – e-commerce store for gaming mouse pads & desk pads: 3D hero product, categories (speed/control/hybrid), cart, wishlist, theme toggle, search, account. Next.js + Zustand stores.
+redditagency | https://reddit-agency-weld.vercel.app | redditagency – agency site for Reddit growth & reputation: animated live conversation map, services, evidence, process, pricing, FAQ, audit booking. Next.js.
+slidy (webslides) | https://webslides-ruddy.vercel.app | Slidy – AI SaaS: turns any link/website into viral faceless TikTok slideshows and designed presentations, carousels & stories. Canvas editor, AI rewrite, one-click export, pricing. Next.js.
+cfews | https://crop-failure-early-warning-system.vercel.app | CFEWS – Crop Failure Early Warning System (AgriTech / Agrithon): manual weekly crop check-ins, intelligent risk assessment, no sensors needed, Urdu/English bilingual, AI chat assistant. Next.js.
+linkedin-ai | https://linkedin-profile-optimizer.vercel.app | LinkedIn AI Toolkit – AI generators for headlines, About, experience, posts, hashtags with tone control. Next.js/TS + LLM API.
+nearcast | https://near-cast-six.vercel.app | Nearcast – SaaS for schools: write one message, every student receives it as a personal Microsoft Teams chat (~100% open rate). Microsoft 365/Graph integration, pricing, sign-in. Next.js.
+commenty | https://commenty.vercel.app | Commenty.ai – AI-powered LinkedIn commenting & growth SaaS: context-aware comment suggestions with tone selector (Chrome-extension style UI), auth, dashboard, pricing, blog, free tools. Next.js.
+malastore | https://malastore.vercel.app | Mala By Kashmala – ready-to-wear Pakistani fashion e-commerce: collections, cart, wishlist, account, JazzCash/bank transfer & COD checkout. Next.js.
+techeon | https://www.techeon.org | Techeon – growth systems partner (CTO role). Built company platform from scratch: services, solutions, industries, work, insights; SEO-optimised, conversion focused. Next.js.
+mnsuam-conferences | https://conferences-mnsuam.vercel.app | MNSUAM University Conferences – multi-page Next.js/TS demo: featured conference carousel, conference listings & detail pages, about, contact.
+code-reviewer | https://deven-dusky.vercel.app | AI Code Reviewer – paste code, get AI analysis: bug detection, performance & readability suggestions. React (Vite) + Node/Express + Gemini API. Featured on LinkedIn. (UI screenshot is plain)
+design-dynamo | https://design-dynamo.vercel.app | Dynamo Designs – dark-mode portfolio for a graphic designer (client Abdullah): GSAP/Framer animations, glow typography, smooth scroll. React + Vite.
+thirtysix | https://thirty-six-studio.vercel.app | Thirtysixstudio clone – immersive creative-agency site with canvas image-sequence animation, giant type, GSAP. Next.js. (older)
+finpay | https://fin-pay-psi.vercel.app | FinPay – fintech landing page for small-business invoicing & cash flow (older, Nov 2024). Next.js + Tailwind.
+census-dashboard (data-sandbox) | https://data-sandbox-sooty.vercel.app | Pakistan Census 2023 Interactive Data Dashboard: 241.5M population metrics, interactive map, demographics, education, urbanisation, disability, infrastructure, growth trends, forecasts, region compare, AI chat. Next.js/TS + charts.
+
+## EVENTS (from LinkedIn posts)
+venture-spark | Agriculture & Food Security VENTURE SPARK, MNS University of Agriculture Multan — 1st Prize, PKR 100,000 cheque (HBL), dated 11 Feb 2026. Project: non-invasive diabetes monitoring system powered by e-health technology. Team: Umer + Muhammad Aswad + Noor; supervisor Dr. Aamir Hussain. (user calls it "Venture Spark 2025" -> post/cheque says Feb 2026)
+agrithon-2025 | 1st Position at AgriThon 2025, University of Agriculture Faisalabad (organised by Business Incubation Center UAF, with IBMS UAF, Asian Development Bank (ADB) and CABI). Project: Diabetes Mellitus E-Health Control System, supervisor Dr. Aamir Hussain; with Muhammad Aswad; representing Data Science Society MNSUAM / Institute of Computing MNSUAM.
+entrevista-2026 | 1st Prize at Entrevista 2026, held at NCBA Multan — non-invasive diabetes monitoring system (e-health).
+datafest-2025 | Represented MNSUAM at DataFest 2025, Islamabad (with Pakistan Bureau of Statistics), 4000+ data enthusiasts — competed.
+vieromind | Founding Engineer certificate at VieroMind (leadership Jonathan Thralow, Alexis Hicks; team lead Ali Shan). Moved Multan -> Lahore to VieroMind office (Afra Kaleem Tower). Got job by participating in VieroMind hackathon (user-stated). Eid bonus post.
+dss-tech-head | Technical Head, Data Science Society MNSUAM.
+zp-delivery | ZP Battle Zone delivered end-to-end for client (YouTuber ZindabadPlays): real-time tournament mgmt, secure wallet (deposits/withdrawals), automated notifications, role-based auth, admin dashboards.
+steam-dashboard | Semester project: Steam Games Analytics Dashboard in Power BI (Data Warehousing course).
+gpt-smat | GPT SMAT – AI task management system: Gemini + Zustand + TanStack Query.
+fiverr-first | First Fiverr order completed as MERN/React dev. LinkedIn community grew to 10K+ followers.
+older posts | GetWoods website, LMS, Solo Leveling Next.js app, AI prompt generator (Propmtopia) Next/TS, Drive management system, AI chat app, AI resume builder (+Strapi backend), Devin Dusky AI assistant, employee management system, movie app, task management app (React), TypeScript task series, Python series (OOP, pandas, games), Sheryians Coding School journey.
+entrevista project name on poster: GLUCO-AGRI

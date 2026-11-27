@@ -1,0 +1,25 @@
+// Images in public/projects/<slug>/: cover.jpg, desktop-*.jpg, mobile-*.jpg, mockup.png (all captured at 2x).
+
+export const gallery: Record<string, { desktop: string[]; mobile: string[] }> = {
+  "ai-code-reviewer": { desktop: [], mobile: ["/projects/ai-code-reviewer/mobile-1.jpg"] },
+  "census-dashboard": { desktop: ["/projects/census-dashboard/desktop-2.jpg", "/projects/census-dashboard/desktop-3.jpg", "/projects/census-dashboard/desktop-4.jpg"], mobile: ["/projects/census-dashboard/mobile-1.jpg", "/projects/census-dashboard/mobile-2.jpg"] },
+  "cfews": { desktop: ["/projects/cfews/desktop-2.jpg", "/projects/cfews/desktop-3.jpg", "/projects/cfews/desktop-4.jpg"], mobile: ["/projects/cfews/mobile-1.jpg", "/projects/cfews/mobile-2.jpg"] },
+  "commenty": { desktop: ["/projects/commenty/desktop-2.jpg", "/projects/commenty/desktop-3.jpg", "/projects/commenty/desktop-4.jpg"], mobile: ["/projects/commenty/mobile-1.jpg", "/projects/commenty/mobile-2.jpg"] },
+  "design-dynamo": { desktop: ["/projects/design-dynamo/desktop-2.jpg", "/projects/design-dynamo/desktop-3.jpg", "/projects/design-dynamo/desktop-4.jpg"], mobile: ["/projects/design-dynamo/mobile-1.jpg", "/projects/design-dynamo/mobile-2.jpg"] },
+  "finpay": { desktop: ["/projects/finpay/desktop-2.jpg", "/projects/finpay/desktop-3.jpg", "/projects/finpay/desktop-4.jpg"], mobile: ["/projects/finpay/mobile-1.jpg", "/projects/finpay/mobile-2.jpg"] },
+  "linkedin-ai-toolkit": { desktop: [], mobile: ["/projects/linkedin-ai-toolkit/mobile-1.jpg", "/projects/linkedin-ai-toolkit/mobile-2.jpg"] },
+  "mala-by-kashmala": { desktop: ["/projects/mala-by-kashmala/desktop-2.jpg", "/projects/mala-by-kashmala/desktop-3.jpg", "/projects/mala-by-kashmala/desktop-4.jpg"], mobile: ["/projects/mala-by-kashmala/mobile-1.jpg", "/projects/mala-by-kashmala/mobile-2.jpg"] },
+  "mnsuam-conferences": { desktop: ["/projects/mnsuam-conferences/desktop-2.jpg", "/projects/mnsuam-conferences/desktop-3.jpg", "/projects/mnsuam-conferences/desktop-4.jpg"], mobile: ["/projects/mnsuam-conferences/mobile-1.jpg", "/projects/mnsuam-conferences/mobile-2.jpg"] },
+  "mnsuam-research-portal": { desktop: ["/projects/mnsuam-research-portal/desktop-2.jpg", "/projects/mnsuam-research-portal/desktop-3.jpg", "/projects/mnsuam-research-portal/desktop-4.jpg"], mobile: ["/projects/mnsuam-research-portal/mobile-1.jpg", "/projects/mnsuam-research-portal/mobile-2.jpg"] },
+  "moodflow": { desktop: ["/projects/moodflow/desktop-2.jpg", "/projects/moodflow/desktop-3.jpg", "/projects/moodflow/desktop-4.jpg"], mobile: ["/projects/moodflow/mobile-1.jpg", "/projects/moodflow/mobile-2.jpg"] },
+  "nearcast": { desktop: ["/projects/nearcast/desktop-2.jpg", "/projects/nearcast/desktop-3.jpg", "/projects/nearcast/desktop-4.jpg"], mobile: ["/projects/nearcast/mobile-1.jpg", "/projects/nearcast/mobile-2.jpg"] },
+  "noor-ul-quran": { desktop: ["/projects/noor-ul-quran/desktop-2.jpg", "/projects/noor-ul-quran/desktop-3.jpg", "/projects/noor-ul-quran/desktop-4.jpg"], mobile: ["/projects/noor-ul-quran/mobile-1.jpg", "/projects/noor-ul-quran/mobile-2.jpg"] },
+  "redditagency": { desktop: ["/projects/redditagency/desktop-2.jpg", "/projects/redditagency/desktop-3.jpg", "/projects/redditagency/desktop-4.jpg"], mobile: ["/projects/redditagency/mobile-1.jpg", "/projects/redditagency/mobile-2.jpg"] },
+  "redline": { desktop: ["/projects/redline/desktop-2.jpg", "/projects/redline/desktop-3.jpg", "/projects/redline/desktop-4.jpg"], mobile: ["/projects/redline/mobile-1.jpg", "/projects/redline/mobile-2.jpg"] },
+  "slidy": { desktop: ["/projects/slidy/desktop-2.jpg", "/projects/slidy/desktop-3.jpg", "/projects/slidy/desktop-4.jpg"], mobile: ["/projects/slidy/mobile-1.jpg", "/projects/slidy/mobile-2.jpg"] },
+  "sprig": { desktop: ["/projects/sprig/desktop-2.jpg", "/projects/sprig/desktop-3.jpg", "/projects/sprig/desktop-4.jpg"], mobile: ["/projects/sprig/mobile-1.jpg", "/projects/sprig/mobile-2.jpg"] },
+  "techeon": { desktop: ["/projects/techeon/desktop-2.jpg", "/projects/techeon/desktop-3.jpg", "/projects/techeon/desktop-4.jpg"], mobile: ["/projects/techeon/mobile-1.jpg", "/projects/techeon/mobile-2.jpg"] },
+  "thirtysix-studio": { desktop: ["/projects/thirtysix-studio/desktop-2.jpg", "/projects/thirtysix-studio/desktop-3.jpg", "/projects/thirtysix-studio/desktop-4.jpg"], mobile: ["/projects/thirtysix-studio/mobile-1.jpg"] },
+  "zain-ameen": { desktop: ["/projects/zain-ameen/desktop-2.jpg", "/projects/zain-ameen/desktop-3.jpg", "/projects/zain-ameen/desktop-4.jpg"], mobile: ["/projects/zain-ameen/mobile-1.jpg", "/projects/zain-ameen/mobile-2.jpg"] },
+  "zp-battle-zone": { desktop: ["/projects/zp-battle-zone/desktop-2.jpg", "/projects/zp-battle-zone/desktop-3.jpg"], mobile: [] },
+};

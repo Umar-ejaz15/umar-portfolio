@@ -1,0 +1,299 @@
+"use client";
+
+import { Suspense, useMemo, useRef } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { ContactShadows, Float, RoundedBox } from "@react-three/drei";
+import * as THREE from "three";
+import { Studio, clay, toy } from "./parts";
+
+/* Shared: a click starts a short animation clock. */
+function useKick(kick: number) {
+  const t0 = useRef(-100);
+  const last = useRef(kick);
+  return (now: number) => {
+    if (kick !== last.current) {
+      last.current = kick;
+      t0.current = now;
+    }
+    return now - t0.current;
+  };
+}
+
+/* ---------------- Rocket: ship it ---------------- */
+
+export function RocketModel({ kick = 0, idleSpin = true }: { kick?: number; idleSpin?: boolean }) {
+  const g = useRef<THREE.Group>(null);
+  const flame = useRef<THREE.Mesh>(null);
+  const since = useKick(kick);
+  const m = useMemo(
+    () => ({ body: clay("#f7f8fb"), nose: clay(toy.pink), fin: clay(toy.blue), win: clay(toy.purple), rim: clay("#cfd4de"), fire: new THREE.MeshBasicMaterial({ color: toy.yellow }), fire2: new THREE.MeshBasicMaterial({ color: "#ff8a1f" }) }),
+    [],
+  );
+  const body = useMemo(() => {
+    const pts = [[0, -0.75], [0.3, -0.7], [0.38, -0.3], [0.4, 0.2], [0.36, 0.55], [0.0, 0.62]].map(([x, y]) => new THREE.Vector2(x, y));
+    return new THREE.LatheGeometry(pts, 48);
+  }, []);
+  useFrame((s, dt) => {
+    if (!g.current || !flame.current) return;
+    const t = since(s.clock.elapsedTime);
+    // launch: up and away, then drop back in from below
+    if (t < 1.6) {
+      const k = t / 1.6;
+      g.current.position.y = k < 0.75 ? Math.pow(k / 0.75, 2.2) * 6 : -4 + ((k - 0.75) / 0.25) * 4;
+      g.current.rotation.y += dt * 9;
+    } else {
+      g.current.position.y = THREE.MathUtils.damp(g.current.position.y, 0, 6, dt);
+      if (idleSpin) g.current.rotation.y += dt * 0.6;
+    }
+    const f = t < 1.2 ? 1.9 : 1;
+    flame.current.scale.set(1, f * (0.85 + Math.sin(s.clock.elapsedTime * 40) * 0.15), 1);
+  });
+  return (
+    <group ref={g}>
+      <mesh geometry={body} material={m.body} />
+      <mesh material={m.nose} position={[0, 0.82, 0]}>
+        <coneGeometry args={[0.36, 0.5, 48]} />
+      </mesh>
+      <mesh material={m.rim} position={[0, 0.2, 0.36]} rotation-x={Math.PI / 2}>
+        <torusGeometry args={[0.13, 0.035, 16, 32]} />
+      </mesh>
+      <mesh material={m.win} position={[0, 0.2, 0.35]} rotation-x={Math.PI / 2}>
+        <cylinderGeometry args={[0.12, 0.12, 0.04, 32]} />
+      </mesh>
+      {[0, 1, 2].map((i) => (
+        <group key={i} rotation-y={(i / 3) * Math.PI * 2}>
+          <RoundedBox args={[0.06, 0.45, 0.34]} radius={0.025} material={m.fin} position={[0, -0.55, 0.42]} />
+        </group>
+      ))}
+      <mesh material={m.rim} position={[0, -0.78, 0]}>
+        <cylinderGeometry args={[0.22, 0.26, 0.1, 32]} />
+      </mesh>
+      <group position={[0, -0.86, 0]}>
+        <mesh ref={flame} material={m.fire} position={[0, -0.18, 0]} rotation-x={Math.PI}>
+          <coneGeometry args={[0.17, 0.42, 24]} />
+        </mesh>
+        <mesh material={m.fire2} position={[0, -0.1, 0]} rotation-x={Math.PI}>
+          <coneGeometry args={[0.11, 0.22, 24]} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+/* ---------------- Paper plane: message sent ---------------- */
+
+export function PlaneModel({ kick = 0 }: { kick?: number }) {
+  const g = useRef<THREE.Group>(null);
+  const since = useKick(kick);
+  const geo = useMemo(() => {
+    // nose at +x; two wings folding down from a centre keel
+    const v = new Float32Array([
+      1, 0, 0, -0.8, 0.05, 0.75, -0.6, 0, 0,
+      1, 0, 0, -0.6, 0, 0, -0.8, 0.05, -0.75,
+      1, 0, 0, -0.6, 0, 0, -0.7, -0.28, 0,
+    ]);
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute("position", new THREE.BufferAttribute(v, 3));
+    geom.computeVertexNormals();
+    return geom;
+  }, []);
+  const mat = useMemo(() => {
+    const m = clay("#ffffff");
+    m.side = THREE.DoubleSide;
+    return m;
+  }, []);
+  const edge = useMemo(() => new THREE.MeshBasicMaterial({ color: toy.blue, side: THREE.DoubleSide }), []);
+  useFrame((s, dt) => {
+    if (!g.current) return;
+    const t = since(s.clock.elapsedTime);
+    if (t < 2) {
+      // a loop-the-loop
+      const a = (t / 2) * Math.PI * 2;
+      g.current.position.set(Math.sin(a) * 1.4, (1 - Math.cos(a)) * 0.9, 0);
+      g.current.rotation.z = a;
+    } else {
+      g.current.position.lerp(new THREE.Vector3(0, 0, 0), 1 - Math.exp(-6 * dt));
+      g.current.rotation.z = THREE.MathUtils.damp(g.current.rotation.z % (Math.PI * 2), Math.sin(s.clock.elapsedTime * 1.4) * 0.12, 4, dt);
+      g.current.rotation.y = THREE.MathUtils.damp(g.current.rotation.y, -0.5 + s.pointer.x * 0.5, 3, dt);
+    }
+  });
+  return (
+    <group ref={g}>
+      <mesh geometry={geo} material={mat} />
+      <mesh position={[-0.62, -0.13, 0]} rotation-z={0.3} material={edge}>
+        <boxGeometry args={[0.04, 0.24, 0.02]} />
+      </mesh>
+    </group>
+  );
+}
+
+/* ---------------- Floppy disk: old code, saved ---------------- */
+
+function labelTex(text: string) {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 256;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#ffffff";
+  g.fillRect(0, 0, 512, 256);
+  g.strokeStyle = "#dfe3ec";
+  g.lineWidth = 4;
+  for (let y = 120; y < 250; y += 40) {
+    g.beginPath();
+    g.moveTo(24, y);
+    g.lineTo(488, y);
+    g.stroke();
+  }
+  const family = getComputedStyle(document.body).getPropertyValue("--font-geist-mono").trim() || "monospace";
+  g.fillStyle = "#1463ff";
+  g.font = `700 54px ${family}`;
+  g.fillText(text, 28, 86);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+
+export function FloppyModel({ kick = 0, label = "archive/" }: { kick?: number; label?: string }) {
+  const g = useRef<THREE.Group>(null);
+  const shutter = useRef<THREE.Group>(null);
+  const since = useKick(kick);
+  const m = useMemo(
+    () => ({ case: clay("#1d2a4d"), metal: new THREE.MeshPhysicalMaterial({ color: "#d9dde5", metalness: 0.9, roughness: 0.25 }), hole: new THREE.MeshStandardMaterial({ color: "#0b0d12" }), label: new THREE.MeshStandardMaterial({ map: labelTex(label), roughness: 0.6 }) }),
+    [label],
+  );
+  useFrame((s, dt) => {
+    if (!g.current || !shutter.current) return;
+    const t = since(s.clock.elapsedTime);
+    if (t < 1.1) {
+      g.current.rotation.y = (t / 1.1) * Math.PI * 2;
+      shutter.current.position.x = THREE.MathUtils.lerp(shutter.current.position.x, 0.32, 0.2);
+    } else {
+      g.current.rotation.y = THREE.MathUtils.damp(g.current.rotation.y % (Math.PI * 2), -0.35 + s.pointer.x * 0.4, 3, dt);
+      shutter.current.position.x = THREE.MathUtils.damp(shutter.current.position.x, 0, 3, dt);
+    }
+    g.current.rotation.x = THREE.MathUtils.damp(g.current.rotation.x, 0.15 - s.pointer.y * 0.2, 3, dt);
+  });
+  return (
+    <group ref={g}>
+      <RoundedBox args={[1.8, 1.8, 0.1]} radius={0.06} smoothness={4} material={m.case} />
+      <mesh position={[0, -0.25, 0.051]} material={m.label}>
+        <planeGeometry args={[1.42, 0.95]} />
+      </mesh>
+      <group ref={shutter}>
+        <RoundedBox args={[0.95, 0.55, 0.11]} radius={0.02} material={m.metal} position={[0.05, 0.6, 0]} />
+        <mesh position={[0.2, 0.62, 0.06]} material={m.hole}>
+          <boxGeometry args={[0.2, 0.38, 0.01]} />
+        </mesh>
+      </group>
+      <mesh position={[-0.75, -0.78, 0.052]} material={m.hole}>
+        <boxGeometry args={[0.1, 0.1, 0.01]} />
+      </mesh>
+    </group>
+  );
+}
+
+/* ---------------- Coffee with steam ---------------- */
+
+export function CoffeeModel({ kick = 0 }: { kick?: number }) {
+  const g = useRef<THREE.Group>(null);
+  const steam = useRef<THREE.Group>(null);
+  const since = useKick(kick);
+  const m = useMemo(() => ({ cup: clay("#f7f8fb"), band: clay(toy.blue), coffee: new THREE.MeshStandardMaterial({ color: "#5a3a26", roughness: 0.25 }), steam: new THREE.MeshPhysicalMaterial({ color: "#ffffff", transparent: true, opacity: 0.6, roughness: 1 }) }), []);
+  const body = useMemo(() => new THREE.LatheGeometry([[0, 0], [0.42, 0], [0.47, 0.06], [0.5, 0.95], [0.45, 0.95], [0.42, 0.1], [0, 0.1]].map(([x, y]) => new THREE.Vector2(x, y)), 64), []);
+  useFrame((s, dt) => {
+    if (!g.current || !steam.current) return;
+    const t = since(s.clock.elapsedTime);
+    const wobble = t < 0.8 ? Math.sin(t * 25) * Math.exp(-t * 5) * 0.25 : 0;
+    g.current.rotation.z = wobble;
+    g.current.rotation.y = THREE.MathUtils.damp(g.current.rotation.y, -0.4 + s.pointer.x * 0.4, 3, dt);
+    steam.current.children.forEach((c, i) => {
+      const k = (s.clock.elapsedTime * 0.5 + i / 3) % 1;
+      c.position.y = 1.05 + k * 0.9;
+      c.scale.setScalar(0.12 + k * 0.18);
+      ((c as THREE.Mesh).material as THREE.MeshPhysicalMaterial).opacity = 0.6 * (1 - k);
+    });
+  });
+  return (
+    <group ref={g}>
+      <mesh geometry={body} material={m.cup} />
+      <mesh material={m.band} position={[0, 0.6, 0]}>
+        <cylinderGeometry args={[0.51, 0.505, 0.16, 64, 1, true]} />
+      </mesh>
+      <mesh material={m.coffee} position={[0, 0.85, 0]} rotation-x={-Math.PI / 2}>
+        <circleGeometry args={[0.44, 48]} />
+      </mesh>
+      <mesh material={m.cup} position={[0.55, 0.5, 0]}>
+        <torusGeometry args={[0.2, 0.06, 16, 40]} />
+      </mesh>
+      <group ref={steam}>
+        {[0, 1, 2].map((i) => (
+          <mesh key={i} position={[(i - 1) * 0.12, 1.1, 0]} material={m.steam.clone()}>
+            <sphereGeometry args={[1, 16, 16]} />
+          </mesh>
+        ))}
+      </group>
+    </group>
+  );
+}
+
+/* ---------------- Generic stage for a clickable toy ---------------- */
+
+export type ToyName = "rocket" | "plane" | "floppy" | "coffee";
+
+export function ToyStage({ name, kick, onClick, label, camZ = 4.2 }: { name: ToyName; kick: number; onClick?: () => void; label?: string; camZ?: number }) {
+  const model =
+    name === "rocket" ? <RocketModel kick={kick} /> : name === "plane" ? <PlaneModel kick={kick} /> : name === "floppy" ? <FloppyModel kick={kick} label={label} /> : <CoffeeModel kick={kick} />;
+  const y = name === "coffee" ? -0.95 : name === "rocket" ? 0.3 : 0;
+  const scale = name === "coffee" ? 1.15 : name === "rocket" ? 1.05 : name === "plane" ? 1.35 : 1;
+  const tilt: [number, number, number] = name === "plane" ? [0.55, 0, -0.15] : [0, 0, 0];
+  return (
+    <Canvas dpr={[1, 2]} camera={{ position: [0, 0.6, camZ], fov: 34 }} gl={{ antialias: true, alpha: true }}>
+      <Studio />
+      <Suspense fallback={null}>
+        <Float speed={1.4} rotationIntensity={0.15} floatIntensity={0.4}>
+          <group
+            position={[0, y, 0]}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClick?.();
+            }}
+            onPointerOver={() => (document.body.style.cursor = "pointer")}
+            onPointerOut={() => (document.body.style.cursor = "")}
+          >
+            <group scale={scale} rotation={tilt}>{model}</group>
+          </group>
+        </Float>
+        <ContactShadows position={[0, -1.2, 0]} opacity={0.28} scale={5} blur={2.4} far={3} color="#1b2a55" />
+      </Suspense>
+    </Canvas>
+  );
+}
+
+/** Tiny always-spinning model, used in button hover pops. */
+export function MiniStage({ name }: { name: ToyName }) {
+  return (
+    <Canvas dpr={[1, 2]} camera={{ position: [0, 0.3, 3.6], fov: 36 }} gl={{ antialias: true, alpha: true }}>
+      <Studio />
+      <Suspense fallback={null}>
+        <Spinner>
+          {name === "rocket" ? <RocketModel idleSpin={false} /> : name === "plane" ? <group rotation={[0.55, 0, 0]}><PlaneModel /></group> : name === "floppy" ? <FloppyModel label="cv.pdf" /> : <CoffeeModel />}
+        </Spinner>
+      </Suspense>
+    </Canvas>
+  );
+}
+
+function Spinner({ children }: { children: React.ReactNode }) {
+  const g = useRef<THREE.Group>(null);
+  useFrame((s, dt) => {
+    if (!g.current) return;
+    g.current.rotation.y += dt * 1.6;
+    g.current.position.y = Math.sin(s.clock.elapsedTime * 3) * 0.08;
+  });
+  return (
+    <group ref={g} scale={0.9}>
+      {children}
+    </group>
+  );
+}

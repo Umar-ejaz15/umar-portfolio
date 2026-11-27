@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/*
+  Light, clean, playful. White page with a dot grid in the hero,
+  near-black grotesk headlines, monospace body copy, one blue for actions,
+  a yellow highlighter for emphasis. Pink and purple live only in the 3D.
+*/
+@theme {
+  --color-paper: #ffffff;
+  --color-wash: #f5f7fb;
+  --color-ink: #0e0f14;
+  --color-body: #545b6a;
+  --color-faint: #8a91a0;
+  --color-line: #e6e9f0;
+  --color-blue: #1463ff;
+  --color-blue-dark: #0b4fd6;
+  --color-yellow: #ffd60a;
+  --color-pink: #ff7ab6;
+  --color-purple: #8b6cff;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scrollbar-color: #cfd5e0 transparent;
+    caret-color: var(--color-blue);
+  }
+  body { font-size: 1rem; line-height: 1.6; overflow-x: hidden; }
+  ::selection { background: var(--color-yellow); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; font-weight: 650; }
+  p { text-wrap: pretty; }
+  a { text-underline-offset: 4px; }
+}
+
+@layer components {
+  .wrap { width: min(100% - 3rem, 80rem); margin-inline: auto; }
+
+  /* Body copy is set in mono, like the reference */
+  .copy {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--color-body);
+    max-width: 36rem;
+  }
+
+  .dots {
+    background-image: radial-gradient(circle, #d9dee8 1.1px, transparent 1.2px);
+    background-size: 22px 22px;
+    background-position: -11px -11px;
+  }
+
+  .display { font-size: clamp(3.25rem, 9vw, 6rem); }
+  .h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding: 0 1.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn:active { transform: translateY(1px) scale(0.98); }
+  .btn-blue { background: var(--color-blue); color: #fff; box-shadow: 0 8px 20px -10px rgb(20 99 255 / 0.7); }
+  .btn-blue:hover { background: var(--color-blue-dark); }
+  .btn-line { border: 1.5px solid var(--color-ink); color: var(--color-ink); }
+  .btn-line:hover { background: var(--color-ink); color: #fff; }
+
+  .mlink {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-blue);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+  }
+  .mlink:hover { color: var(--color-blue-dark); }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    height: 1.75rem;
+    padding: 0 0.65rem;
+    border-radius: 6px;
+    background: var(--color-wash);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-body);
+  }
+
+  /* Browser window around screenshots */
+  .win {
+    border-radius: 14px;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -24px rgb(14 15 20 / 0.25);
+  }
+  .win-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.1rem;
+    padding: 0 0.8rem;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-wash);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-faint);
+  }
+  .win-bar i { width: 0.55rem; height: 0.55rem; border-radius: 999px; background: #d5dae4; }
+}
+
+/* One authored moment: the hero settles in */
+@keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.up { animation: up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.9s 0.6s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .up { animation: none; }
+  .draw { animation: none; stroke-dashoffset: 0; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Underline that draws in on hover for nav links */
+.navlink { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s; padding-bottom: 2px; }
+.navlink:hover, .navlink[aria-current="page"] { background-size: 100% 1.5px; }

@@ -1,0 +1,105 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CtaBand } from "@/components/Bits";
+import { Devices3D } from "@/components/Scenes";
+import WorkGrid from "@/components/WorkGrid";
+import { HoverToy, Toy } from "@/components/Toys2";
+import { Marquee } from "@/components/motion/Fx";
+import { CountUp, Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { process, projects, stackFlat } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description: "Live websites, SaaS products, dashboards and stores built by Umer Ejaz.",
+};
+
+export default function WorkPage() {
+  const featured = projects.filter((p) => p.featured);
+  const count = (c: string) => featured.filter((p) => p.category === c).length;
+  const kinds = [
+    { label: "Client sites", n: count("Client work"), note: "Agencies, a university, a YouTube creator" },
+    { label: "SaaS products", n: count("SaaS"), note: "From idea to pricing page" },
+    { label: "Data & AI", n: count("Data & AI"), note: "Dashboards, forecasts, AI assistants" },
+    { label: "Online stores", n: count("Commerce"), note: "Carts, wishlists, local payments" },
+  ];
+
+  return (
+    <>
+      <section className="dots border-b border-line">
+        <div className="wrap grid min-h-[78svh] items-center gap-8 py-14 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <h1 className="text-[clamp(3.5rem,9vw,7rem)] leading-[0.92]">
+              <SplitWords text="Projects" inView={false} />
+            </h1>
+            <Reveal delay={0.2}>
+              <p className="copy mt-6">
+                Platforms, SaaS products, dashboards and online stores. Every one is live, and every one has its own page with HD
+                screenshots, a phone view and how it was built.
+              </p>
+              <p className="mt-6 font-mono text-[0.85rem] text-body">
+                Older work lives in the <Link href="/archive" className="mlink">archive</Link>.
+              </p>
+            </Reveal>
+          </div>
+          <div className="h-[42vh] min-h-[320px] lg:h-[62vh]" aria-hidden="true">
+            <Devices3D images={featured.map((p) => p.image)} />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-line" aria-label="Projects by type">
+        <Stagger as="ul" className="wrap grid grid-cols-2 lg:grid-cols-4">
+          {kinds.map((k) => (
+            <StaggerItem key={k.label} className="border-line px-2 py-9 lg:border-r lg:px-8 lg:last:border-r-0">
+              <CountUp to={k.n} className="block text-5xl font-semibold tracking-[-0.04em]" />
+              <p className="mt-2 font-semibold">{k.label}</p>
+              <p className="font-mono text-[0.78rem] text-body">{k.note}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </section>
+
+      <section className="py-16 md:py-24">
+        <div className="wrap">
+          <WorkGrid projects={featured} />
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-wash py-20 md:py-28" aria-labelledby="how">
+        <div className="wrap">
+          <h2 id="how" className="h2"><SplitWords text="Same process, every project" /></h2>
+          <Stagger as="ol" className="mt-12 grid gap-8 md:grid-cols-4">
+            {process.map((p, i) => (
+              <StaggerItem key={p.step}>
+                <p className="font-mono text-[0.85rem] font-semibold text-blue">Step {i + 1}</p>
+                <h3 className="mt-2 text-2xl">{p.step}</h3>
+                <p className="mt-2 font-mono text-[0.84rem] leading-relaxed text-body">{p.body}</p>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      <section className="py-20 md:py-28" aria-labelledby="chai">
+        <div className="wrap grid items-center gap-8 md:grid-cols-[auto_1fr]">
+          <Toy name="coffee" className="mx-auto h-64 w-64 md:h-72 md:w-72" lines={["Fuel for project #59.", "Chai > coffee. Fight me.", "Refilling…"]} />
+          <div>
+            <h2 id="chai" className="h2"><SplitWords text="Every one started with a blank folder." /></h2>
+            <Reveal>
+              <p className="copy mt-5">
+                And usually a cup of chai. 58 deployments later the routine is the same: understand the problem, build the smallest real
+                version, put it online, then make it better. Click the cup if you need a refill.
+              </p>
+              <div className="mt-8"><HoverToy name="plane"><Link href="/contact" className="btn btn-blue">START YOURS</Link></HoverToy></div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-8" aria-label="Tech stack">
+        <Marquee items={stackFlat} reverse />
+      </section>
+      <CtaBand />
+    </>
+  );
+}
