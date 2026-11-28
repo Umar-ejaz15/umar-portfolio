@@ -1,6 +1,11 @@
 // Images in public/projects/<slug>/: cover.jpg, desktop-*.jpg, mobile-*.jpg, mockup.png (all captured at 2x).
 
 export const gallery: Record<string, { desktop: string[]; mobile: string[] }> = {
+  "datok": { desktop: ["/projects/datok/desktop-2.jpg", "/projects/datok/desktop-3.jpg", "/projects/datok/desktop-4.jpg"], mobile: ["/projects/datok/mobile-1.jpg", "/projects/datok/mobile-2.jpg"] },
+  "eplie": { desktop: ["/projects/eplie/desktop-2.jpg", "/projects/eplie/desktop-3.jpg", "/projects/eplie/desktop-4.jpg"], mobile: ["/projects/eplie/mobile-1.jpg", "/projects/eplie/mobile-2.jpg"] },
+  "leagun": { desktop: ["/projects/leagun/desktop-2.jpg", "/projects/leagun/desktop-3.jpg", "/projects/leagun/desktop-4.jpg"], mobile: ["/projects/leagun/mobile-1.jpg", "/projects/leagun/mobile-2.jpg"] },
+  "ravius": { desktop: ["/projects/ravius/desktop-2.jpg", "/projects/ravius/desktop-3.jpg", "/projects/ravius/desktop-4.jpg"], mobile: ["/projects/ravius/mobile-1.jpg", "/projects/ravius/mobile-2.jpg"] },
+  "vieromind": { desktop: ["/projects/vieromind/desktop-2.jpg", "/projects/vieromind/desktop-3.jpg", "/projects/vieromind/desktop-4.jpg"], mobile: ["/projects/vieromind/mobile-1.jpg", "/projects/vieromind/mobile-2.jpg"] },
   "ai-code-reviewer": { desktop: [], mobile: ["/projects/ai-code-reviewer/mobile-1.jpg"] },
   "census-dashboard": { desktop: ["/projects/census-dashboard/desktop-2.jpg", "/projects/census-dashboard/desktop-3.jpg", "/projects/census-dashboard/desktop-4.jpg"], mobile: ["/projects/census-dashboard/mobile-1.jpg", "/projects/census-dashboard/mobile-2.jpg"] },
   "cfews": { desktop: ["/projects/cfews/desktop-2.jpg", "/projects/cfews/desktop-3.jpg", "/projects/cfews/desktop-4.jpg"], mobile: ["/projects/cfews/mobile-1.jpg", "/projects/cfews/mobile-2.jpg"] },

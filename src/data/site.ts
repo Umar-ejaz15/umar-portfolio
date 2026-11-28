@@ -8,7 +8,7 @@ export const profile = {
   pitch:
     "I build fast, SEO-ready websites and web apps for startups and growing businesses, so the people who find you can actually become customers.",
   now: [
-    { title: "Founding Engineer, backend", org: "VieroMind", href: "https://vieromind-mood-tracking.vercel.app" },
+    { title: "Founding Engineer", org: "VieroMind", href: "https://vieromind.com" },
     { title: "CTO", org: "TechEon Partners", href: "https://www.techeon.org" },
     { title: "President", org: "Data Science Society MNSUAM" },
   ],
@@ -66,6 +66,91 @@ export const projects: Project[] = [
       "Blog, FAQ and SEO pages that bring in new players",
     ],
     stack: ["Next.js", "React", "Tailwind CSS", "Node.js", "Auth", "Payments"],
+  },
+  {
+    slug: "vieromind",
+    name: "VieroMind",
+    tagline: "Privacy-first mental health platform for Pakistan and MENA",
+    category: "SaaS",
+    year: "2026",
+    url: "https://vieromind.com",
+    image: "/projects/vieromind/cover.jpg",
+    featured: true,
+    client: "VieroMind Foundation, Inc. (founding engineer)",
+    summary:
+      "VieroMind connects people with credential-reviewed therapists, guided journaling and self-reflection tools, built for the realities of Pakistan and MENA. As a founding engineer I built the secure journal system, the backend APIs behind the platform, the payment integration and the React Native mobile app, and I run QA on web and mobile before each release.",
+    features: [
+      "Secure journal system for guided, private self-reflection",
+      "REST APIs in Node.js and Express on PostgreSQL, 10,000+ requests a day",
+      "Payment integration and checkout for paid plans",
+      "React Native mobile app on the same backend as the web",
+      "QA across web and mobile before every release",
+      "Design and reliability work on Ravius, VieroMind's tool for leaders",
+    ],
+    stack: ["Next.js", "React Native", "Node.js", "Express", "PostgreSQL", "Payments"],
+  },
+  {
+    slug: "eplie",
+    name: "Eplie",
+    tagline: "AI LinkedIn comment assistant: Chrome extension, web app and site",
+    category: "SaaS",
+    year: "2026",
+    url: "https://eplie.com",
+    image: "/projects/eplie/cover.jpg",
+    featured: true,
+    client: "My own product, built with Zain Ul Abdin",
+    summary:
+      "Eplie reads the LinkedIn post you pick and drafts a comment in your own words, which you review and post yourself. I build it together with Zain Ul Abdin: I rebuilt the public site, made the web dashboard that shares the extension's account, set up the AI chain that switches models when one stalls, and own CI, deploys and QA.",
+    features: [
+      "Chrome extension that drafts comments and replies in your voice",
+      "Web app at eplie.com/app, signed in with the extension's account",
+      "AI model chain with automatic fallback when a model hangs",
+      "26 free social media tools, 12 comparison pages and 8 feature pages",
+      "Blog from Sanity and consent-first Google Analytics",
+      "Checks on every push and automatic Cloudflare deploys",
+    ],
+    stack: ["React", "TypeScript", "Chrome Extension", "Hono", "Cloudflare", "Sanity"],
+  },
+  {
+    slug: "datok",
+    name: "Datok",
+    tagline: "Ask Datok: a RAG chat over a company's own marketing data",
+    category: "Data & AI",
+    year: "2026",
+    url: "https://www.datok.com",
+    image: "/projects/datok/cover.jpg",
+    featured: true,
+    client: "Datok, executive marketing intelligence",
+    summary:
+      "Datok brings a business's marketing and performance data, from Google Analytics 4, Search Console and more, into one governed model and reports spend, revenue, ROAS and channel performance. I built Ask Datok, the RAG chat system that lets leaders ask questions in plain language and get answers grounded in their own synced data, not the model's guesses.",
+    features: [
+      "Retrieves the relevant records from the workspace before it answers",
+      "Answers grounded in the company's own synced data",
+      "Plain-language questions about spend, revenue, ROAS and channels",
+      "Chat built into the reporting dashboard",
+    ],
+    stack: ["RAG", "LLM APIs", "Embeddings", "Next.js"],
+  },
+  {
+    slug: "leagun",
+    name: "Leagun Technologies",
+    tagline: "Lead-generation site for US tree service and landscaping businesses",
+    category: "Client work",
+    year: "2025",
+    url: "https://leagun.com",
+    image: "/projects/leagun/cover.jpg",
+    featured: true,
+    client: "Leagun Technologies LLC, where I work as website developer",
+    summary:
+      "Leagun Technologies helps tree service, landscaping and lawn care companies across the US book more jobs. As their website developer I took the site from concept to launch: brand and logo, every page, the Growth Estimator and the lead form, with on-page SEO, structured data and Search Console set up from day one.",
+    features: [
+      "Growth Estimator: ad budget and job size in, projected jobs and revenue out",
+      "Lead form with SMS consent wording",
+      "Campaign case studies and the founder's story",
+      "On-page SEO, structured data and Google Search Console",
+      "Pages load in under 2 seconds",
+    ],
+    stack: ["Next.js", "React", "SEO", "Search Console", "Vercel"],
   },
   {
     slug: "noor-ul-quran",
@@ -367,6 +452,21 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "AI APIs"],
   },
   {
+    slug: "ravius",
+    name: "Ravius",
+    tagline: "Organizational intelligence for CEOs, from VieroMind",
+    category: "Client work",
+    year: "2026",
+    url: "https://www.ravius.com/en",
+    image: "/projects/ravius/cover.jpg",
+    featured: false,
+    client: "VieroMind",
+    summary:
+      "Ravius turns alignment checks, team surveys and feedback into a clear view of capacity, wellbeing and risk for leaders. As part of my work on the VieroMind ecosystem I improved its design and fixed how key parts of it worked.",
+    features: ["Design improvements across the site", "Fixes to how key parts of the product work"],
+    stack: ["Next.js", "React"],
+  },
+  {
     slug: "mnsuam-conferences",
     name: "MNSUAM Conferences",
     tagline: "Multi-page conference site",
@@ -508,15 +608,16 @@ export const wins: Win[] = [
 
 export const experience = [
   {
-    role: "Founding Engineer, backend",
+    role: "Founding Engineer",
     org: "VieroMind Foundation, Inc.",
     when: "Oct 2025 – now",
     where: "Lahore, part-time",
     points: [
-      "Backend systems serving 10,000+ API requests a day",
-      "Cut response times by 40% with query optimisation",
-      "REST APIs in Node.js and Express, JWT and OAuth auth",
-      "Payment, email and analytics integrations",
+      "Built the secure journal system and the backend behind it",
+      "Built the React Native mobile app on the same backend",
+      "Payment integration, plus email and analytics",
+      "REST APIs in Node.js and Express serving 10,000+ requests a day, 40% faster after query work",
+      "QA on web and mobile, and design fixes on Ravius",
     ],
   },
   {
@@ -536,9 +637,20 @@ export const experience = [
     when: "Sep 2025 – now",
     where: "Remote, contract",
     points: [
-      "Designed and shipped the league website, logo and branding",
+      "Took leagun.com from concept to launch, with the logo and branding",
       "On-page SEO, structured data and Google Search Console",
       "Pages load in under 2 seconds",
+    ],
+  },
+  {
+    role: "Co-builder",
+    org: "Eplie, with Zain Ul Abdin",
+    when: "Oct 2026 – now",
+    where: "Remote",
+    points: [
+      "AI LinkedIn comment assistant: Chrome extension, web app and site",
+      "Rebuilt the site in React, built the dashboard and the AI fallback chain",
+      "CI, Cloudflare deploys and QA",
     ],
   },
   {
@@ -566,9 +678,9 @@ export const experience = [
 ];
 
 export const skills = [
-  { group: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Three.js"] },
+  { group: "Frontend & mobile", items: ["Next.js", "React", "React Native", "TypeScript", "Tailwind CSS", "GSAP", "Three.js"] },
   { group: "Backend", items: ["Node.js", "Express", "PostgreSQL", "MongoDB", "Prisma", "REST APIs", "JWT / OAuth"] },
-  { group: "Data", items: ["Python", "Pandas", "scikit-learn", "TensorFlow", "Power BI"] },
+  { group: "Data & AI", items: ["Python", "Pandas", "scikit-learn", "TensorFlow", "RAG", "Power BI"] },
   { group: "Shipping", items: ["SEO", "Core Web Vitals", "Vercel", "Stripe", "PayPal", "Search Console"] },
 ];
 
@@ -654,7 +766,7 @@ export const glucoAgri = {
 };
 
 export const stackFlat = [
-  "Next.js", "React", "TypeScript", "Node.js", "Express", "PostgreSQL", "MongoDB", "Prisma", "Tailwind CSS",
+  "Next.js", "React", "React Native", "TypeScript", "Node.js", "Express", "PostgreSQL", "MongoDB", "Prisma", "Tailwind CSS",
   "GSAP", "Three.js", "Python", "Pandas", "scikit-learn", "Power BI", "Vercel", "Stripe", "SEO",
 ];
 
