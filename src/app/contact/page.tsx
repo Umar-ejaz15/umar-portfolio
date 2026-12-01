@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { GitHubIcon, LinkedInIcon, Scribble } from "@/components/Icons";
 import { profile, resumeUrl } from "@/data/site";
@@ -18,6 +18,7 @@ const services = [
 export default function ContactPage() {
   return (
     <section className="dots relative min-h-[calc(100svh-4rem)] overflow-hidden py-16 md:py-24">
+      <JsonLd data={breadcrumbJsonLd("Contact", "/contact")} />
       <div className="wrap relative z-10 grid gap-16 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <h1 className="display">

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd, pageMeta, workJsonLd } from "@/lib/seo";
 import Link from "next/link";
 import { CtaBand } from "@/components/Bits";
 import { Devices3D } from "@/components/Scenes";
@@ -10,7 +10,12 @@ import { Marquee } from "@/components/motion/Fx";
 import { CountUp, Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { process, projects, stackFlat } from "@/data/site";
 
-export const metadata: Metadata = pageMeta({ title: "Projects & Case Studies", description: "21 live projects by Umer Ejaz: esports platforms, SaaS products, dashboards and online stores built with Next.js, each with HD screenshots.", path: "/work" });
+export const metadata: Metadata = pageMeta({
+  title: "Projects & Case Studies",
+  description:
+    "26 live projects by Umer Ejaz: SaaS products, AI & RAG apps, esports platforms, dashboards and online stores built with Next.js, MERN and React Native.",
+  path: "/work",
+});
 
 export default function WorkPage() {
   const featured = projects.filter((p) => p.featured);
@@ -24,6 +29,7 @@ export default function WorkPage() {
 
   return (
     <>
+      <JsonLd data={workJsonLd()} />
       <section className="dots relative overflow-hidden border-b border-line">
         <div className="wrap relative z-10 grid min-h-[76svh] items-center gap-8 py-14 lg:grid-cols-[1fr_1.1fr]">
           <div>

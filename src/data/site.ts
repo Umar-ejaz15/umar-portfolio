@@ -14,6 +14,7 @@ export const profile = {
   ],
   email: "umarejaz132@gmail.com",
   links: {
+    website: "https://www.umerejaz.com",
     linkedin: "https://www.linkedin.com/in/umerejazdev/",
     github: "https://github.com/Umar-ejaz15",
     oldPortfolio: "https://umarmernstack.vercel.app",

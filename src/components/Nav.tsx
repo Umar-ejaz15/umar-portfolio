@@ -204,6 +204,15 @@ export default function Nav() {
             </span>
           </Link>
 
+          {/* Crawlable & screen-reader accessible primary links in <header> HTML for SEO sitelinks */}
+          <ul className="sr-only">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href}>{item.label}</Link>
+              </li>
+            ))}
+          </ul>
+
           {/* Right side: Hover or Click the 3D Menu Trigger to reveal the Full-Page 3D Navbar */}
           <div className="flex items-center gap-2">
             <Link

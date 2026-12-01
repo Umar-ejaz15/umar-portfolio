@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { CtaBand } from "@/components/Bits";
 import { Scribble } from "@/components/Icons";
@@ -14,6 +14,7 @@ export default function WinsPage() {
   const firsts = wins.filter((w) => w.highlight);
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd("Wins", "/wins")} />
       <section className="dots relative overflow-hidden border-b border-line">
         <div className="wrap relative z-10 grid min-h-[80svh] items-center gap-8 py-14 lg:grid-cols-[1.1fr_1fr]">
           <div>

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { profile } from "@/data/site";
 import { retrievePortfolioContext, type RagChunk } from "@/lib/rag";
+import { SITE_URL } from "@/lib/seo";
 
 export const runtime = "nodejs";
 
@@ -193,7 +194,7 @@ export async function POST(req: NextRequest) {
         apiKey: openrouterKey,
         model,
         headers: {
-          "HTTP-Referer": "https://umerejaz.dev",
+          "HTTP-Referer": SITE_URL,
           "X-Title": "Ask Umer Portfolio Chat",
         },
       });

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd, pageMeta, pricingJsonLd } from "@/lib/seo";
 import { CtaBand } from "@/components/Bits";
 import { Check, Scribble } from "@/components/Icons";
 import { HoverToy, Toy } from "@/components/Toys2";
@@ -19,6 +19,7 @@ export const metadata: Metadata = pageMeta({
 export default function PricingPage() {
   return (
     <>
+      <JsonLd data={pricingJsonLd()} />
       {/* Hero */}
       <section className="dots relative overflow-hidden border-b border-line">
         <div className="wrap relative z-10 grid min-h-[68svh] items-center gap-8 py-16 md:grid-cols-[1.3fr_1fr]">

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd, pageMeta, servicesJsonLd } from "@/lib/seo";
 import Link from "next/link";
 import { CtaBand } from "@/components/Bits";
 import { Check } from "@/components/Icons";
@@ -8,7 +8,12 @@ import { Reveal, SplitWords, Stagger, StaggerItem, Tilt } from "@/components/mot
 import { process, profile } from "@/data/site";
 import { ServicesStory } from "@/components/sections/StoryBlocks";
 
-export const metadata: Metadata = pageMeta({ title: "Web Development Services", description: "Next.js websites, SaaS products, online stores, dashboards and speed and SEO audits by Umer Ejaz, each backed by a live project.", path: "/services" });
+export const metadata: Metadata = pageMeta({
+  title: "Web, SaaS & AI Automation Services",
+  description:
+    "Next.js websites, SaaS MVPs, online stores, AI & workflow automations, RAG chat, dashboards, and speed & SEO audits by Umer Ejaz, each backed by a live project.",
+  path: "/services",
+});
 
 const services = [
   {
@@ -46,6 +51,7 @@ const services = [
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={servicesJsonLd(services)} />
       <section className="dots relative overflow-hidden border-b border-line">
         <div className="wrap relative z-10 grid min-h-[70svh] items-center gap-8 py-16 md:grid-cols-[1.3fr_1fr]">
           <div>

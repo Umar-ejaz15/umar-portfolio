@@ -98,7 +98,7 @@ function buildChunks(): RagChunk[] {
       `Education: ${profile.education.degree} at ${profile.education.school} (${profile.education.years}).`,
       `Track record: ${numbers.map((n) => `${n.value}${n.suffix} ${n.label}`).join(", ")}.`,
       `Skills: ${skills.map((s) => `${s.group} (${s.items.join(", ")})`).join(". ")}.`,
-      `Contact: email ${profile.email}, LinkedIn ${profile.links.linkedin}, GitHub ${profile.links.github}.`,
+      `Contact: website ${profile.links.website}, email ${profile.email}, LinkedIn ${profile.links.linkedin}, GitHub ${profile.links.github}.`,
     ].join(" "),
     keywords: ["umer", "about", "bio", "skills", "stack", "location", "education", "contact", "hire", "linkedin", "email", "github"],
   });
