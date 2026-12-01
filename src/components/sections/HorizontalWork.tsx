@@ -45,7 +45,7 @@ export default function HorizontalWork({ projects, heading }: { projects: Projec
     <section ref={section} className="relative overflow-hidden bg-ink py-20 text-white lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-0" aria-label="Selected projects">
       <div className="wrap flex flex-wrap items-end justify-between gap-6">
         {heading}
-        <Link href="/work" className="btn border-[1.5px] border-white/40 text-white hover:bg-white hover:text-ink">ALL PROJECTS</Link>
+        <Link href="/work" className="btn border-[1.5px] border-white/40 text-white hover:bg-white hover:text-ink">ALL 26 PROJECTS →</Link>
       </div>
       <ul ref={track} className="mt-12 flex flex-col gap-12 px-5 lg:mt-14 lg:w-max lg:flex-row lg:gap-10 lg:pl-[max(1.25rem,calc((100vw-72rem)/2))] lg:pr-16">
         {projects.map((p) => (

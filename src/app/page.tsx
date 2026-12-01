@@ -17,7 +17,7 @@ import { numbers, projects, stackFlat, wins } from "@/data/site";
 export default function Home() {
   const featured = projects.filter((p) => p.featured);
   const bySlug = (s: string) => featured.find((p) => p.slug === s)!;
-  const picks = ["zp-battle-zone", "mnsuam-research-portal", "slidy", "noor-ul-quran"].map(bySlug);
+  const picks = ["vieromind", "datok", "eplie", "zp-battle-zone", "leagun", "slidy"].map(bySlug);
   const firsts = wins.filter((w) => w.highlight);
 
   return (
@@ -195,8 +195,8 @@ export default function Home() {
         projects={picks}
         heading={
           <div>
-            <h2 className="h2"><SplitWords text="A few things I've shipped" /></h2>
-            <p className="mt-4 max-w-md font-mono text-[0.9rem] leading-relaxed text-white/60">Four highlights. The full list, with case studies, lives on the Projects page.</p>
+            <h2 className="h2"><SplitWords text="Best things I've shipped" /></h2>
+            <p className="mt-4 max-w-md font-sans text-[0.98rem] leading-relaxed text-white/70">Six flagship builds across SaaS, AI, mobile, and client work. All 26 live case studies live on the Projects page.</p>
           </div>
         }
       />

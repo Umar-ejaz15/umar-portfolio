@@ -213,12 +213,26 @@ export default function Nav() {
             ))}
           </ul>
 
-          {/* Right side: Hover or Click the 3D Menu Trigger to reveal the Full-Page 3D Navbar */}
-          <div className="flex items-center gap-2">
+          {/* Right side: Quick Work & Pricing CTAs + Hover/Click 3D Menu Trigger */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Link
+              href="/work"
+              onClick={() => navigateWithFlip({ href: "/work", num: "02", label: "Projects" })}
+              className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 font-mono text-[0.75rem] font-semibold transition-all sm:h-10 sm:px-4 sm:text-[0.78rem] ${
+                isOn("/work")
+                  ? "bg-blue text-white shadow-sm"
+                  : "border border-blue/30 bg-blue/10 text-blue hover:bg-blue hover:text-white"
+              }`}
+            >
+              <span className="sm:hidden">Work</span>
+              <span className="hidden sm:inline">View My Work</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+
             <Link
               href="/pricing"
               onClick={() => navigateWithFlip({ href: "/pricing", num: "04", label: "Pricing" })}
-              className={`hidden rounded-full px-3.5 py-1.5 font-mono text-[0.78rem] font-semibold transition-colors sm:inline-flex ${
+              className={`hidden h-10 items-center rounded-full px-3.5 font-mono text-[0.78rem] font-semibold transition-colors md:inline-flex ${
                 isOn("/pricing")
                   ? "bg-blue text-white"
                   : "text-ink hover:bg-wash hover:text-blue"
