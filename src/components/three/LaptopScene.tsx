@@ -2,9 +2,8 @@
 
 import { Suspense, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows } from "@react-three/drei";
 import * as THREE from "three";
-import { FitWidth, Laptop, Studio, useScreens } from "./parts";
+import { FastShadow, FitWidth, Laptop, Studio, useScreens } from "./parts";
 
 function One({ src }: { src: string }) {
   const [t] = useScreens([src]);
@@ -25,7 +24,7 @@ function Rig({ children, reduced }: { children: React.ReactNode; reduced: boolea
 /** One laptop showing one project, for the project pages. */
 export default function LaptopScene({ src, reduced }: { src: string; reduced: boolean }) {
   return (
-    <Canvas dpr={[1, 1.75]} camera={{ position: [0, 1.5, 6.6], fov: 32 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 1.5, 6.6], fov: 32 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
       <Studio />
       <FitWidth width={4.2} z={6.6} y={1.5} />
       <Suspense fallback={null}>
@@ -34,7 +33,7 @@ export default function LaptopScene({ src, reduced }: { src: string; reduced: bo
             <One src={src} />
           </group>
         </Rig>
-        <ContactShadows position={[0, -0.97, 0]} opacity={0.3} color="#1b2a55" scale={9} blur={2.5} far={3} />
+        <FastShadow position={[0, -0.97, 0]} opacity={0.3} scale={9} blur={2.4} far={3} />
       </Suspense>
     </Canvas>
   );

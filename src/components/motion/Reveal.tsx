@@ -1,15 +1,15 @@
 "use client";
 
-import { motion, useInView, useMotionValue, useReducedMotion, useSpring, useTransform, animate } from "motion/react";
+import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, animate } from "motion/react";
 import { Children, useEffect, useRef, useState } from "react";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-/** Fades and lifts its content in when it scrolls into view. */
+/** Crisp 3D perspective lift-in when scrolled into view (zero blurry GPU thrashing). */
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 26,
   className = "",
   as = "div",
 }: {
@@ -24,18 +24,19 @@ export function Reveal({
   return (
     <M
       className={className}
-      initial={reduce ? false : { opacity: 0, y, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.9, ease, delay }}
+      style={reduce ? undefined : { transformPerspective: 1200 }}
+      initial={reduce ? false : { opacity: 0, y, rotateX: 8, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      transition={{ duration: 0.78, ease, delay }}
     >
       {children}
     </M>
   );
 }
 
-/** Reveals each child one after another. */
-export function Stagger({ children, className = "", gap = 0.08, as = "ul" }: { children: React.ReactNode; className?: string; gap?: number; as?: "ul" | "ol" | "div" }) {
+/** Reveals each child one after another with crisp 3D depth. */
+export function Stagger({ children, className = "", gap = 0.075, as = "ul" }: { children: React.ReactNode; className?: string; gap?: number; as?: "ul" | "ol" | "div" }) {
   const reduce = useReducedMotion();
   const M = motion[as];
   return (
@@ -43,7 +44,7 @@ export function Stagger({ children, className = "", gap = 0.08, as = "ul" }: { c
       className={className}
       initial={reduce ? false : "hide"}
       whileInView="show"
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
       variants={{ show: { transition: { staggerChildren: gap } } }}
     >
       {Children.map(children, (c) => c)}
@@ -56,13 +57,33 @@ export function StaggerItem({ children, className = "", as = "li" }: { children:
   return (
     <M
       className={className}
+      style={{ transformPerspective: 1200 }}
       variants={{
-        hide: { opacity: 0, y: 30, filter: "blur(6px)" },
-        show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease } },
+        hide: { opacity: 0, y: 28, rotateX: 10, scale: 0.97 },
+        show: { opacity: 1, y: 0, rotateX: 0, scale: 1, transition: { duration: 0.72, ease } },
       }}
     >
       {children}
     </M>
+  );
+}
+
+/** Scroll-scrubbed 3D depth hinge: gently pitches a showcase container out of perspective as you scroll past it. */
+export function ScrollTilt3D({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
+  const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 24 });
+  const rotateX = useTransform(smooth, [0, 1], [12, 0]);
+  const scale = useTransform(smooth, [0, 1], [0.95, 1]);
+  const y = useTransform(smooth, [0, 1], [36, 0]);
+
+  return (
+    <div ref={ref} style={{ perspective: 1400 }}>
+      <motion.div className={className} style={reduce ? undefined : { rotateX, scale, y, transformOrigin: "50% 100%" }}>
+        {children}
+      </motion.div>
+    </div>
   );
 }
 

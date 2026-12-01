@@ -7,14 +7,19 @@ import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { Studio, clay } from "./parts";
 import { stackIcons } from "@/data/stackIcons";
 
-/** Turns a 24x24 SVG path into an extruded, centred 3D shape. */
+const geoCache = new Map<string, THREE.ExtrudeGeometry>();
+
+/** Turns a 24x24 SVG path into an extruded, centred 3D shape (cached per path). */
 function logoGeometry(path: string) {
+  const hit = geoCache.get(path);
+  if (hit) return hit;
   const data = new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${path}"/></svg>`);
   const shapes = data.paths.flatMap((p) => SVGLoader.createShapes(p));
-  const geo = new THREE.ExtrudeGeometry(shapes, { depth: 1.4, bevelEnabled: true, bevelThickness: 0.35, bevelSize: 0.22, bevelSegments: 3, curveSegments: 10 });
+  const geo = new THREE.ExtrudeGeometry(shapes, { depth: 1.4, bevelEnabled: true, bevelThickness: 0.32, bevelSize: 0.2, bevelSegments: 2, curveSegments: 6 });
   geo.center();
   geo.scale(0.024, 0.024, 0.024);
-  geo.rotateX(Math.PI); // SVG y points down; rotating keeps the faces facing out (a negative scale would flip them)
+  geo.rotateX(Math.PI);
+  geoCache.set(path, geo);
   return geo;
 }
 
@@ -68,7 +73,7 @@ function Coin({ icon, position, onHover }: { icon: (typeof stackIcons)[number]; 
       }}
     >
       <mesh material={mats.coin} rotation-x={Math.PI / 2}>
-        <cylinderGeometry args={[0.42, 0.42, 0.1, 48]} />
+        <cylinderGeometry args={[0.42, 0.42, 0.1, 32]} />
       </mesh>
       <mesh geometry={geo} material={mats.logo} position={[0, 0, 0.06]} />
       <mesh geometry={geo} material={mats.logo} position={[0, 0, -0.06]} rotation-y={Math.PI} />
@@ -136,7 +141,7 @@ export default function StackOrbit({ progress }: { progress: React.RefObject<num
   const [name, setName] = useState<string | null>(null);
   return (
     <div className="relative h-full w-full">
-      <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0.3, 6.2], fov: 38 }} gl={{ antialias: true, alpha: true }}>
+      <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0.3, 6.2], fov: 38 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
         <Studio />
         <Suspense fallback={null}>
           <Orbit progress={progress} onHover={setName} />

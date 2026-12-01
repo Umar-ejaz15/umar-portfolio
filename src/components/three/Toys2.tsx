@@ -2,9 +2,9 @@
 
 import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Float, RoundedBox } from "@react-three/drei";
+import { Float, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
-import { Studio, clay, toy } from "./parts";
+import { FastShadow, FastStudio, Studio, clay, toy } from "./parts";
 
 /* Shared: a click starts a short animation clock. */
 function useKick(kick: number) {
@@ -321,18 +321,135 @@ export function PaperModel({ kick = 0 }: { kick?: number }) {
   );
 }
 
+/* ---------------- Coin stack: clear pricing, zero surprises ---------------- */
+
+function coinFaceTex() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#ffd60a";
+  g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = "#e6b800";
+  g.lineWidth = 14;
+  g.beginPath();
+  g.arc(128, 128, 102, 0, Math.PI * 2);
+  g.stroke();
+  const family = getComputedStyle(document.body).getPropertyValue("--font-geist-sans").trim() || "sans-serif";
+  g.fillStyle = "#0e0f14";
+  g.font = `800 124px ${family}`;
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText("$", 128, 134);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+
+export function CoinModel({ kick = 0, idleSpin = true }: { kick?: number; idleSpin?: boolean }) {
+  const g = useRef<THREE.Group>(null);
+  const topCoin = useRef<THREE.Group>(null);
+  const gem = useRef<THREE.Mesh>(null);
+  const since = useKick(kick);
+  const m = useMemo(
+    () => ({
+      gold: clay(toy.yellow),
+      goldFace: new THREE.MeshPhysicalMaterial({ map: coinFaceTex(), roughness: 0.28, metalness: 0.05, clearcoat: 0.65 }),
+      blue: clay(toy.blue),
+      pink: clay(toy.pink),
+      purple: clay(toy.purple),
+      white: clay(toy.white),
+    }),
+    [],
+  );
+
+  useFrame((s, dt) => {
+    if (!g.current || !topCoin.current || !gem.current) return;
+    const t = since(s.clock.elapsedTime);
+    if (t < 1.2) {
+      const k = t / 1.2;
+      const arc = Math.sin(k * Math.PI);
+      topCoin.current.position.y = 0.56 + arc * 0.95;
+      topCoin.current.rotation.y += dt * 11;
+      g.current.rotation.y += dt * 4.5;
+    } else {
+      topCoin.current.position.y = THREE.MathUtils.damp(topCoin.current.position.y, 0.56, 7, dt);
+      topCoin.current.rotation.y = THREE.MathUtils.damp(topCoin.current.rotation.y % (Math.PI * 2), 0, 5, dt);
+      if (idleSpin) g.current.rotation.y += dt * 0.55;
+    }
+    gem.current.position.y = 0.68 + Math.sin(s.clock.elapsedTime * 2.4) * 0.1;
+    gem.current.rotation.y += dt * 1.4;
+  });
+
+  return (
+    <group ref={g} position={[0, -0.25, 0]}>
+      {/* Base coin 1 */}
+      <group position={[0, 0, 0]}>
+        <mesh material={m.gold}>
+          <cylinderGeometry args={[0.72, 0.72, 0.18, 48]} />
+        </mesh>
+        <mesh material={m.blue} position={[0, 0, 0]} rotation-x={Math.PI / 2}>
+          <torusGeometry args={[0.72, 0.032, 14, 48]} />
+        </mesh>
+      </group>
+
+      {/* Mid coin 2, slightly offset for playful clay look */}
+      <group position={[0.08, 0.22, -0.05]}>
+        <mesh material={m.gold}>
+          <cylinderGeometry args={[0.7, 0.7, 0.18, 48]} />
+        </mesh>
+        <mesh material={m.pink} position={[0, 0, 0]} rotation-x={Math.PI / 2}>
+          <torusGeometry args={[0.7, 0.03, 14, 48]} />
+        </mesh>
+      </group>
+
+      {/* Top standing coin with $ face that pops & flips on click */}
+      <group ref={topCoin} position={[-0.04, 0.56, 0.04]}>
+        <mesh material={m.gold} rotation-x={Math.PI / 2}>
+          <cylinderGeometry args={[0.62, 0.62, 0.15, 48]} />
+        </mesh>
+        <mesh material={m.goldFace} position={[0, 0, 0.078]}>
+          <circleGeometry args={[0.56, 48]} />
+        </mesh>
+        <mesh material={m.goldFace} position={[0, 0, -0.078]} rotation-y={Math.PI}>
+          <circleGeometry args={[0.56, 48]} />
+        </mesh>
+        <mesh material={m.white}>
+          <torusGeometry args={[0.62, 0.035, 16, 48]} />
+        </mesh>
+      </group>
+
+      {/* Floating clay accent gem */}
+      <mesh ref={gem} material={m.purple} position={[0.78, 0.68, 0.25]}>
+        <octahedronGeometry args={[0.22, 0]} />
+      </mesh>
+      <RoundedBox args={[0.34, 0.22, 0.08]} radius={0.04} material={m.blue} position={[-0.78, 0.32, 0.28]} rotation={[0.15, 0.45, -0.2]} />
+    </group>
+  );
+}
+
 /* ---------------- Generic stage for a clickable toy ---------------- */
 
-export type ToyName = "rocket" | "plane" | "floppy" | "coffee" | "paper";
+export type ToyName = "rocket" | "plane" | "floppy" | "coffee" | "paper" | "coin";
 
 export function ToyStage({ name, kick, onClick, label, camZ = 4.2 }: { name: ToyName; kick: number; onClick?: () => void; label?: string; camZ?: number }) {
   const model =
-    name === "rocket" ? <RocketModel kick={kick} /> : name === "plane" ? <PlaneModel kick={kick} /> : name === "floppy" ? <FloppyModel kick={kick} label={label} /> : name === "paper" ? <PaperModel kick={kick} /> : <CoffeeModel kick={kick} />;
-  const y = name === "coffee" ? -0.95 : name === "rocket" ? 0.3 : 0;
-  const scale = name === "coffee" ? 1.15 : name === "rocket" ? 1.05 : name === "plane" ? 1.35 : 1;
+    name === "rocket"
+      ? <RocketModel kick={kick} />
+      : name === "plane"
+        ? <PlaneModel kick={kick} />
+        : name === "floppy"
+          ? <FloppyModel kick={kick} label={label} />
+          : name === "paper"
+            ? <PaperModel kick={kick} />
+            : name === "coin"
+              ? <CoinModel kick={kick} />
+              : <CoffeeModel kick={kick} />;
+  const y = name === "coffee" ? -0.95 : name === "rocket" ? 0.3 : name === "coin" ? -0.05 : 0;
+  const scale = name === "coffee" ? 1.15 : name === "rocket" ? 1.05 : name === "plane" ? 1.35 : name === "coin" ? 1.15 : 1;
   const tilt: [number, number, number] = name === "plane" ? [0.55, 0, -0.15] : [0, 0, 0];
   return (
-    <Canvas dpr={[1, 2]} camera={{ position: [0, 0.6, camZ], fov: 34 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0.6, camZ], fov: 34 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
       <Studio />
       <Suspense fallback={null}>
         <Float speed={1.4} rotationIntensity={0.15} floatIntensity={0.4}>
@@ -348,20 +465,28 @@ export function ToyStage({ name, kick, onClick, label, camZ = 4.2 }: { name: Toy
             <group scale={scale} rotation={tilt}>{model}</group>
           </group>
         </Float>
-        <ContactShadows position={[0, -1.2, 0]} opacity={0.28} scale={5} blur={2.4} far={3} color="#1b2a55" />
+        <FastShadow position={[0, -1.2, 0]} opacity={0.28} scale={5} blur={2.2} far={3} />
       </Suspense>
     </Canvas>
   );
 }
 
-/** Tiny always-spinning model, used in button hover pops. */
+/** Tiny always-spinning model, used in button hover pops — zero-PMREM FastStudio for instant <50ms pop. */
 export function MiniStage({ name }: { name: ToyName }) {
   return (
-    <Canvas dpr={[1, 2]} camera={{ position: [0, 0.3, 3.6], fov: 36 }} gl={{ antialias: true, alpha: true }}>
-      <Studio />
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0.3, 3.6], fov: 36 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
+      <FastStudio />
       <Suspense fallback={null}>
         <Spinner>
-          {name === "rocket" ? <RocketModel idleSpin={false} /> : name === "plane" ? <group rotation={[0.55, 0, 0]}><PlaneModel /></group> : name === "floppy" ? <FloppyModel label="cv.pdf" /> : <CoffeeModel />}
+          {name === "rocket"
+            ? <RocketModel idleSpin={false} />
+            : name === "plane"
+              ? <group rotation={[0.55, 0, 0]}><PlaneModel /></group>
+              : name === "floppy"
+                ? <FloppyModel label="cv.pdf" />
+                : name === "coin"
+                  ? <CoinModel idleSpin={false} />
+                  : <CoffeeModel />}
         </Spinner>
       </Suspense>
     </Canvas>

@@ -2,9 +2,9 @@
 
 import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Float, RoundedBox } from "@react-three/drei";
+import { Float, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
-import { Studio, clay, toy } from "./parts";
+import { FastShadow, Studio, clay, toy } from "./parts";
 import { RocketModel } from "./Toys2";
 
 const STOPS = [
@@ -38,7 +38,7 @@ function Island({ at, lit, color, children }: { at: THREE.Vector3; lit: () => bo
 }
 
 function Magnifier() {
-  const m = useMemo(() => ({ rim: clay(toy.blue), glass: new THREE.MeshPhysicalMaterial({ color: "#cfe3ff", transmission: 0.6, roughness: 0.05, thickness: 0.2, transparent: true, opacity: 0.7 }), handle: clay("#0e0f14") }), []);
+  const m = useMemo(() => ({ rim: clay(toy.blue), glass: new THREE.MeshPhysicalMaterial({ color: "#cfe3ff", roughness: 0.06, clearcoat: 1, transparent: true, opacity: 0.55 }), handle: clay("#0e0f14") }), []);
   return (
     <Float speed={2} floatIntensity={0.4} rotationIntensity={0.5}>
       <group position={[0, 0.65, 0]} rotation={[0.2, 0.4, 0.5]}>
@@ -188,11 +188,11 @@ function Flight({ progress }: { progress: React.RefObject<number> }) {
 /** Scroll-driven: the rocket flies the project route Understand → Design → Build → Ship. */
 export default function Pipeline({ progress }: { progress: React.RefObject<number> }) {
   return (
-    <Canvas dpr={[1, 1.75]} camera={{ position: [-1.6, 3.2, 7.4], fov: 40 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [-1.6, 3.2, 7.4], fov: 40 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
       <Studio />
       <Suspense fallback={null}>
         <Flight progress={progress} />
-        <ContactShadows position={[0, -0.6, 0]} opacity={0.25} scale={14} blur={2.6} far={3} color="#1b2a55" />
+        <FastShadow position={[0, -0.6, 0]} opacity={0.25} scale={14} blur={2.4} far={3} />
       </Suspense>
     </Canvas>
   );

@@ -38,7 +38,7 @@ export function CtaBand() {
   return (
     <section className="py-20 md:py-28">
       <div className="wrap">
-        <div className="relative rounded-3xl bg-blue px-8 py-14 text-white md:px-14 md:py-16">
+        <div className="relative overflow-hidden rounded-3xl bg-blue px-8 py-14 text-white shadow-[0_32px_68px_-30px_rgb(20_99_255/0.55)] ring-1 ring-white/20 md:px-14 md:py-16">
           <svg className="pointer-events-none absolute right-4 top-4 opacity-[0.14]" width="200" height="200" viewBox="0 0 100 100" aria-hidden="true">
             <defs>
               <pattern id="d" width="8" height="8" patternUnits="userSpaceOnUse">
@@ -50,7 +50,7 @@ export function CtaBand() {
           <div className="relative grid gap-8 md:grid-cols-[1.5fr_1fr] md:items-end">
             <div>
               <h2 className="h2"><SplitWords text="Is your site slow or hard to find?" /></h2>
-              <p className="mt-4 max-w-xl font-mono text-[0.95rem] leading-relaxed text-white/85">
+              <p className="mt-4 max-w-xl font-sans text-[1.02rem] leading-relaxed text-white/85">
                 Send me your URL with the word &ldquo;audit&rdquo; and I&apos;ll tell you what&apos;s costing you customers.
               </p>
             </div>

@@ -6,10 +6,11 @@ import BootGate from "@/components/BootGate";
 import HeroPortrait from "@/components/HeroPortrait";
 import { HoverToy } from "@/components/Toys2";
 import { Marquee, Parallax, Scramble, Terminal } from "@/components/motion/Fx";
-import { CountUp, Magnetic, Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { CountUp, Magnetic, Reveal, ScrollTilt3D, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import DebugCorner from "@/components/sections/DebugCorner";
 import { ScrollPipeline, StackGlobe } from "@/components/sections/FunSections";
 import HorizontalWork from "@/components/sections/HorizontalWork";
+import PricingSection from "@/components/sections/PricingSection";
 import { JourneyStory } from "@/components/sections/StoryBlocks";
 import { numbers, projects, stackFlat, wins } from "@/data/site";
 
@@ -23,14 +24,14 @@ export default function Home() {
     <>
       {/* 1. Hero: full screen */}
       <section className="dots relative overflow-hidden border-b border-line" aria-labelledby="hero-title">
-        <div className="wrap relative grid min-h-[calc(100svh-4rem)] items-center gap-6 pb-24 pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pb-20 lg:pt-6">
+        <div className="wrap relative z-10 grid min-h-[calc(100svh-4.5rem)] items-center gap-6 pb-24 pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pb-20 lg:pt-6">
           <BootGate className="relative z-10">
-            <Reveal className="flex items-center gap-3" y={12}>
-              <span className="grid size-12 place-items-center rounded-xl bg-ink text-white shadow-lg" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4" /></svg>
+            <Reveal className="glass-pill inline-flex items-center gap-3 rounded-2xl py-2 pl-2.5 pr-4" y={12}>
+              <span className="grid size-10 place-items-center rounded-xl bg-ink text-white shadow-md" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4" /></svg>
               </span>
-              <div className="font-mono text-[0.85rem] leading-tight">
-                <p className="font-semibold">Umer Ejaz</p>
+              <div className="font-mono text-[0.8rem] leading-tight">
+                <p className="font-semibold text-ink">Umer Ejaz</p>
                 <p className="flex items-center gap-1.5 text-body">
                   <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-[#28c26a] opacity-70" /><span className="relative inline-flex size-2 rounded-full bg-[#28c26a]" /></span>
                   Open to new projects
@@ -41,24 +42,24 @@ export default function Home() {
               <SplitWords text="I build websites" inView={false} delay={0.1} />{" "}
               <SplitWords text="that turn" inView={false} delay={0.25} />{" "}
               <span className="relative inline-block">
-                <SplitWords text="visitors" inView={false} delay={0.35} className="relative z-10" />
-                <Scribble className="absolute -bottom-1 left-[-3%] z-0 h-[0.28em] w-[106%]" />
+                <span className="serif-accent relative z-10 text-[1.1em] tracking-normal">visitors</span>
+                <Scribble className="absolute -bottom-1 left-[-3%] z-0 h-[0.26em] w-[106%]" />
               </span>{" "}
               <SplitWords text="into customers." inView={false} delay={0.45} />
             </h1>
             <Reveal delay={0.55}>
               <p className="copy mt-6 !max-w-[36rem]">
-                Next.js &amp; MERN developer from Multan, Pakistan. Fast on a phone, found on Google.
+                Next.js, MERN &amp; AI developer from Multan, Pakistan. Fast on a phone, found on Google, and engineered to convert.
               </p>
-              <p className="mt-3 font-mono text-[0.9rem] text-body">
+              <p className="mt-3 font-mono text-[0.86rem] text-body">
                 <span className="text-faint">currently shipping:</span>{" "}
-                <Scramble words={["SaaS products", "online stores", "dashboards", "landing pages", "esports platforms"]} className="font-semibold text-blue" />
+                <Scramble words={["SaaS products", "AI automations", "online stores", "3D web experiences", "mobile apps"]} className="font-semibold text-blue" />
               </p>
             </Reveal>
             <Reveal delay={0.65} className="mt-8 flex flex-wrap items-center gap-3">
               <HoverToy name="rocket"><Magnetic><a href="#story" className="btn btn-blue">READ THE STORY</a></Magnetic></HoverToy>
-              <HoverToy name="coffee"><Magnetic><Link href="/work" className="btn btn-line">SEE PROJECTS</Link></Magnetic></HoverToy>
-              
+              <HoverToy name="coffee"><Magnetic><Link href="/work" className="btn btn-line bg-white/75">SEE PROJECTS</Link></Magnetic></HoverToy>
+              <HoverToy name="coin"><Magnetic><Link href="/pricing" className="btn btn-line bg-white/75">PRICING</Link></Magnetic></HoverToy>
             </Reveal>
           </BootGate>
           <div id="hero-portrait" className="relative h-[52vh] min-h-[360px] lg:h-[min(76svh,46rem)]">
@@ -98,7 +99,7 @@ export default function Home() {
             <h2 id="play-title" className="h2"><SplitWords text="Take a break. Fix a bug." /></h2>
             <Reveal><p className="copy md:justify-self-end">Half of this job is finding bugs, the other half is explaining them to a rubber duck. The cat is just here for the warm laptop. Try all three. The bugs get faster.</p></Reveal>
           </div>
-          <Reveal y={40}><DebugCorner /></Reveal>
+          <ScrollTilt3D><DebugCorner /></ScrollTilt3D>
         </div>
       </section>
 
@@ -145,7 +146,7 @@ export default function Home() {
             <h2 id="who-title" className="h2 mt-3"><SplitWords text="Today, in one terminal." /></h2>
             <Reveal>
               <p className="copy mt-6">
-                Backend at VieroMind, tech at TechEon, President of the Data Science Society, and still studying. The data habit stuck: I measure
+                Backend at VieroMind, tech at TechEon, Technical Head at the Data Science Society, and still studying. The data habit stuck: I measure
                 first, then design.
               </p>
             </Reveal>
@@ -158,16 +159,16 @@ export default function Home() {
               ))}
             </Stagger>
           </div>
-          <Reveal y={40}>
+          <ScrollTilt3D>
             <Terminal
               lines={[
                 { cmd: "whoami", out: "umer-ejaz · next.js & mern developer · multan, pk" },
-                { cmd: "cat now.txt", out: "founding engineer @ vieromind\ncto @ techeon partners\npresident @ data science society mnsuam" },
+                { cmd: "cat now.txt", out: "founding engineer @ vieromind\ncto @ techeon partners\ntechnical head @ data science society mnsuam" },
                 { cmd: "git log --oneline | wc -l", out: "125 repos · 58 live deployments", tone: "ok" },
                 { cmd: "npm run hire-me", out: "✓ ready in 0.4s, linkedin.com/in/umerejazdev", tone: "ok" },
               ]}
             />
-          </Reveal>
+          </ScrollTilt3D>
         </div>
       </section>
 
@@ -202,6 +203,9 @@ export default function Home() {
 
       {/* 9. Process, as a scroll-driven 3D flight */}
       <ScrollPipeline />
+
+      {/* 10. Pricing preview */}
+      <PricingSection compact />
 
       <CtaBand />
     </>

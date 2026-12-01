@@ -2,9 +2,9 @@
 
 import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Float, RoundedBox } from "@react-three/drei";
+import { Float, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
-import { Studio, clay, toy } from "./parts";
+import { FastShadow, Studio, clay, toy } from "./parts";
 
 const gold = new THREE.MeshPhysicalMaterial({ color: "#e9b85c", metalness: 1, roughness: 0.22, clearcoat: 0.6, clearcoatRoughness: 0.15 });
 const plinth = clay("#f2f4f8");
@@ -17,9 +17,9 @@ export function Cup() {
       [0.16, 0.9], [0.34, 1.0], [0.55, 1.18], [0.7, 1.45], [0.78, 1.8], [0.8, 2.1], [0.84, 2.16], [0.78, 2.16],
       [0.72, 1.82], [0.64, 1.48], [0.5, 1.24], [0.0, 1.1],
     ].map(([x, y]) => new THREE.Vector2(x, y));
-    return new THREE.LatheGeometry(pts, 96);
+    return new THREE.LatheGeometry(pts, 56);
   }, []);
-  const handle = useMemo(() => new THREE.TorusGeometry(0.27, 0.05, 20, 48, Math.PI), []);
+  const handle = useMemo(() => new THREE.TorusGeometry(0.27, 0.05, 16, 36, Math.PI), []);
   return (
     <group>
       <mesh geometry={body} material={gold} />
@@ -69,13 +69,13 @@ function Spin({ children, reduced }: { children: React.ReactNode; reduced: boole
 /** A gold cup on a plinth with three medals for the three first places. */
 export default function TrophyScene({ reduced }: { reduced: boolean }) {
   return (
-    <Canvas dpr={[1, 1.75]} camera={{ position: [0, 1.4, 7.6], fov: 34 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 1.4, 7.6], fov: 34 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
       <Studio />
       <Suspense fallback={null}>
         <group position={[0, -1.35, 0]}>
           <Spin reduced={reduced}>
-            <RoundedBox args={[1.7, 0.42, 1.7]} radius={0.06} smoothness={4} material={plinth} position={[0, 0.21, 0]} />
-            <RoundedBox args={[1.35, 0.22, 1.35]} radius={0.05} smoothness={4} material={plinth} position={[0, 0.53, 0]} />
+            <RoundedBox args={[1.7, 0.42, 1.7]} radius={0.06} smoothness={3} material={plinth} position={[0, 0.21, 0]} />
+            <RoundedBox args={[1.35, 0.22, 1.35]} radius={0.05} smoothness={3} material={plinth} position={[0, 0.53, 0]} />
             <group position={[0, 0.64, 0]} scale={0.95}>
               <Cup />
             </group>
@@ -84,7 +84,7 @@ export default function TrophyScene({ reduced }: { reduced: boolean }) {
         <Medal color={toy.pink} position={[-1.55, 1.0, 0.6]} phase={0} reduced={reduced} />
         <Medal color={toy.blue} position={[1.6, 0.6, 0.4]} phase={1.6} reduced={reduced} />
         <Medal color={toy.purple} position={[1.3, -0.7, 1.3]} phase={3.1} reduced={reduced} />
-        <ContactShadows position={[0, -1.35, 0]} opacity={0.3} scale={8} color="#1b2a55" blur={2.4} far={3} />
+        <FastShadow position={[0, -1.35, 0]} opacity={0.3} scale={8} blur={2.2} far={3} />
       </Suspense>
     </Canvas>
   );

@@ -8,8 +8,8 @@ import type { MorphTarget } from "./three/LoaderScene";
 const LoaderScene = dynamic(() => import("./three/LoaderScene"), { ssr: false });
 
 const PHOTO = "/tex/events/profile-photo.webp";
-const MIN_MS = 1400; // long enough to see the robot, short enough not to annoy
-const MAX_MS = 14000; // never trap anyone behind a slow asset
+const MIN_MS = 480; // crisp & snappy — shows the dot robot without making visitors wait
+const MAX_MS = 3200; // hard cap so slow devices enter fast
 
 const LINES = ["Compiling pixels", "Warming up the GPU", "Waking the rubber duck", "Feeding the office cat", "Polishing the 3D logos", "Almost there"];
 
@@ -50,32 +50,35 @@ export default function Loader() {
     setTargetState(target.current);
     if (webgl && !reduced) setScene("3d");
 
-    // What has to be ready before the page is shown.
+    // Only block on what the above-the-fold hero actually needs; warm everything else in the background.
     const waitFor = <T,>(p: Promise<T>) => p.then(() => undefined).catch(() => undefined);
     const tasks: Promise<void>[] = [
       waitFor(document.fonts?.ready ?? Promise.resolve()),
-      new Promise<void>((res) => (document.readyState === "complete" ? res() : window.addEventListener("load", () => res(), { once: true }))),
     ];
     if (target.current) {
       tasks.push(
         waitFor(import("./three/cloud").then((m) => m.getCloud(PHOTO, target.current!.n))),
-        // the hero canvas has drawn its first frame of dots
         new Promise<void>((res) => {
           if (boot.heroReady()) return res();
           const off = boot.subscribe(() => boot.heroReady() && (off(), res()));
         }),
       );
     }
-    if (el) {
-      // code for the 3D toys further down the home page, so scrolling never waits on it
-      tasks.push(
-        waitFor(import("./three/StoryScenes")),
-        waitFor(import("./three/Toys")),
-        waitFor(import("./three/Cat")),
-        waitFor(import("./three/BugGame")),
-        waitFor(import("./three/StackOrbit")),
-        waitFor(import("./three/Pipeline")),
-      );
+    // Passively warm 3D Navbar + below-the-fold 3D chunks after initial paint so they open instantly
+    const warm = () => {
+      void import("./three/NavScene");
+      if (el) {
+        void import("./three/StoryScenes");
+        void import("./three/Toys");
+        void import("./three/Cat");
+        void import("./three/StackOrbit");
+        void import("./three/Pipeline");
+      }
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(warm);
+    } else {
+      globalThis.setTimeout(warm, 600);
     }
     let done = 0;
     tasks.forEach((t) => t.then(() => done++));

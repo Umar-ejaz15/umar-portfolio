@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMeta({ title: "What I’m Doing Now", desc
 const now = [
   { where: "VieroMind", what: "Founding Engineer on the backend: APIs, auth and the database behind a mental-wellbeing product.", link: "/work/moodflow" },
   { where: "TechEon Partners", what: "CTO. Running the company platform and the tech side of client growth systems.", link: "/work/techeon" },
-  { where: "Data Science Society MNSUAM", what: "President for 2026–27. Planning workshops, hackathons and technical sessions for students.", link: "/wins" },
+  { where: "Data Science Society MNSUAM", what: "Technical Head. Leading AI and ML projects, model deployments and mentoring students in data science.", link: "/wins" },
   { where: "MNS University of Agriculture", what: "Final stretch of a BS in Data Science, graduating in 2027.", link: "/about" },
   { where: "Freelance", what: "Taking on a small number of Next.js websites, SaaS builds and speed and SEO audits.", link: "/services" },
   { where: "LinkedIn", what: "Writing short posts for founders about site speed, SEO and the small things that lose customers.", link: "https://www.linkedin.com/in/umerejazdev/" },

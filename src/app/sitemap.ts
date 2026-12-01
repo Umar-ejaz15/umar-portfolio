@@ -10,12 +10,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/about", 0.8, "monthly"],
     ["/wins", 0.7, "yearly"],
     ["/services", 0.8, "monthly"],
+    ["/pricing", 0.85, "monthly"],
     ["/contact", 0.7, "yearly"],
     ["/resume", 0.6, "monthly"],
     ["/archive", 0.5, "yearly"],
     ["/now", 0.5, "monthly"],
     ["/uses", 0.4, "yearly"],
     ["/colophon", 0.3, "yearly"],
+    ["/legal", 0.3, "yearly"],
   ];
   return [
     ...pages.map(([path, priority, changeFrequency]) => ({ url: `${SITE_URL}${path}`, lastModified: now, changeFrequency, priority })),

@@ -24,11 +24,13 @@ export default function WorkPage() {
 
   return (
     <>
-      <section className="dots border-b border-line">
-        <div className="wrap grid min-h-[78svh] items-center gap-8 py-14 lg:grid-cols-[1fr_1.1fr]">
+      <section className="dots relative overflow-hidden border-b border-line">
+        <div className="wrap relative z-10 grid min-h-[76svh] items-center gap-8 py-14 lg:grid-cols-[1fr_1.1fr]">
           <div>
-            <h1 className="text-[clamp(3.5rem,9vw,7rem)] leading-[0.92]">
-              <SplitWords text="Projects" inView={false} />
+            <p className="font-mono text-[0.8rem] uppercase tracking-[0.08em] text-blue">Selected work</p>
+            <h1 className="mt-3 text-[clamp(3.5rem,9vw,7rem)] leading-[0.92]">
+              <SplitWords text="Shipped" inView={false} />{" "}
+              <span className="serif-accent text-[1.06em] text-blue">projects</span>
             </h1>
             <Reveal delay={0.2}>
               <p className="copy mt-6">

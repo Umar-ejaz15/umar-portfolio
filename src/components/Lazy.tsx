@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
  * Off-screen 3D canvases are released, which keeps the GPU light and
  * stays under the browser's limit on live WebGL contexts.
  */
-export function WhenVisible({ children, className = "h-full w-full", margin = "100% 0px" }: { children: React.ReactNode; className?: string; margin?: string }) {
+export function WhenVisible({ children, className = "h-full w-full", margin = "120% 0px" }: { children: React.ReactNode; className?: string; margin?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(false);
   useEffect(() => {

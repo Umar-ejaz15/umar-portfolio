@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CtaBand } from "@/components/Bits";
 import { Check } from "@/components/Icons";
 import { HoverToy, Toy } from "@/components/Toys2";
-import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { Reveal, SplitWords, Stagger, StaggerItem, Tilt } from "@/components/motion/Reveal";
 import { process, profile } from "@/data/site";
 import { ServicesStory } from "@/components/sections/StoryBlocks";
 
@@ -30,10 +30,10 @@ const services = [
     proof: { name: "Mala by Kashmala", slug: "mala-by-kashmala" },
   },
   {
-    title: "Dashboards and data",
-    body: "My degree is in Data Science, so I like turning messy numbers into a page people can read.",
-    points: ["Interactive charts and maps", "Filters, comparisons and forecasts", "Clean data pipelines behind them"],
-    proof: { name: "Pakistan Census Dashboard", slug: "census-dashboard" },
+    title: "Dashboards, data and automations",
+    body: "My degree is in Data Science, and I build custom workflow automations, RAG chat over company data, and clear reporting dashboards.",
+    points: ["Lead, email, CRM, Slack and webhook automations", "RAG chat and LLM workflows grounded in your own data", "Interactive charts, maps and clean data pipelines"],
+    proof: { name: "Ask Datok", slug: "datok" },
   },
   {
     title: "Speed and SEO audit",
@@ -46,10 +46,15 @@ const services = [
 export default function ServicesPage() {
   return (
     <>
-      <section className="dots border-b border-line">
-        <div className="wrap grid min-h-[70svh] items-center gap-8 py-16 md:grid-cols-[1.3fr_1fr]">
+      <section className="dots relative overflow-hidden border-b border-line">
+        <div className="wrap relative z-10 grid min-h-[70svh] items-center gap-8 py-16 md:grid-cols-[1.3fr_1fr]">
           <div>
-            <h1 className="text-[clamp(3rem,8vw,6.25rem)] leading-[0.92]"><SplitWords text="What I can build for you" inView={false} /></h1>
+            <p className="font-mono text-[0.8rem] uppercase tracking-[0.08em] text-blue">Capabilities</p>
+            <h1 className="mt-3 text-[clamp(3rem,8vw,6.25rem)] leading-[0.92]">
+              <SplitWords text="What I can" inView={false} />{" "}
+              <span className="serif-accent text-[1.06em] text-blue">build</span>{" "}
+              <SplitWords text="for you" inView={false} delay={0.16} />
+            </h1>
             <Reveal delay={0.2}>
               <p className="copy mt-6">Five things I do well, each with a live project you can open right now. No templates, no page builders: real code you own.</p>
             </Reveal>
@@ -71,16 +76,19 @@ export default function ServicesPage() {
       <section className="border-t border-line py-20 md:py-28" aria-labelledby="detail">
         <div className="wrap mb-10"><h2 id="detail" className="h2"><SplitWords text="Each one, with proof" /></h2></div>
         <Stagger as="ol" className="wrap space-y-6">
-          {services.map((s) => (
-            <StaggerItem key={s.title} className="group grid gap-6 rounded-3xl border border-line bg-white p-7 transition-colors duration-300 hover:border-blue/40 hover:bg-wash md:grid-cols-[1.2fr_1fr_auto] md:items-center md:p-10">
-              <div>
-                <h2 className="text-[clamp(1.6rem,3vw,2.25rem)] transition-colors group-hover:text-blue">{s.title}</h2>
-                <p className="copy mt-3">{s.body}</p>
-              </div>
-              <ul className="space-y-2 font-mono text-[0.85rem] text-body">
-                {s.points.map((pt) => <li key={pt} className="flex gap-3"><Check />{pt}</li>)}
-              </ul>
-              <Link href={`/work/${s.proof.slug}`} className="mlink shrink-0">See {s.proof.name}</Link>
+          {services.map((s, i) => (
+            <StaggerItem key={s.title}>
+              <Tilt max={3} className="glass-card group grid gap-6 rounded-3xl p-7 md:grid-cols-[1.2fr_1fr_auto] md:items-center md:p-10">
+                <div>
+                  <span className="serif-accent text-2xl text-blue">0{i + 1}</span>
+                  <h2 className="mt-1 text-[clamp(1.6rem,3vw,2.25rem)] transition-colors group-hover:text-blue">{s.title}</h2>
+                  <p className="copy mt-3">{s.body}</p>
+                </div>
+                <ul className="space-y-2 font-sans text-[0.9rem] text-body">
+                  {s.points.map((pt) => <li key={pt} className="flex items-start gap-2.5"><span className="mt-0.5 shrink-0"><Check /></span><span>{pt}</span></li>)}
+                </ul>
+                <Link href={`/work/${s.proof.slug}`} className="mlink shrink-0">See {s.proof.name} →</Link>
+              </Tilt>
             </StaggerItem>
           ))}
         </Stagger>
@@ -100,6 +108,7 @@ export default function ServicesPage() {
           </Stagger>
           <Reveal className="mt-14 flex flex-wrap gap-3">
             <HoverToy name="plane"><a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="btn btn-blue">START ON LINKEDIN</a></HoverToy>
+            <HoverToy name="coin"><Link href="/pricing" className="btn btn-line">SEE PRICING</Link></HoverToy>
             <HoverToy name="plane"><a href={`mailto:${profile.email}`} className="btn btn-line">EMAIL ME</a></HoverToy>
           </Reveal>
         </div>

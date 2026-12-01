@@ -6,7 +6,7 @@ import { Check, Scribble } from "@/components/Icons";
 import { Keycaps } from "@/components/Toys";
 import { OfficeCat } from "@/components/sections/FunSections";
 import { Parallax } from "@/components/motion/Fx";
-import { Magnetic, Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { Magnetic, Reveal, ScrollTilt3D, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { JourneyStory } from "@/components/sections/StoryBlocks";
 import { experience, profile, resumeUrl, skills } from "@/data/site";
 
@@ -24,8 +24,8 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="dots overflow-hidden border-b border-line">
-        <div className="wrap grid min-h-[82svh] items-center gap-12 py-16 lg:grid-cols-[1.15fr_1fr]">
+      <section className="dots relative overflow-hidden border-b border-line">
+        <div className="wrap relative z-10 grid min-h-[80svh] items-center gap-12 py-16 lg:grid-cols-[1.15fr_1fr]">
           <div>
             <h1 className="text-[clamp(3.25rem,8vw,6.5rem)] leading-[0.92]">
               <SplitWords text="Hi, I'm Umer." inView={false} />
@@ -126,9 +126,9 @@ export default function AboutPage() {
               </div>
             </Reveal>
           </div>
-          <div className="h-[340px] overflow-hidden rounded-3xl border border-line bg-white sm:h-[460px] md:h-[540px]">
+          <ScrollTilt3D className="glass-card h-[340px] overflow-hidden rounded-3xl sm:h-[460px] md:h-[540px]">
             <Keycaps labels={keys} />
-          </div>
+          </ScrollTilt3D>
         </div>
       </section>
 

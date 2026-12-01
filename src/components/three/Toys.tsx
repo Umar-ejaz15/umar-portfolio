@@ -2,9 +2,9 @@
 
 import { Suspense, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ContactShadows, Float, RoundedBox } from "@react-three/drei";
+import { Float } from "@react-three/drei";
 import * as THREE from "three";
-import { Studio, clay, toy } from "./parts";
+import { FastShadow, Studio, clay, toy } from "./parts";
 
 /* ---------------- Rubber duck: the classic debugging partner ---------------- */
 
@@ -78,7 +78,7 @@ export function DuckModel({ squeak }: { squeak: number }) {
 export function DuckScene({ onSqueak }: { onSqueak?: () => void }) {
   const [n, setN] = useState(0);
   return (
-    <Canvas dpr={[1, 2]} camera={{ position: [0.6, 1.4, 4.4], fov: 34 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0.6, 1.4, 4.4], fov: 34 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
       <Studio />
       <Suspense fallback={null}>
         <Float speed={1.6} rotationIntensity={0.15} floatIntensity={0.35}>
@@ -95,7 +95,7 @@ export function DuckScene({ onSqueak }: { onSqueak?: () => void }) {
             <DuckModel squeak={n} />
           </group>
         </Float>
-        <ContactShadows position={[0, -0.8, 0]} opacity={0.3} scale={5} blur={2.2} far={2} color="#1b2a55" />
+        <FastShadow position={[0, -0.8, 0]} opacity={0.3} scale={5} blur={2.1} far={2} />
       </Suspense>
     </Canvas>
   );
@@ -153,7 +153,7 @@ function BugModel({ fixed }: { fixed: boolean }) {
 
 export function BugScene({ fixed, onFix }: { fixed: boolean; onFix: () => void }) {
   return (
-    <Canvas dpr={[1, 2]} camera={{ position: [0, 2.2, 4.6], fov: 36 }} gl={{ antialias: true, alpha: true }} onCreated={({ camera }) => camera.lookAt(0, 0.3, 0)}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 2.2, 4.6], fov: 36 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} onCreated={({ camera }) => camera.lookAt(0, 0.3, 0)}>
       <Studio />
       <Suspense fallback={null}>
         <group
@@ -166,7 +166,7 @@ export function BugScene({ fixed, onFix }: { fixed: boolean; onFix: () => void }
         >
           <BugModel fixed={fixed} />
         </group>
-        <ContactShadows position={[0, 0, 0]} opacity={0.3} scale={6} blur={2} far={2} color="#1b2a55" />
+        <FastShadow position={[0, 0, 0]} opacity={0.3} scale={6} blur={2} far={2} />
       </Suspense>
     </Canvas>
   );

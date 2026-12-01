@@ -2,9 +2,9 @@
 
 import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Float, RoundedBox } from "@react-three/drei";
+import { Float, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
-import { FitWidth, Studio, clay, toy } from "./parts";
+import { FastShadow, FitWidth, Studio, clay, toy } from "./parts";
 
 /** A round orange office cat. Eyes follow the cursor, tail swishes, blinks; `pet` changes trigger a hop and a purr wiggle. */
 export function CatModel({ pet = 0 }: { pet?: number }) {
@@ -150,7 +150,7 @@ export function CatModel({ pet = 0 }: { pet?: number }) {
 export default function CatScene({ pet, onPet }: { pet: number; onPet: () => void }) {
   const laptop = useMemo(() => ({ base: clay("#cfd4de"), screen: clay("#1d2a4d"), key: clay("#2b303b") }), []);
   return (
-    <Canvas dpr={[1, 2]} camera={{ position: [0, 1.4, 4.6], fov: 34 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 1.4, 4.6], fov: 34 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
       <Studio />
       <FitWidth width={2.8} z={4.6} y={1.4} lookY={0.7} />
       <Suspense fallback={null}>
@@ -177,7 +177,7 @@ export default function CatScene({ pet, onPet }: { pet: number; onPet: () => voi
             </group>
           </group>
         </Float>
-        <ContactShadows position={[0, -0.25, 0]} opacity={0.3} scale={5} blur={2.2} far={2} color="#1b2a55" />
+        <FastShadow position={[0, -0.25, 0]} opacity={0.3} scale={5} blur={2.1} far={2} />
       </Suspense>
     </Canvas>
   );

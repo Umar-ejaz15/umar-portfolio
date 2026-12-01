@@ -2,9 +2,9 @@
 
 import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Float, RoundedBox } from "@react-three/drei";
+import { Float, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
-import { BrowserCard, FitWidth, Laptop, Phone, Studio, clay, toy, useScreens } from "./parts";
+import { BrowserCard, FastShadow, FitWidth, Laptop, Phone, Studio, clay, toy, useScreens } from "./parts";
 import { CoffeeModel, FloppyModel, RocketModel } from "./Toys2";
 import { Cup, Medal } from "./TrophyScene";
 import { DuckModel } from "./Toys";
@@ -110,7 +110,7 @@ function Look({ children }: { children: React.ReactNode }) {
 /** Five 3D scenes for the five chapters of the home page story. */
 export function JourneyScene({ active, reduced, screen, photo }: { active: number; reduced: boolean; screen: string; photo: string }) {
   return (
-    <Canvas dpr={[1, 1.75]} camera={{ position: [0, 1.1, 8.4], fov: 34 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 1.1, 8.4], fov: 34 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
       <Studio />
       <FitWidth width={4.9} z={8.4} y={1.1} />
       <Suspense fallback={null}>
@@ -153,7 +153,7 @@ export function JourneyScene({ active, reduced, screen, photo }: { active: numbe
             <Shapes />
           </Stage>
         </Look>
-        <ContactShadows position={[0, -1.3, 0]} opacity={0.3} scale={8} blur={2.4} far={3} color="#1b2a55" />
+        <FastShadow position={[0, -1.3, 0]} opacity={0.3} scale={8} blur={2.2} far={3} />
       </Suspense>
     </Canvas>
   );
@@ -209,14 +209,14 @@ function Platform({ screen }: { screen: string }) {
 /** Project walk-through: the live site's screenshots on a laptop, then a phone for the mobile step. */
 export function WalkScene({ images, active, phoneAt, reduced }: { images: string[]; active: number; phoneAt: number; reduced: boolean }) {
   return (
-    <Canvas dpr={[1, 1.75]} camera={{ position: [0, 1.4, 7.8], fov: 32 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 1.4, 7.8], fov: 32 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
       <Studio />
       <FitWidth width={4.1} z={7.8} y={1.4} />
       <Suspense fallback={null}>
         <Look>
           <Devices images={images} active={active} phoneAt={phoneAt} reduced={reduced} />
         </Look>
-        <ContactShadows position={[0, -0.94, 0]} opacity={0.3} scale={9} blur={2.4} far={3} color="#1b2a55" />
+        <FastShadow position={[0, -0.94, 0]} opacity={0.3} scale={9} blur={2.2} far={3} />
       </Suspense>
     </Canvas>
   );
@@ -312,7 +312,7 @@ function SaasStack() {
 
 export function ServicesScene({ active, reduced }: { active: number; reduced: boolean }) {
   return (
-    <Canvas dpr={[1, 1.75]} camera={{ position: [0, 1.1, 8.4], fov: 34 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 1.1, 8.4], fov: 34 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
       <Studio />
       <FitWidth width={4.9} z={8.4} y={1.1} />
       <Suspense fallback={null}>
@@ -339,7 +339,7 @@ export function ServicesScene({ active, reduced }: { active: number; reduced: bo
             </group>
           </Stage>
         </Look>
-        <ContactShadows position={[0, -1.3, 0]} opacity={0.3} scale={8} blur={2.4} far={3} color="#1b2a55" />
+        <FastShadow position={[0, -1.3, 0]} opacity={0.3} scale={8} blur={2.2} far={3} />
       </Suspense>
     </Canvas>
   );

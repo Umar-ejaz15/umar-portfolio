@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -8,6 +9,9 @@ import Loader from "@/components/Loader";
 import { preload } from "react-dom";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import { ScrollProgress } from "@/components/motion/Fx";
+import CursorGlow from "@/components/motion/CursorGlow";
+import PageFlipVeil from "@/components/motion/PageFlipVeil";
+import AskUmer from "@/components/AskUmer";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, JsonLd, KEYWORDS, SITE_NAME, SITE_URL, siteJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -26,6 +30,14 @@ export const metadata: Metadata = {
   category: "technology",
 };
 
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
 
@@ -33,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   // the hero portrait is the first thing the loader needs
   preload("/tex/events/profile-photo.webp", { as: "image", fetchPriority: "high" });
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${instrumentSerif.variable}`}>
       <body>
         <noscript>
           <style>{"#boot-loader{display:none}"}</style>
@@ -48,9 +60,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <SmoothScroll />
         <ScrollProgress />
+        <CursorGlow />
+        <PageFlipVeil />
         <Nav />
         <main id="main">{children}</main>
         <Footer />
+        <AskUmer />
       </body>
     </html>
   );

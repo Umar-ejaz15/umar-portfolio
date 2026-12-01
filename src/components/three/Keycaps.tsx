@@ -5,9 +5,9 @@
 // physics engine download.
 import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ContactShadows, RoundedBox } from "@react-three/drei";
+import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
-import { Studio, clay } from "./parts";
+import { FastShadow, Studio, clay } from "./parts";
 
 /* ---------------- Keycaps with skill legends ---------------- */
 
@@ -198,12 +198,12 @@ function FitTray() {
 /** Keycaps for each skill fall into a tray. Click one to throw it. */
 export function KeycapsScene({ labels, reduced }: { labels: string[]; reduced: boolean }) {
   return (
-    <Canvas dpr={[1, 2]} camera={{ position: labels.length <= 6 ? [0, 4.3, 3.9] : labels.length <= 10 ? [0, 5.2, 4.6] : [0, 6.2, 5.4], fov: 40 }} gl={{ antialias: true, alpha: true }} onCreated={({ camera }) => camera.lookAt(0, 0.2, 0)}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: labels.length <= 6 ? [0, 4.3, 3.9] : labels.length <= 10 ? [0, 5.2, 4.6] : [0, 6.2, 5.4], fov: 40 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} onCreated={({ camera }) => camera.lookAt(0, 0.2, 0)}>
       <Studio />
       <Suspense fallback={null}>
         <FitTray />
         <Keys labels={labels} reduced={reduced} />
-        <ContactShadows position={[0, 0.001, 0]} opacity={0.3} scale={12} blur={2} far={2} color="#1b2a55" />
+        <FastShadow position={[0, 0.001, 0]} opacity={0.3} scale={12} blur={2} far={2} />
       </Suspense>
     </Canvas>
   );

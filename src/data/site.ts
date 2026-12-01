@@ -10,7 +10,7 @@ export const profile = {
   now: [
     { title: "Founding Engineer", org: "VieroMind", href: "https://vieromind.com" },
     { title: "CTO", org: "TechEon Partners", href: "https://www.techeon.org" },
-    { title: "President", org: "Data Science Society MNSUAM" },
+    { title: "Technical Head", org: "Data Science Society MNSUAM" },
   ],
   email: "umarejaz132@gmail.com",
   links: {
@@ -654,13 +654,12 @@ export const experience = [
     ],
   },
   {
-    role: "President (2026–27), previously Technical Head",
+    role: "Technical Head",
     org: "Data Science Society MNSUAM",
     when: "Sep 2023 – now",
     where: "Multan",
     points: [
-      "Elected President for the 2026–27 term: workshops, hackathons and technical sessions",
-      "As Technical Head, led the society's AI and ML projects and deployments",
+      "Led the society's AI and ML projects and model deployments",
       "Mentor members on data science and development",
       "Python, TensorFlow, scikit-learn, Pandas",
     ],
@@ -680,7 +679,7 @@ export const experience = [
 export const skills = [
   { group: "Frontend & mobile", items: ["Next.js", "React", "React Native", "TypeScript", "Tailwind CSS", "GSAP", "Three.js"] },
   { group: "Backend", items: ["Node.js", "Express", "PostgreSQL", "MongoDB", "Prisma", "REST APIs", "JWT / OAuth"] },
-  { group: "Data & AI", items: ["Python", "Pandas", "scikit-learn", "TensorFlow", "RAG", "Power BI"] },
+  { group: "Data, AI & Automations", items: ["Python", "RAG", "LLM APIs", "Workflow Automations", "Webhooks", "Pandas", "scikit-learn", "TensorFlow", "Power BI"] },
   { group: "Shipping", items: ["SEO", "Core Web Vitals", "Vercel", "Stripe", "PayPal", "Search Console"] },
 ];
 
@@ -731,7 +730,7 @@ export const chapters = [
   {
     year: "2025–26",
     title: "Three first places",
-    body: "Our needle-free diabetes monitor GLUCO-AGRI won AgriThon at UAF, Venture Spark at MNSUAM and Entrevista at NCBA. I also became President of the Data Science Society.",
+    body: "Our needle-free diabetes monitor GLUCO-AGRI won AgriThon at UAF, Venture Spark at MNSUAM and Entrevista at NCBA, while I served as Technical Head of the Data Science Society.",
     image: "/events/agrithon-2025.jpg",
   },
   {
@@ -771,3 +770,133 @@ export const stackFlat = [
 ];
 
 export const resumeUrl = "/resume/Umer-Ejaz-Resume.pdf";
+
+export type PricingTier = {
+  id: string;
+  name: string;
+  badge?: string;
+  price: string;
+  unit: string;
+  timeline: string;
+  summary: string;
+  features: string[];
+  proof: { name: string; slug: string };
+  ctaLabel: string;
+  highlighted?: boolean;
+};
+
+export const pricingTiers: PricingTier[] = [
+  {
+    id: "website",
+    name: "Business Website",
+    price: "$450",
+    unit: "starting at",
+    timeline: "5–7 days",
+    summary:
+      "A fast, SEO-ready site built in real code that explains what you do in one screen and turns visitors into leads.",
+    features: [
+      "Custom Next.js & Tailwind build (no templates)",
+      "Mobile-first layout tested on real devices",
+      "On-page SEO, structured data & Search Console",
+      "Lead form, analytics & fast Vercel deployment",
+      "100% source code ownership from day one",
+    ],
+    proof: { name: "Leagun Technologies", slug: "leagun" },
+    ctaLabel: "BOOK A WEBSITE",
+  },
+  {
+    id: "saas-mvp",
+    name: "Web App & SaaS MVP",
+    badge: "Most popular",
+    price: "$1,500",
+    unit: "starting at",
+    timeline: "2–4 weeks",
+    summary:
+      "End-to-end product engineering for founders: authentication, database, payments, dashboards and production deploy.",
+    features: [
+      "Full-stack Next.js, Node.js & PostgreSQL / MongoDB",
+      "Role-based auth, user & admin dashboards",
+      "Stripe, PayPal, JazzCash or custom checkout",
+      "Clean REST APIs tuned for speed & reliability",
+      "14 days of post-launch fixes and handover",
+    ],
+    proof: { name: "VieroMind", slug: "vieromind" },
+    ctaLabel: "BUILD MY MVP",
+    highlighted: true,
+  },
+  {
+    id: "ai-automation",
+    name: "AI & Automations",
+    price: "$800",
+    unit: "starting at",
+    timeline: "1–2 weeks",
+    summary:
+      "Custom AI workflows, RAG assistants grounded in your own data, and automations that cut repetitive manual work.",
+    features: [
+      "RAG chat & search over your company docs or data",
+      "Automated lead, email, CRM & webhook workflows",
+      "LLM integrations with fallback & guardrails",
+      "Web dashboard or Chrome extension interface",
+      "Full setup docs + Loom walkthrough video",
+    ],
+    proof: { name: "Ask Datok", slug: "datok" },
+    ctaLabel: "AUTOMATE MY WORKFLOW",
+  },
+];
+
+export const pricingRetainer = {
+  name: "Monthly Engineering Partner",
+  badge: "For teams & agencies",
+  price: "$1,200",
+  unit: "/ month",
+  timeline: "Ongoing · cancel anytime",
+  summary:
+    "Dedicated weekly shipping for startups and agencies that need new features, React Native mobile work, AI integrations, or continuous speed & SEO improvements without hiring full-time.",
+  features: [
+    "Weekly shipped PRs across web, mobile & AI",
+    "Direct async updates on Slack, WhatsApp or LinkedIn",
+    "Priority bug fixes, QA & Core Web Vitals upkeep",
+    "No long-term lock-in. Pause or cancel any month",
+  ],
+  proof: { name: "TechEon Partners", slug: "techeon" },
+};
+
+export const pricingAddons = [
+  {
+    name: "Speed & SEO Audit",
+    price: "$150",
+    timeline: "48 hours",
+    note: "Core Web Vitals report on a mid-range phone, indexing & metadata check, plus a prioritized fix list (or quick fixes applied).",
+  },
+  {
+    name: "React Native Mobile App",
+    price: "From $1,200",
+    timeline: "2–4 weeks",
+    note: "Cross-platform iOS & Android app connected to your existing backend and auth, built on the same workflow used for VieroMind.",
+  },
+  {
+    name: "Desktop & Internal Tools",
+    price: "From $700",
+    timeline: "1–2 weeks",
+    note: "Custom desktop utilities, admin panels, and data dashboards that replace messy spreadsheets for your operations team.",
+  },
+];
+
+export const pricingFaqs = [
+  {
+    q: "How do payments work?",
+    a: "Fixed-scope builds are split 50% upfront to lock in your slot and 50% right before final handover and deployment. For larger builds over $2,500, we split into three clear milestones.",
+  },
+  {
+    q: "Are these prices final or estimates?",
+    a: "They are honest starting points so you know the ballpark before we talk. After a quick 15-minute chat about your scope, you get a single fixed price in writing with no surprise hourly bills.",
+  },
+  {
+    q: "Do I own the code and accounts?",
+    a: "100% yes. Everything is pushed to your GitHub repository and deployed to your own Vercel, Cloudflare, or cloud account once completed.",
+  },
+  {
+    q: "What if I only need a small fix or aren't sure what to pick?",
+    a: "Message me on LinkedIn or send an email with what you're trying to build and your rough budget. I'll tell you the simplest path, even if that's just a quick audit first.",
+  },
+];

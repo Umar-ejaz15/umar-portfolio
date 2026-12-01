@@ -52,28 +52,28 @@ export default function HeroPortrait() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={String(revealed)}
-            initial={{ opacity: 0, y: 14, rotate: -2 }}
-            animate={{ opacity: 1, y: 0, rotate: -2 }}
-            exit={{ opacity: 0, y: -14 }}
-            transition={{ type: "spring", stiffness: 320, damping: 22 }}
-            className="block font-sans text-[clamp(1.7rem,3.4vw,3rem)] font-bold leading-[0.95] tracking-[-0.04em] text-ink"
+            initial={{ opacity: 0, y: 12, rotateX: -24 }}
+            animate={{ opacity: 1, y: 0, rotateX: 0 }}
+            exit={{ opacity: 0, y: -12, rotateX: 24 }}
+            transition={{ type: "spring", stiffness: 280, damping: 24 }}
+            style={{ transformPerspective: 900 }}
+            className="block font-sans text-[clamp(1.55rem,3vw,2.6rem)] font-bold leading-[0.98] tracking-[-0.04em] text-ink"
           >
-            {(revealed ? "Plot twist: it's just me." : "Who's behind the code?").split("").map((ch, i) => (
-              <motion.span
-                key={i}
-                className="inline-block"
-                animate={s.reduced ? undefined : { y: [0, -6, 0] }}
-                transition={{ duration: 0.6, delay: 1.2 + i * 0.04, repeat: Infinity, repeatDelay: 3.4 }}
-              >
-                {ch === " " ? "\u00a0" : ch}
-              </motion.span>
-            ))}
+            {revealed ? (
+              <>
+                Plot twist: <span className="serif-accent text-[1.12em] text-blue">it&apos;s just me.</span>
+              </>
+            ) : (
+              <>
+                Who&apos;s behind <span className="serif-accent text-[1.12em] text-blue">the code?</span>
+              </>
+            )}
           </motion.span>
         </AnimatePresence>
-        <span className="flex items-center gap-2 rounded-full bg-ink px-4 py-2 font-mono text-[0.78rem] text-white shadow-lg transition-transform group-hover:-translate-y-0.5 group-hover:bg-blue">
+        <span className="glass-pill flex items-center gap-2 rounded-full px-4 py-2 font-mono text-[0.76rem] font-semibold text-ink transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-blue group-hover:bg-blue group-hover:text-white">
           <span className="relative flex size-2" aria-hidden="true">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-yellow opacity-70" />
-            <span className="relative inline-flex size-2 rounded-full bg-yellow" />
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-blue opacity-70 group-hover:bg-yellow" />
+            <span className="relative inline-flex size-2 rounded-full bg-blue group-hover:bg-yellow" />
           </span>
           {revealed ? "Click to put the dots back" : "Click to pull back the curtain"}
         </span>

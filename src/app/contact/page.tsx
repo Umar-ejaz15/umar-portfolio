@@ -4,7 +4,7 @@ import Link from "next/link";
 import { GitHubIcon, LinkedInIcon, Scribble } from "@/components/Icons";
 import { profile, resumeUrl } from "@/data/site";
 import { Toy, HoverToy } from "@/components/Toys2";
-import { Magnetic, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { Magnetic, Reveal, Stagger, StaggerItem, Tilt } from "@/components/motion/Reveal";
 
 export const metadata: Metadata = pageMeta({ title: "Contact & Hire", description: "Hire Umer Ejaz for a Next.js website, SaaS product, online store, or a free speed and SEO audit. Reply via LinkedIn or email.", path: "/contact" });
 
@@ -17,8 +17,8 @@ const services = [
 
 export default function ContactPage() {
   return (
-    <section className="dots min-h-[calc(100svh-4rem)] py-16 md:py-24">
-      <div className="wrap grid gap-16 lg:grid-cols-[1.15fr_1fr]">
+    <section className="dots relative min-h-[calc(100svh-4rem)] overflow-hidden py-16 md:py-24">
+      <div className="wrap relative z-10 grid gap-16 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <h1 className="display">
             Let&apos;s build{" "}
@@ -47,16 +47,21 @@ export default function ContactPage() {
             Want to see the work first? Start with <Link href="/work/zp-battle-zone" className="mlink">ZP Battle Zone</Link>.
           </p>
         </div>
-        <Reveal y={40} className="self-start rounded-3xl border border-line bg-white p-8 shadow-[0_30px_60px_-40px_rgb(14_15_20/0.5)] md:p-10">
-          <h2 className="text-2xl">What I can build for you</h2>
-          <Stagger as="ul" className="mt-6 divide-y divide-line">
-            {services.map(([t, d]) => (
-              <StaggerItem key={t} className="py-5">
-                <p className="font-semibold">{t}</p>
-                <p className="mt-1 font-mono text-[0.85rem] leading-relaxed text-body">{d}</p>
-              </StaggerItem>
-            ))}
-          </Stagger>
+        <Reveal y={40} className="self-start">
+          <Tilt max={4} className="glass-card rounded-3xl p-8 md:p-10">
+            <h2 className="text-2xl">What I can build for you</h2>
+            <Stagger as="ul" className="mt-6 divide-y divide-line/80">
+              {services.map(([t, d], i) => (
+                <StaggerItem key={t} className="py-5">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="serif-accent text-xl text-blue">0{i + 1}</span>
+                    <p className="font-semibold">{t}</p>
+                  </div>
+                  <p className="mt-1 font-sans text-[0.92rem] leading-relaxed text-body">{d}</p>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </Tilt>
         </Reveal>
       </div>
     </section>

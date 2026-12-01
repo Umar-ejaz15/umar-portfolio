@@ -14,8 +14,8 @@ export default function WinsPage() {
   const firsts = wins.filter((w) => w.highlight);
   return (
     <>
-      <section className="dots border-b border-line">
-        <div className="wrap grid min-h-[82svh] items-center gap-8 py-14 lg:grid-cols-[1.1fr_1fr]">
+      <section className="dots relative overflow-hidden border-b border-line">
+        <div className="wrap relative z-10 grid min-h-[80svh] items-center gap-8 py-14 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <h1 className="text-[clamp(3.25rem,8.5vw,6.75rem)] leading-[0.92]">
               <SplitWords text="Three wins," inView={false} />

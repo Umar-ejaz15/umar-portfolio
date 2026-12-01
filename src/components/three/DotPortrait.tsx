@@ -125,9 +125,9 @@ export default function DotPortrait({ src, revealed, onToggle, reduced }: { src:
   const hover = useRef(false);
   return (
     <Canvas
-      dpr={[1, 2]}
+      dpr={[1, 1.5]}
       camera={{ position: [0, 0, 5.2], fov: 38 }}
-      gl={{ antialias: true, alpha: true }}
+      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       onClick={onToggle}
       onPointerEnter={() => (hover.current = true)}
       onPointerMove={() => (hover.current = true)}

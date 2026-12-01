@@ -2,9 +2,9 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Float, RoundedBox } from "@react-three/drei";
+import { Float, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
-import { BrowserCard, FitWidth, Laptop, Mug, Studio, clay, toy, useScreens } from "./parts";
+import { BrowserCard, FastShadow, FitWidth, Laptop, Mug, Studio, clay, toy, useScreens } from "./parts";
 
 function Rig({ children }: { children: React.ReactNode }) {
   const g = useRef<THREE.Group>(null);
@@ -62,7 +62,7 @@ function Shapes({ reduced }: { reduced: boolean }) {
 /** Hero: a laptop cycling through live sites, a mug, a browser card and floating clay shapes. */
 export default function HeroScene({ images, reduced }: { images: string[]; reduced: boolean }) {
   return (
-    <Canvas dpr={[1, 1.75]} camera={{ position: [0, 1.5, 9], fov: 34 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 1.5, 9], fov: 34 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
       <Studio />
       <FitWidth width={5.6} z={9} y={1.5} />
       <Suspense fallback={null}>
@@ -80,7 +80,7 @@ export default function HeroScene({ images, reduced }: { images: string[]; reduc
           </Float>
           <Shapes reduced={reduced} />
         </Rig>
-        <ContactShadows position={[0, -1.12, 0]} opacity={0.35} scale={10} blur={2.4} far={3} color="#1b2a55" />
+        <FastShadow position={[0, -1.12, 0]} opacity={0.32} scale={10} blur={2.2} far={3} />
       </Suspense>
     </Canvas>
   );

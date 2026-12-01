@@ -5,7 +5,7 @@ import { HoverToy } from "./Toys2";
 
 const cols = [
   { title: "Pages", links: [["/", "Home"], ["/work", "Projects"], ["/wins", "Wins"], ["/about", "About"], ["/archive", "Archive"], ["/contact", "Contact"]] },
-  { title: "More", links: [["/services", "Services"], ["/now", "Now"], ["/uses", "Uses"], ["/resume", "Résumé"], ["/colophon", "Colophon"]] },
+  { title: "More", links: [["/services", "Services"], ["/pricing", "Pricing"], ["/now", "Now"], ["/uses", "Uses"], ["/resume", "Résumé"], ["/legal", "Legal"]] },
 ];
 
 export default function Footer() {
@@ -55,7 +55,11 @@ export default function Footer() {
       <div className="border-t border-line">
         <div className="wrap flex flex-wrap items-center justify-between gap-3 py-6 font-mono text-[0.78rem] text-faint">
           <p>© 2026 Umer Ejaz. Built with Next.js, Three.js and too much chai.</p>
-          <p className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-[#28c26a]" aria-hidden="true" />All systems operational</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/legal" className="hover:text-blue">Privacy &amp; Terms</Link>
+            <Link href="/colophon" className="hover:text-blue">Colophon</Link>
+            <p className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-[#28c26a]" aria-hidden="true" />All systems operational</p>
+          </div>
         </div>
       </div>
     </footer>

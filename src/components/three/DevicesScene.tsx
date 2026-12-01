@@ -2,9 +2,9 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Float } from "@react-three/drei";
+import { Float } from "@react-three/drei";
 import * as THREE from "three";
-import { FitWidth, Laptop, Phone, Studio, useScreens } from "./parts";
+import { FastShadow, FitWidth, Laptop, Phone, Studio, useScreens } from "./parts";
 
 function ScreenOf({ images, i, kind }: { images: string[]; i: number; kind: "laptop" | "phone" }) {
   const texs = useScreens(images);
@@ -35,7 +35,7 @@ export default function DevicesScene({ pairs, reduced }: { pairs: DevicePair[]; 
   }, [pairs.length, reduced]);
 
   return (
-    <Canvas dpr={[1, 1.75]} camera={{ position: [0, 1.4, 8.6], fov: 32 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 1.4, 8.6], fov: 32 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
       <Studio />
       <FitWidth width={5.8} z={8.6} y={1.4} />
       <Suspense fallback={null}>
@@ -49,7 +49,7 @@ export default function DevicesScene({ pairs, reduced }: { pairs: DevicePair[]; 
             </group>
           </Float>
         </Turntable>
-        <ContactShadows position={[0, -1.02, 0]} opacity={0.3} color="#1b2a55" scale={10} blur={2.6} far={3} />
+        <FastShadow position={[0, -1.02, 0]} opacity={0.3} scale={10} blur={2.4} far={3} />
       </Suspense>
     </Canvas>
   );
