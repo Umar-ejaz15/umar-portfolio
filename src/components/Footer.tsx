@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { profile, projects, resumeUrl } from "@/data/site";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
+import { Logo } from "./Logo";
 import { HoverToy } from "./Toys2";
 
 const cols = [
@@ -15,6 +16,13 @@ export default function Footer() {
       <div className="wrap py-16 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div>
+            <Link href="/" className="group mb-5 inline-flex items-center gap-3">
+              <Logo size={38} className="shrink-0 shadow-sm transition-transform duration-300 group-hover:-rotate-6" />
+              <div className="leading-tight">
+                <span className="block font-sans text-[1rem] font-semibold tracking-[-0.02em] text-ink group-hover:text-blue">Umer Ejaz</span>
+                <span className="block font-mono text-[0.72rem] text-faint">Next.js · SaaS · AI</span>
+              </div>
+            </Link>
             <p className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.035em]">Let&apos;s build something fast.</p>
             <p className="mt-4 max-w-sm font-mono text-[0.85rem] leading-relaxed text-body">Next.js and MERN developer in Multan, Pakistan. Open to freelance projects, startup roles and internships.</p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -54,7 +62,10 @@ export default function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="wrap flex flex-wrap items-center justify-between gap-3 py-6 font-mono text-[0.78rem] text-faint">
-          <p>© 2026 Umer Ejaz. Built with Next.js, Three.js and too much chai.</p>
+          <p className="flex items-center gap-2.5">
+            <Logo size={20} className="shrink-0" />
+            <span>© 2026 Umer Ejaz. Built with Next.js, Three.js and too much chai.</span>
+          </p>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/legal" className="hover:text-blue">Privacy &amp; Terms</Link>
             <Link href="/colophon" className="hover:text-blue">Colophon</Link>

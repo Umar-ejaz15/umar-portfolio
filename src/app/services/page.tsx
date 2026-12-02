@@ -11,7 +11,7 @@ import { ServicesStory } from "@/components/sections/StoryBlocks";
 export const metadata: Metadata = pageMeta({
   title: "Web, SaaS & AI Automation Services",
   description:
-    "Next.js websites, SaaS MVPs, online stores, AI & workflow automations, RAG chat, dashboards, and speed & SEO audits by Umer Ejaz, each backed by a live project.",
+    "Next.js websites, SaaS MVPs, online stores, AI automations, RAG chat, dashboards and SEO audits by Umer Ejaz, each backed by a live project.",
   path: "/services",
 });
 

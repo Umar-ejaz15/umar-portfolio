@@ -12,9 +12,11 @@ import {
 /** Primary canonical domain (no trailing slash). Override with NEXT_PUBLIC_SITE_URL if needed. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.umerejaz.com").replace(/\/$/, "");
 export const SITE_NAME = "Umer Ejaz";
+export const LOGO_URL = `${SITE_URL}/logo-512.png`;
+export const LOGO_SVG_URL = `${SITE_URL}/logo.svg`;
 export const DEFAULT_TITLE = "Umer Ejaz | Next.js, SaaS & AI Automation Developer";
 export const DEFAULT_DESCRIPTION =
-  "Umer Ejaz is a full-stack Next.js, MERN, React Native and AI automation developer in Pakistan building fast websites, SaaS MVPs, RAG tools and workflow automations for startups and businesses worldwide.";
+  "Umer Ejaz is a Next.js, React Native and AI automation developer in Pakistan building fast websites, SaaS MVPs and RAG tools for teams worldwide.";
 
 export const KEYWORDS = [
   "Umer Ejaz",
@@ -32,6 +34,52 @@ export const KEYWORDS = [
   "SEO-ready websites",
   "freelance web developer worldwide",
 ];
+
+/**
+ * Search titles for project pages. Google shows about 60 characters, and every
+ * title gets " | Umer Ejaz" (12) added, so these stay at 47 or fewer.
+ */
+const PROJECT_TITLES: Record<string, string> = {
+  "zp-battle-zone": "ZP Battle Zone: Free Fire Tournament Platform",
+  vieromind: "VieroMind: Mental Health Platform",
+  eplie: "Eplie: AI LinkedIn Comment Assistant",
+  datok: "Datok: RAG Chat for Marketing Data",
+  leagun: "Leagun: Lead-Gen Site for Tree Services",
+  "noor-ul-quran": "Noor ul Quran: Read and Listen to the Quran",
+  "mnsuam-research-portal": "MNSUAM Research Portal for Faculty",
+  slidy: "Slidy: Links to TikTok Slideshows",
+  commenty: "Commenty.ai: AI LinkedIn Comments",
+  nearcast: "Nearcast: Microsoft Teams Messaging",
+  "census-dashboard": "Pakistan Census 2023 Dashboard",
+  "mala-by-kashmala": "Mala by Kashmala: Fashion Store",
+  "linkedin-ai-toolkit": "LinkedIn AI Toolkit: Profile Generators",
+  ravius: "Ravius: Organizational Intelligence",
+  "zain-ameen": "Zain Ul Abdin: Marketer Website",
+  "design-dynamo": "Design Dynamo: Designer Portfolio",
+  techeon: "Techeon: Growth Agency Platform",
+  redline: "REDLINE: Gaming Desk Pad Store",
+  "thirtysix-studio": "Thirtysix Studio: Agency Site Recreation",
+};
+export function projectTitle(p: { slug: string; name: string; tagline: string }) {
+  const own = PROJECT_TITLES[p.slug];
+  if (own) return own;
+  const t = `${p.name}: ${p.tagline}`;
+  return t.length <= 47 ? t : p.name;
+}
+
+/** A search snippet under 155 characters: whole sentences where they fit, otherwise cut at a word. */
+export function metaDescription(text: string, max = 155) {
+  const sentences = text.match(/[^.!?]+[.!?]+/g) ?? [text];
+  let out = "";
+  for (const s of sentences) {
+    if ((out + s).trim().length > max) break;
+    out += s;
+  }
+  out = out.trim();
+  if (out.length >= 70) return out;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:]$/, "")}…`;
+}
 
 /** Metadata for one page: title, description, canonical URL and social cards. */
 export function pageMeta({
@@ -70,9 +118,19 @@ export function pageMeta({
 
 const sameAs = [profile.links.linkedin, profile.links.github];
 
-/** Global structured data: Person, WebSite, and ProfessionalService for SEO & GEO. */
+/** Global structured data: Brand Logo, Person, WebSite, and ProfessionalService for SEO & GEO. */
 export function siteJsonLd() {
   return [
+    {
+      "@context": "https://schema.org",
+      "@type": "ImageObject",
+      "@id": `${SITE_URL}/#logo`,
+      url: LOGO_URL,
+      contentUrl: LOGO_URL,
+      width: 512,
+      height: 512,
+      caption: "Umer Ejaz brand logo",
+    },
     {
       "@context": "https://schema.org",
       "@type": "Person",
@@ -81,6 +139,11 @@ export function siteJsonLd() {
       alternateName: "Umar Ejaz",
       url: SITE_URL,
       image: `${SITE_URL}/events/profile-photo.png`,
+      brand: {
+        "@type": "Brand",
+        name: "Umer Ejaz",
+        logo: { "@id": `${SITE_URL}/#logo` },
+      },
       email: `mailto:${profile.email}`,
       jobTitle: "Full-Stack Developer & AI Automation Engineer",
       description: DEFAULT_DESCRIPTION,
@@ -130,6 +193,7 @@ export function siteJsonLd() {
       "@id": `${SITE_URL}/#service`,
       name: "Umer Ejaz Web, SaaS & AI Automation Studio",
       url: SITE_URL,
+      logo: { "@id": `${SITE_URL}/#logo` },
       image: `${SITE_URL}/events/profile-photo.png`,
       email: `mailto:${profile.email}`,
       priceRange: "$150 - $3000+",
@@ -310,6 +374,27 @@ export function projectJsonLd(slug: string) {
       ],
     },
   ];
+}
+
+/** The About page is a profile of one person. */
+export function profilePageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: `${SITE_URL}/about`,
+    name: "About Umer Ejaz",
+    mainEntity: { "@id": `${SITE_URL}/#person` },
+  };
+}
+
+/** A list of projects, in the order the page shows them. */
+export function projectListJsonLd(list: { slug: string; name: string }[], name: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    itemListElement: list.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/work/${p.slug}` })),
+  };
 }
 
 export function JsonLd({ data }: { data: object | object[] }) {

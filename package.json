@@ -10,7 +10,8 @@
     "resume": "node scripts/build-resume.mjs",
     "textures": "node scripts/build-textures.mjs",
     "prebuild": "node scripts/build-textures.mjs",
-    "audit:speed": "node scripts/speed-audit.mjs"
+    "audit:speed": "node scripts/speed-audit.mjs",
+    "audit:seo": "node scripts/seo-audit.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

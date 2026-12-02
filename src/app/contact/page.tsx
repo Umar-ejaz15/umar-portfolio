@@ -65,6 +65,23 @@ export default function ContactPage() {
           </Tilt>
         </Reveal>
       </div>
+      <div className="wrap mt-20 grid gap-10 md:grid-cols-2">
+        <div>
+          <h2 className="text-2xl">Good to include</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-body">
+            <li>What you are building and who it is for</li>
+            <li>Your current site or app, if there is one</li>
+            <li>The one result that would make it worth it</li>
+            <li>A rough deadline</li>
+          </ul>
+        </div>
+        <div>
+          <h2 className="text-2xl">Where I am</h2>
+          <p className="mt-4 leading-relaxed text-body">
+            Multan, Pakistan (PKT, UTC+5), working remotely with teams in Pakistan, the US and the Middle East. Calls in English or Urdu.
+          </p>
+        </div>
+      </div>
     </section>
   );
 }

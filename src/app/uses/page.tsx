@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { CtaBand } from "@/components/Bits";
 import { Keycaps } from "@/components/Toys";
 import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
@@ -17,6 +17,7 @@ export default function UsesPage() {
   const keys = ["Next.js", "React", "TS", "Tailwind", "Node", "Postgres", "Mongo", "Prisma", "GSAP", "Three", "Python", "Vercel", "Git", "VS Code"];
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd("Uses", "/uses")} />
       <section className="dots border-b border-line">
         <div className="wrap grid min-h-[70svh] items-center gap-10 py-16 lg:grid-cols-[1fr_1.2fr]">
           <div>

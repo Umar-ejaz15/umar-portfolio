@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, JsonLd, breadcrumbJsonLd, projectListJsonLd } from "@/lib/seo";
 import DeviceCard from "@/components/DeviceCard";
 import Link from "next/link";
 import { CtaBand, PageHead } from "@/components/Bits";
@@ -13,6 +13,7 @@ export default function ArchivePage() {
   const earlier = projects.filter((p) => !p.featured);
   return (
     <>
+      <JsonLd data={[breadcrumbJsonLd("Archive", "/archive"), projectListJsonLd(projects.filter((x) => !x.featured), "Earlier projects by Umer Ejaz")]} />
       <PageHead
         title="Archive"
         lede="How I got here: client portfolios, experiments and the projects I learned on, from my first React apps in 2024 to today."

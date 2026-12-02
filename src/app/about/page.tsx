@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
+import { JsonLd, breadcrumbJsonLd, pageMeta, profilePageJsonLd } from "@/lib/seo";
 import Image from "next/image";
 import { CtaBand } from "@/components/Bits";
 import { Check, Scribble } from "@/components/Icons";
@@ -23,7 +23,7 @@ export default function AboutPage() {
   const keys = ["Next.js", "React", "TypeScript", "Node.js", "Express", "Postgres", "MongoDB", "Prisma", "Tailwind", "GSAP", "Three.js", "Python", "Pandas", "Power BI", "Vercel", "SEO", "Stripe", "Git"];
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd("About", "/about")} />
+      <JsonLd data={[breadcrumbJsonLd("About", "/about"), profilePageJsonLd()]} />
       {/* Hero */}
       <section className="dots relative overflow-hidden border-b border-line">
         <div className="wrap relative z-10 grid min-h-[80svh] items-center gap-12 py-16 lg:grid-cols-[1.15fr_1fr]">

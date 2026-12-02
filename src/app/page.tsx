@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/Bits";
 import { ArrowDown, Scribble } from "@/components/Icons";
+import { Logo } from "@/components/Logo";
 import BootGate from "@/components/BootGate";
 import HeroPortrait from "@/components/HeroPortrait";
 import { HoverToy } from "@/components/Toys2";
@@ -27,9 +28,7 @@ export default function Home() {
         <div className="wrap relative z-10 grid min-h-[calc(100svh-4.5rem)] items-center gap-6 pb-24 pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pb-20 lg:pt-6">
           <BootGate className="relative z-10">
             <Reveal className="glass-pill inline-flex items-center gap-3 rounded-2xl py-2 pl-2.5 pr-4" y={12}>
-              <span className="grid size-10 place-items-center rounded-xl bg-ink text-white shadow-md" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4" /></svg>
-              </span>
+              <Logo size={40} className="shrink-0 shadow-md" />
               <div className="font-mono text-[0.8rem] leading-tight">
                 <p className="font-semibold text-ink">Umer Ejaz</p>
                 <p className="flex items-center gap-1.5 text-body">

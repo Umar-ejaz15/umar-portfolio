@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { profile } from "@/data/site";
 import { Reveal, SplitWords } from "@/components/motion/Reveal";
 
@@ -57,6 +57,7 @@ const sections = [
 export default function LegalPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd("Legal", "/legal")} />
       <section className="dots relative overflow-hidden border-b border-line">
         <div className="wrap relative z-10 py-16 md:py-24">
           <p className="font-mono text-[0.8rem] uppercase tracking-[0.08em] text-blue">

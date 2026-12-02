@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { profile, resumeUrl } from "@/data/site";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
+import { Logo } from "./Logo";
 import { SpringDock, type DockItemData } from "./motion/SpringDock";
 import { use3D } from "./Scenes";
 import { pageFlip } from "@/lib/flip";
@@ -189,9 +190,10 @@ export default function Nav() {
             onClick={closeAll}
             className="group flex items-center gap-2.5 rounded-full py-1 pl-1 pr-3 transition-colors hover:text-blue"
           >
-            <span className="grid size-8 place-items-center rounded-full bg-ink font-mono text-[0.75rem] font-semibold text-white transition-transform duration-300 group-hover:rotate-12 group-hover:bg-blue">
-              UE
-            </span>
+            <Logo
+              size={34}
+              className="shrink-0 shadow-sm transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105"
+            />
             <span className="font-sans text-[0.95rem] font-semibold tracking-[-0.02em]">
               Umer Ejaz
             </span>
@@ -298,9 +300,7 @@ export default function Nav() {
                 onClick={closeAll}
                 className="flex items-center gap-2.5 font-sans text-[0.95rem] font-semibold"
               >
-                <span className="grid size-8 place-items-center rounded-full bg-ink font-mono text-[0.75rem] text-white">
-                  UE
-                </span>
+                <Logo size={34} className="shrink-0 shadow-sm" />
                 <span>Umer Ejaz</span>
                 <span className="hidden font-mono text-[0.75rem] font-normal text-faint sm:inline">
                   / 3D Navigation

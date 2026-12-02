@@ -72,6 +72,7 @@ export function GET() {
     `- Contact & Hire: ${SITE_URL}/contact`,
     `- Resume: ${SITE_URL}/resume`,
     `- Privacy, Terms & Refund Policy: ${SITE_URL}/legal`,
+    `- Full text of every project, role and win: ${SITE_URL}/llms-full.txt`,
     ``,
   ];
 

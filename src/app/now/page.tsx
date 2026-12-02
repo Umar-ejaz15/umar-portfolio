@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import Link from "next/link";
 import { CtaBand } from "@/components/Bits";
 import { Toy } from "@/components/Toys2";
@@ -19,6 +19,7 @@ const now = [
 export default function NowPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd("Now", "/now")} />
       <section className="dots border-b border-line">
         <div className="wrap grid min-h-[64svh] items-center gap-8 py-16 md:grid-cols-[1.3fr_1fr]">
           <div>

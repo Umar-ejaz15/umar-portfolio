@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { CtaBand } from "@/components/Bits";
 import { Toy } from "@/components/Toys2";
 import { Terminal } from "@/components/motion/Fx";
@@ -22,6 +22,7 @@ const parts = [
 export default function ColophonPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd("Colophon", "/colophon")} />
       <section className="dots border-b border-line">
         <div className="wrap grid min-h-[64svh] items-center gap-8 py-16 md:grid-cols-[1.3fr_1fr]">
           <div>

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { boot, useBootPhase } from "@/lib/boot";
+import { Logo } from "./Logo";
 import type { MorphTarget } from "./three/LoaderScene";
 
 const LoaderScene = dynamic(() => import("./three/LoaderScene"), { ssr: false });
@@ -150,9 +151,7 @@ export default function Loader() {
       <div className="wrap pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 pb-8 transition-all duration-500" style={{ opacity: leaving ? 0 : 1, transform: leaving ? "translateY(12px)" : "none" }}>
         <div className="font-mono text-[0.85rem] leading-relaxed text-body">
           <p className="flex items-center gap-2 text-ink">
-            <span className="grid size-7 place-items-center rounded-lg bg-ink text-white" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4" /></svg>
-            </span>
+            <Logo size={28} className="shrink-0 shadow-sm" />
             Booting the portfolio
           </p>
           <p className="mt-2 min-h-[1.5em]">{LINES[line]}…</p>

@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#6ca6ff"/><path d="M8 8l-3 4 3 4M16 8l3 4-3 4" stroke="#0f1420" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#11141c"/>
+  <!-- Interlocking U + E spine and top bar -->
+  <path fill="#ffffff" d="M12 15h6v23a5 5 0 0 0 10 0V15h20v6H34v17a11 11 0 0 1-22 0V15Z"/>
+  <!-- Bottom bar of E with concentric negative-space curve hugging U -->
+  <path fill="#ffffff" d="M35.2 43H48v6H30.3a13.2 13.2 0 0 0 4.9-6Z"/>
+  <!-- Cobalt blue middle bar of E -->
+  <rect x="28" y="29" width="18" height="6" fill="#1463ff"/>
+  <!-- Highlighter yellow precision accent dot -->
+  <circle cx="52.5" cy="13.5" r="3.4" fill="#ffd60a"/>
+</svg>

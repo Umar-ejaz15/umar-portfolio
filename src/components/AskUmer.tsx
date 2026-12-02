@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { use3D } from "./Scenes";
 import { useBootPhase } from "@/lib/boot";
 import { profile } from "@/data/site";
+import { Logo } from "./Logo";
 import type { RagSource } from "@/lib/rag";
 import type { BotMood } from "./three/BotScene";
 
@@ -179,7 +180,9 @@ export default function AskUmer() {
                   {s3d.ready && s3d.webgl ? (
                     <BotScene mood={mood} kick={kick} onClick={() => setKick((k) => k + 1)} />
                   ) : (
-                    <div className="grid h-full w-full place-items-center bg-ink font-mono text-xs font-bold text-white">UE</div>
+                    <div className="grid h-full w-full place-items-center bg-[#11141c]">
+                      <Logo size={42} variant="badge" />
+                    </div>
                   )}
                 </div>
                 <div>
@@ -347,7 +350,9 @@ export default function AskUmer() {
             ) : s3d.ready && s3d.webgl ? (
               <BotScene mood="idle" kick={kick} />
             ) : (
-              <span className="grid h-full w-full place-items-center bg-ink font-mono text-xs font-bold text-white">UE</span>
+              <span className="grid h-full w-full place-items-center bg-[#11141c]">
+                <Logo size={36} variant="badge" />
+              </span>
             )}
           </span>
           <span className="text-left">

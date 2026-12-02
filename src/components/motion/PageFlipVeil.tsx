@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { pageFlip, type FlipPayload } from "@/lib/flip";
+import { Logo } from "../Logo";
 
 /**
  * 3D Book/Lookbook Page-Flip Veil:
@@ -71,6 +72,7 @@ export default function PageFlipVeil() {
             />
 
             <div className="relative flex flex-col items-center text-center">
+              <Logo size={44} className="mb-4 shadow-md" />
               <span className="serif-accent text-5xl text-blue md:text-7xl">{active.num}</span>
               <span className="mt-2 font-sans text-3xl font-semibold tracking-[-0.04em] text-ink md:text-5xl">
                 {active.label}

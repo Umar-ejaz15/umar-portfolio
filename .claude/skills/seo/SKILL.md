@@ -58,3 +58,25 @@ Adding it to `projects` in `src/data/site.ts` is enough: the page, metadata, OG 
 - Don't stuff keywords into copy or alt text.
 - Don't invent clients, metrics, ratings or reviews in JSON-LD. Only facts in `src/data/site.ts`.
 - Don't add `noindex` to real pages.
+## Audit (run before every deploy)
+
+```
+npm run build && npm start          # in one terminal
+npm run audit:seo                   # in another; scores out of 100 with a fix plan
+```
+
+`scripts/seo-audit.mjs` crawls every page in the sitemap and checks, by area:
+
+- **Technical:** robots.txt, sitemap with lastmod, real 404s, `lang`, canonical URLs, no stray noindex.
+- **Content (E-E-A-T):** one `<h1>`, titles 25–65 characters, descriptions 70–155, no duplicates, share tags, thin pages.
+- **Structured data:** valid JSON-LD; Person on home, ProfilePage on About, OfferCatalog of Services, ItemList on Projects and Archive, CreativeWork on each project, BreadcrumbList everywhere.
+- **AI search (GEO):** `/llms.txt` and `/llms-full.txt` exist (built from `src/data/site.ts` by `src/lib/llms.ts`), and AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others) are allowed by name in `src/app/robots.ts`.
+- **Images and links:** alt text, width and height, broken internal links.
+
+## Rules
+
+- Project search titles live in `PROJECT_TITLES` in `src/lib/seo.tsx`; keep each at 47 characters or fewer, since " | Umer Ejaz" is added.
+- Descriptions come from `metaDescription()`, which keeps whole sentences under 155 characters.
+- Every page has its own share card (`opengraph-image.tsx`, built with `ogCard()` from `src/lib/og.tsx`).
+- New page? Add it to `src/app/sitemap.ts`, give it `pageMeta()`, a `breadcrumbJsonLd()` and an `opengraph-image.tsx`.
+- Never invent facts for content: thin pages get real detail from Umer, not filler.

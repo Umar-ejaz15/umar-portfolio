@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JsonLd, pageMeta, projectJsonLd } from "@/lib/seo";
+import { JsonLd, pageMeta, projectJsonLd, projectTitle, metaDescription } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
-  return pageMeta({ title: `${p.name}: ${p.tagline}`, description: p.summary, path: `/work/${p.slug}` });
+  return pageMeta({ title: projectTitle(p), description: metaDescription(`${p.summary} Built by Umer Ejaz with ${p.stack.join(", ")}.`), path: `/work/${p.slug}` });
 }
 
 // What each piece of the stack is for, in one plain line.
