@@ -6,6 +6,16 @@ import { HoverToy } from "./Toys2";
 
 const cols = [
   { title: "Pages", links: [["/", "Home"], ["/work", "Projects"], ["/wins", "Wins"], ["/about", "About"], ["/archive", "Archive"], ["/contact", "Contact"]] },
+  {
+    title: "Free Tools",
+    links: [
+      ["/tools", "All Free Tools"],
+      ["/tools/seo-geo-checker", "SEO & GEO Checker"],
+      ["/tools/og-preview", "OG Card Previewer"],
+      ["/tools/llms-txt-generator", "llms.txt & Schema"],
+      ["/tools/mvp-estimator", "MVP & ROI Estimator"],
+    ],
+  },
   { title: "More", links: [["/services", "Services"], ["/pricing", "Pricing"], ["/now", "Now"], ["/uses", "Uses"], ["/resume", "Résumé"], ["/legal", "Legal"]] },
 ];
 
@@ -30,7 +40,7 @@ export default function Footer() {
               <HoverToy name="floppy"><a href={resumeUrl} download className="btn btn-line">RÉSUMÉ</a></HoverToy>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-5">
             {cols.map((c) => (
               <div key={c.title}>
                 <p className="font-mono text-[0.78rem] text-faint">{c.title}</p>

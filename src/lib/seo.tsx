@@ -8,6 +8,7 @@ import {
   projects,
   wins,
 } from "@/data/site";
+import { freeTools, getToolBySlug } from "@/data/tools";
 
 /** Primary canonical domain (no trailing slash). Override with NEXT_PUBLIC_SITE_URL if needed. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.umerejaz.com").replace(/\/$/, "");
@@ -395,6 +396,91 @@ export function projectListJsonLd(list: { slug: string; name: string }[], name: 
     name,
     itemListElement: list.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/work/${p.slug}` })),
   };
+}
+
+/** CollectionPage + ItemList of free WebApplications for /tools. */
+export function toolsHubJsonLd() {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Free Developer, SEO & AI Tools Playground by Umer Ejaz",
+      description:
+        "Free browser tools built by Umer Ejaz: live SEO & AI search (GEO) checker, Open Graph social previewer, llms.txt & JSON-LD schema generator, and SaaS MVP & AI ROI calculator.",
+      url: `${SITE_URL}/tools`,
+      about: { "@id": `${SITE_URL}/#person` },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: freeTools.length,
+        itemListElement: freeTools.map((t, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          item: {
+            "@type": "WebApplication",
+            name: t.name,
+            description: t.seoDescription,
+            url: `${SITE_URL}/tools/${t.slug}`,
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "Any",
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "USD",
+            },
+          },
+        })),
+      },
+    },
+    breadcrumbJsonLd("Free Tools", "/tools"),
+  ];
+}
+
+/** WebApplication + FAQPage + 3-level BreadcrumbList JSON-LD for each /tools/[slug] page. */
+export function toolJsonLd(slug: string) {
+  const t = getToolBySlug(slug);
+  if (!t) return [];
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: t.name,
+      description: t.seoDescription,
+      url: `${SITE_URL}/tools/${t.slug}`,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Any",
+      browserRequirements: "Requires JavaScript. Works in any modern browser.",
+      isAccessibleForFree: true,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      creator: { "@id": `${SITE_URL}/#person` },
+      publisher: { "@id": `${SITE_URL}/#person` },
+      image: LOGO_URL,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: t.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: f.a,
+        },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Free Tools", item: `${SITE_URL}/tools` },
+        { "@type": "ListItem", position: 3, name: t.shortName, item: `${SITE_URL}/tools/${t.slug}` },
+      ],
+    },
+  ];
 }
 
 export function JsonLd({ data }: { data: object | object[] }) {

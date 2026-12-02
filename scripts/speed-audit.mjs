@@ -59,7 +59,7 @@ console.log(`\nTextures: ${texCount} light copies in public/tex`);
 // 3. Code that would fetch full-size images directly
 const raw = [];
 for await (const f of walk(join(root, "src"))) {
-  if (!/\.tsx?$/.test(f) || /opengraph-image/.test(f)) continue;
+  if (!/\.tsx?$/.test(f) || /opengraph-image|[\\/]og\.tsx$/.test(f)) continue;
   const code = await readFile(f, "utf8");
   code.split("\n").forEach((line, i) => {
     if (/<img\b/.test(line) && !/tex\(/.test(line)) raw.push(`${relative(root, f)}:${i + 1} plain <img> without tex() or next/image`);

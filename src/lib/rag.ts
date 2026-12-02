@@ -13,6 +13,7 @@ import {
   skills,
   wins,
 } from "@/data/site";
+import { freeTools } from "@/data/tools";
 
 export type RagChunk = {
   id: string;
@@ -219,7 +220,20 @@ function buildChunks(): RagChunk[] {
     keywords: ["win", "wins", "award", "awards", "hackathon", "gluco", "diabetes", "agrithon", "entrevista", "venture", "datafest"],
   });
 
-  // 8. Archive summary chunk
+  // 8. Free Tools Playground
+  chunks.push({
+    id: "free-tools-playground",
+    title: "Free Tools Playground",
+    category: "process",
+    route: "/tools",
+    text: [
+      `Umer offers free browser tools at /tools with no signup required:`,
+      ...freeTools.map((t) => `${t.name} (/tools/${t.slug}): ${t.tagline}`),
+    ].join(" "),
+    keywords: ["tools", "free", "playground", "seo", "geo", "checker", "audit", "og", "preview", "llms", "schema", "estimator", "calculator", "roi"],
+  });
+
+  // 9. Archive summary chunk
   chunks.push({
     id: "archive-extra",
     title: "Archived Projects",

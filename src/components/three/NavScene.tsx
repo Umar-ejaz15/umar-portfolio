@@ -11,6 +11,7 @@ export type NavSceneKey =
   | "home"
   | "work"
   | "services"
+  | "tools"
   | "pricing"
   | "wins"
   | "about"
@@ -145,6 +146,55 @@ function HomeBrowserModel({ kick }: { kick: number }) {
   );
 }
 
+function ToolsPlaygroundModel({ kick }: { kick: number }) {
+  const g = useRef<THREE.Group>(null);
+  const orbit = useRef<THREE.Group>(null);
+  const lastKick = useRef(kick);
+  const boost = useRef(0);
+  const m = useMemo(
+    () => ({
+      ink: clay("#161b26"),
+      blue: clay(toy.blue),
+      yellow: clay(toy.yellow),
+      pink: clay(toy.pink),
+      white: clay(toy.white),
+    }),
+    [],
+  );
+
+  useFrame((s, dt) => {
+    if (!g.current || !orbit.current) return;
+    if (kick !== lastKick.current) {
+      lastKick.current = kick;
+      boost.current = 1;
+    }
+    boost.current = THREE.MathUtils.damp(boost.current, 0, 4, dt);
+    g.current.rotation.y += dt * (0.65 + boost.current * 8.5);
+    g.current.rotation.x = Math.sin(s.clock.elapsedTime * 1.1) * 0.16;
+    orbit.current.rotation.z -= dt * (0.9 + boost.current * 4);
+  });
+
+  return (
+    <group ref={g}>
+      <RoundedBox args={[0.92, 0.92, 0.92]} radius={0.18} material={m.ink} />
+      <RoundedBox args={[0.42, 0.16, 0.22]} radius={0.05} material={m.blue} position={[0.1, 0, 0.44]} />
+      <RoundedBox args={[0.46, 0.16, 0.22]} radius={0.05} material={m.white} position={[0.1, 0.24, 0.44]} />
+      <RoundedBox args={[0.46, 0.16, 0.22]} radius={0.05} material={m.white} position={[0.1, -0.24, 0.44]} />
+      <mesh material={m.yellow} position={[0.46, 0.48, 0.44]}>
+        <sphereGeometry args={[0.14, 24, 24]} />
+      </mesh>
+      <group ref={orbit} rotation={[0.55, 0.25, 0]}>
+        <mesh material={m.blue}>
+          <torusGeometry args={[0.88, 0.05, 16, 64]} />
+        </mesh>
+        <mesh material={m.pink} position={[0.88, 0, 0]}>
+          <octahedronGeometry args={[0.15, 0]} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
 function ActiveModel({ active, kick }: { active: NavSceneKey; kick: number }) {
   const wrap = useRef<THREE.Group>(null);
   const prev = useRef(active);
@@ -173,6 +223,10 @@ function ActiveModel({ active, kick }: { active: NavSceneKey; kick: number }) {
     case "services":
       node = <ServicesOrbModel kick={kick} />;
       scale = 1.12;
+      break;
+    case "tools":
+      node = <ToolsPlaygroundModel kick={kick} />;
+      scale = 1.08;
       break;
     case "pricing":
       node = <CoinModel kick={kick} />;

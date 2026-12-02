@@ -36,7 +36,7 @@ const QUICK_PROMPTS = [
 
 /** Turns /routes, emails, and https URLs in replies into real clickable links. */
 function renderLinkedText(text: string, onNavigate: () => void) {
-  const regex = /(https?:\/\/[^\s)]+|\/(?:pricing|services|contact|about|wins|archive|resume|legal|work(?:\/[a-z0-9-]+)?)|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
+  const regex = /(https?:\/\/[^\s)]+|\/(?:pricing|services|contact|about|wins|archive|resume|legal|tools(?:\/[a-z0-9-]+)?|work(?:\/[a-z0-9-]+)?)|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
   const parts = text.split(regex);
   return parts.map((part, idx) => {
     if (!part) return null;
@@ -52,7 +52,7 @@ function renderLinkedText(text: string, onNavigate: () => void) {
         </span>
       );
     }
-    if (/^\/(pricing|services|contact|about|wins|archive|resume|legal|work)/.test(part)) {
+    if (/^\/(pricing|services|contact|about|wins|archive|resume|legal|tools|work)/.test(part)) {
       return (
         <Link key={idx} href={part} onClick={onNavigate} className="font-semibold text-blue underline underline-offset-2 hover:text-blue-dark">
           {part}

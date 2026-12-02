@@ -11,6 +11,7 @@ import {
   skills,
   wins,
 } from "@/data/site";
+import { freeTools } from "@/data/tools";
 import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -62,9 +63,13 @@ export function GET() {
     `## Pricing & Working FAQs`,
     ...pricingFaqs.map((f) => `- **${f.q}** ${f.a}`),
     ``,
+    `## Free Developer, SEO & AI Tools (${SITE_URL}/tools)`,
+    ...freeTools.map((t) => `- [${t.name}](${SITE_URL}/tools/${t.slug}): ${t.seoDescription}`),
+    ``,
     `## Important Pages`,
     `- Home: ${SITE_URL}/`,
     `- Projects & Case Studies: ${SITE_URL}/work`,
+    `- Free Tools Playground: ${SITE_URL}/tools`,
     `- Services: ${SITE_URL}/services`,
     `- Pricing & Packages: ${SITE_URL}/pricing`,
     `- Competition Wins: ${SITE_URL}/wins`,

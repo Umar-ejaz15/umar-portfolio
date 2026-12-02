@@ -27,12 +27,13 @@ const navItems: NavItem[] = [
   { num: "01", href: "/", label: "Home", hint: "3D story & interactive overview", scene: "home" },
   { num: "02", href: "/work", label: "Projects", hint: "26 shipped case studies", scene: "work" },
   { num: "03", href: "/services", label: "Services", hint: "Web, SaaS, AI & audits", scene: "services" },
-  { num: "04", href: "/pricing", label: "Pricing", hint: "Fixed packages & retainers", scene: "pricing" },
-  { num: "05", href: "/wins", label: "Wins", hint: "3x first places with GLUCO-AGRI", scene: "wins" },
-  { num: "06", href: "/about", label: "About", hint: "Roles, story & background", scene: "about" },
-  { num: "07", href: "/archive", label: "Archive", hint: "20+ experiments & repos", scene: "archive" },
-  { num: "08", href: "/contact", label: "Contact", hint: "Start a project or audit", scene: "contact" },
-  { num: "09", href: "/resume", label: "Résumé", hint: "ATS-ready CV & download", scene: "resume" },
+  { num: "04", href: "/tools", label: "Free Tools", hint: "Live SEO, GEO, OG & MVP playground", scene: "tools" },
+  { num: "05", href: "/pricing", label: "Pricing", hint: "Fixed packages & retainers", scene: "pricing" },
+  { num: "06", href: "/wins", label: "Wins", hint: "3x first places with GLUCO-AGRI", scene: "wins" },
+  { num: "07", href: "/about", label: "About", hint: "Roles, story & background", scene: "about" },
+  { num: "08", href: "/archive", label: "Archive", hint: "20+ experiments & repos", scene: "archive" },
+  { num: "09", href: "/contact", label: "Contact", hint: "Start a project or audit", scene: "contact" },
+  { num: "10", href: "/resume", label: "Résumé", hint: "ATS-ready CV & download", scene: "resume" },
 ];
 
 export default function Nav() {
@@ -232,8 +233,21 @@ export default function Nav() {
             </Link>
 
             <Link
+              href="/tools"
+              onClick={() => navigateWithFlip({ href: "/tools", num: "04", label: "Free Tools" })}
+              className={`hidden h-10 items-center gap-1.5 rounded-full px-3.5 font-mono text-[0.78rem] font-semibold transition-colors sm:inline-flex ${
+                isOn("/tools")
+                  ? "bg-blue text-white"
+                  : "text-ink hover:bg-wash hover:text-blue"
+              }`}
+            >
+              <span className="size-1.5 rounded-full bg-yellow ring-2 ring-ink/15" aria-hidden="true" />
+              Free Tools
+            </Link>
+
+            <Link
               href="/pricing"
-              onClick={() => navigateWithFlip({ href: "/pricing", num: "04", label: "Pricing" })}
+              onClick={() => navigateWithFlip({ href: "/pricing", num: "05", label: "Pricing" })}
               className={`hidden h-10 items-center rounded-full px-3.5 font-mono text-[0.78rem] font-semibold transition-colors md:inline-flex ${
                 isOn("/pricing")
                   ? "bg-blue text-white"
