@@ -127,7 +127,7 @@ export default function MvpEstimatorClient() {
   return (
     <div className="space-y-8">
       {/* Mode Switcher */}
-      <div className="inline-flex rounded-full border border-line bg-white p-1.5 shadow-xs">
+      <div className="inline-flex flex-wrap gap-1 rounded-3xl border border-line bg-white p-1.5 shadow-xs sm:rounded-full">
         <button
           type="button"
           onClick={() => setMode("scope")}
@@ -149,9 +149,9 @@ export default function MvpEstimatorClient() {
       </div>
 
       {mode === "scope" ? (
-        <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start">
           {/* Left: Interactive Configurator */}
-          <div className="space-y-6 rounded-3xl border border-line bg-white p-6 sm:p-7">
+          <div className="min-w-0 space-y-6 rounded-3xl border border-line bg-white p-5 sm:p-7">
             <div>
               <h2 className="text-xl font-semibold text-ink">Step 1: What are you building?</h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -227,7 +227,7 @@ export default function MvpEstimatorClient() {
           </div>
 
           {/* Right: Live Estimate Summary */}
-          <div className="glass-card rounded-3xl p-6 sm:p-7 lg:sticky lg:top-24">
+          <div className="glass-card min-w-0 rounded-3xl p-5 sm:p-7 lg:sticky lg:top-24">
             <p className="font-mono text-[0.74rem] uppercase tracking-[0.08em] text-blue">Estimated Fixed Scope</p>
             <p className="mt-2 font-sans text-4xl font-bold tracking-[-0.04em] text-ink tabular-nums sm:text-5xl">
               ${finalMin.toLocaleString()} – ${finalMax.toLocaleString()}
@@ -276,9 +276,9 @@ export default function MvpEstimatorClient() {
           </div>
         </div>
       ) : (
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start">
           {/* ROI Inputs */}
-          <div className="space-y-6 rounded-3xl border border-line bg-white p-6 sm:p-7">
+          <div className="min-w-0 space-y-6 rounded-3xl border border-line bg-white p-5 sm:p-7">
             <div>
               <h2 className="text-xl font-semibold text-ink">Pick a repetitive workflow</h2>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -378,7 +378,7 @@ export default function MvpEstimatorClient() {
           </div>
 
           {/* ROI Output */}
-          <div className="glass-card rounded-3xl p-6 sm:p-7 lg:sticky lg:top-24">
+          <div className="glass-card min-w-0 rounded-3xl p-5 sm:p-7 lg:sticky lg:top-24">
             <p className="font-mono text-[0.74rem] uppercase tracking-[0.08em] text-blue">Estimated Annual Impact</p>
             <p className="mt-2 font-sans text-5xl font-bold tracking-[-0.04em] text-[#15803d] tabular-nums">
               ${annualNetSavings.toLocaleString()}

@@ -177,8 +177,8 @@ export default function SeoGeoCheckerClient() {
       {report && tone && (
         <div className="space-y-6">
           {/* Top summary card */}
-          <div className="grid gap-6 lg:grid-cols-[0.85fr_1.45fr]">
-            <div className={`flex flex-col justify-between rounded-3xl border p-7 ${tone.ring}`}>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)]">
+            <div className={`flex min-w-0 flex-col justify-between rounded-3xl border p-6 sm:p-7 ${tone.ring}`}>
               <div>
                 <p className="font-mono text-[0.76rem] uppercase tracking-[0.08em] text-body">Overall SEO + GEO Score</p>
                 <div className="mt-3 flex items-baseline gap-3">
@@ -199,7 +199,7 @@ export default function SeoGeoCheckerClient() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-line bg-white p-7">
+            <div className="min-w-0 rounded-3xl border border-line bg-white p-6 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-xl font-semibold text-ink">Category Breakdown</h2>
                 <div className="flex flex-wrap gap-2">
@@ -303,11 +303,11 @@ export default function SeoGeoCheckerClient() {
 
             <ul className="divide-y divide-line">
               {visibleChecks.map((c) => (
-                <li key={c.id} className="grid gap-2 py-4 sm:grid-cols-[9rem_1fr_auto] sm:items-center sm:gap-4">
+                <li key={c.id} className="grid gap-2 py-4 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-4">
                   <span className="font-mono text-[0.72rem] text-faint">{c.area}</span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold text-ink">{c.label}</p>
-                    <p className="mt-0.5 text-[0.88rem] text-body">{c.detail}</p>
+                    <p className="mt-0.5 break-words text-[0.88rem] text-body">{c.detail}</p>
                   </div>
                   <span className={`inline-flex justify-self-start rounded-full border px-2.5 py-0.5 font-mono text-[0.7rem] font-semibold uppercase sm:justify-self-end ${statusPill(c.status)}`}>
                     {c.status}

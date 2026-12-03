@@ -61,7 +61,7 @@ export default function ToolsHubPage() {
               <StaggerItem key={tool.slug}>
                 <Link
                   href={`/tools/${tool.slug}`}
-                  className="glass-card group flex h-full flex-col justify-between rounded-[1.75rem] p-7 sm:p-8"
+                  className="glass-card group flex h-full min-w-0 flex-col justify-between rounded-[1.75rem] p-7 sm:p-8"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -104,8 +104,8 @@ export default function ToolsHubPage() {
 
       {/* Why these tools exist (real editorial substance for Google SEO) */}
       <section className="border-t border-line bg-white py-16 md:py-24" aria-labelledby="why-tools">
-        <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.3fr]">
-          <div>
+        <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)]">
+          <div className="min-w-0">
             <h2 id="why-tools" className="h2">Why I built this playground</h2>
             <p className="copy mt-4">
               Most portfolio sites only talk about speed, SEO, and AI engineering. These free tools let founders, marketers, and developers test my

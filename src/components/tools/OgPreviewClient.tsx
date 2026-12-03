@@ -160,9 +160,9 @@ export const metadata: Metadata = {
       </div>
 
       {/* Editor + Live Previews */}
-      <div className="grid gap-8 lg:grid-cols-[0.95fr_1.25fr] lg:items-start">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-start">
         {/* Left: Live Editor */}
-        <div className="space-y-5 rounded-3xl border border-line bg-white p-6">
+        <div className="min-w-0 space-y-5 rounded-3xl border border-line bg-white p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-xl font-semibold text-ink">Edit Meta &amp; OG Fields</h2>
             <button
@@ -243,8 +243,8 @@ export const metadata: Metadata = {
           </div>
 
           {/* Code export */}
-          <div className="border-t border-line pt-4">
-            <div className="mb-2.5 flex items-center justify-between gap-2">
+          <div className="min-w-0 border-t border-line pt-4">
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
               <div className="flex gap-1 rounded-full bg-wash p-1 font-mono text-[0.72rem]">
                 <button
                   type="button"
@@ -269,40 +269,40 @@ export const metadata: Metadata = {
                 {copied ? "COPIED!" : "COPY CODE"}
               </button>
             </div>
-            <pre className="max-h-60 overflow-auto rounded-xl bg-ink p-4 font-mono text-[0.74rem] leading-relaxed text-white/90">
+            <pre className="max-h-60 w-full max-w-full overflow-x-auto overflow-y-auto rounded-xl bg-ink p-4 font-mono text-[0.74rem] leading-relaxed text-white/90">
               {codeTab === "nextjs" ? nextjsCode : htmlCode}
             </pre>
           </div>
         </div>
 
         {/* Right: 4 Platform Previews */}
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           {/* 1. Google SERP */}
-          <div className="rounded-3xl border border-line bg-white p-6">
+          <div className="min-w-0 rounded-3xl border border-line bg-white p-5 sm:p-6">
             <p className="mb-3 font-mono text-[0.72rem] uppercase tracking-[0.06em] text-faint">Google Search Result</p>
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-[0.8rem] text-body">
-                <span className="grid size-6 place-items-center rounded-full bg-wash font-mono text-[0.65rem] font-bold text-ink">
+            <div className="min-w-0 space-y-1">
+              <div className="flex min-w-0 items-center gap-2 text-[0.8rem] text-body">
+                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-wash font-mono text-[0.65rem] font-bold text-ink">
                   {host.slice(0, 1).toUpperCase()}
                 </span>
-                <div>
-                  <p className="font-medium leading-tight text-ink">{siteName || host}</p>
-                  <p className="font-mono text-[0.72rem] text-faint">{siteUrl}</p>
+                <div className="min-w-0">
+                  <p className="truncate font-medium leading-tight text-ink">{siteName || host}</p>
+                  <p className="truncate font-mono text-[0.72rem] text-faint">{siteUrl}</p>
                 </div>
               </div>
-              <p className="pt-1 text-[1.2rem] font-medium leading-snug text-[#1a0dab]">
+              <p className="break-words pt-1 text-[1.15rem] font-medium leading-snug text-[#1a0dab]">
                 {title.length > 60 ? `${title.slice(0, 59)}…` : title || "Missing page title"}
               </p>
-              <p className="text-[0.88rem] leading-relaxed text-[#4d5156]">
+              <p className="break-words text-[0.88rem] leading-relaxed text-[#4d5156]">
                 {description.length > 158 ? `${description.slice(0, 157)}…` : description || "Add a meta description so Google does not pull random page text."}
               </p>
             </div>
           </div>
 
           {/* 2. LinkedIn & 3. X Grid */}
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2">
             {/* LinkedIn */}
-            <div className="rounded-3xl border border-line bg-white p-5">
+            <div className="min-w-0 rounded-3xl border border-line bg-white p-5">
               <p className="mb-3 font-mono text-[0.72rem] uppercase tracking-[0.06em] text-faint">LinkedIn Post Card</p>
               <div className="overflow-hidden rounded-xl border border-line bg-[#f3f6f8]">
                 <div className="aspect-[1.91/1] w-full overflow-hidden bg-wash">
@@ -325,7 +325,7 @@ export const metadata: Metadata = {
             </div>
 
             {/* X / Twitter */}
-            <div className="rounded-3xl border border-line bg-white p-5">
+            <div className="min-w-0 rounded-3xl border border-line bg-white p-5">
               <p className="mb-3 font-mono text-[0.72rem] uppercase tracking-[0.06em] text-faint">X / Twitter Large Card</p>
               <div className="relative overflow-hidden rounded-2xl border border-line bg-wash">
                 <div className="aspect-[1.91/1] w-full overflow-hidden">
@@ -351,11 +351,11 @@ export const metadata: Metadata = {
           </div>
 
           {/* 4. WhatsApp / Slack */}
-          <div className="rounded-3xl border border-line bg-white p-5">
+          <div className="min-w-0 rounded-3xl border border-line bg-white p-5">
             <p className="mb-3 font-mono text-[0.72rem] uppercase tracking-[0.06em] text-faint">WhatsApp / Slack Link Share</p>
-            <div className="flex overflow-hidden rounded-2xl border border-line bg-[#f0f7f4]">
+            <div className="flex min-w-0 overflow-hidden rounded-2xl border border-line bg-[#f0f7f4]">
               <div className="w-1.5 shrink-0 bg-[#25d366]" />
-              <div className="flex flex-1 items-center gap-4 p-3.5">
+              <div className="flex min-w-0 flex-1 items-center gap-4 p-3.5">
                 <div className="min-w-0 flex-1">
                   <p className="font-mono text-[0.7rem] text-faint">{host}</p>
                   <p className="truncate text-[0.9rem] font-semibold text-ink">{title || "Untitled page"}</p>

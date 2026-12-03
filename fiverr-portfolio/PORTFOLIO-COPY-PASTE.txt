@@ -1,0 +1,126 @@
+FIVERR PORTFOLIO - COPY & PASTE PACK
+Add at: fiverr.com/users/umarejaz_dev/portfolio  ->  Create new project
+Images for each project are in this folder (upload them in the order listed; the first one becomes the thumbnail).
+Costs, durations and dates are estimates - change them if you remember the real ones.
+
+==================================================================
+1) PROJECT NAME: ZP Battle Zone - Esports Tournament Platform
+INDUSTRY: Gaming
+DURATION: 1-3 months     COST: 1200     STARTED: March 2025
+IMAGES: 1-zp-cover.jpg, 1-zp-mockup.jpg, 1-zp-2.jpg, 1-zp-3.jpg
+DESCRIPTION:
+Client: ZindabadPlays, a Pakistani YouTube gaming creator. Goal: a full esports platform where his community can join Free Fire tournaments and admins can run every match.
+
+I built it end to end in Next.js, React, Tailwind CSS and Node.js:
+• Solo, Duo and Squad tournaments with real-time management
+• Secure in-app wallet with deposits and withdrawals
+• Automatic match notifications and reminders
+• Role-based login for players and admins
+• Admin dashboards for results, payouts and players
+• Public leaderboard, blog, FAQ and SEO pages that bring in new players
+
+==================================================================
+2) PROJECT NAME: VieroMind - Mental Health Platform
+INDUSTRY: Mental Health (or Healthcare)
+DURATION: 3-6 months     COST: 2500     STARTED: October 2025
+IMAGES: 2-vieromind-cover.jpg, 2-vieromind-mockup.jpg, 2-vieromind-2.jpg, 2-vieromind-mobile.jpg
+DESCRIPTION:
+VieroMind is a privacy-first mental health platform for Pakistan and MENA that connects people with credential-reviewed therapists, guided journaling and self-reflection tools. As founding engineer I built:
+• The secure journal system for private, guided self-reflection
+• REST APIs in Node.js and Express on PostgreSQL, serving 10,000+ requests a day
+• Payment integration and checkout for paid plans
+• The React Native mobile app on the same backend as the web
+• QA across web and mobile before every release
+
+Stack: Next.js, React Native, Node.js, Express, PostgreSQL
+
+==================================================================
+3) PROJECT NAME: Eplie - AI LinkedIn Comment Assistant
+INDUSTRY: Social Media (or Software)
+DURATION: 1-3 months     COST: 1500     STARTED: January 2026
+IMAGES: 3-eplie-cover.jpg, 3-eplie-mockup.jpg, 3-eplie-2.jpg, 3-eplie-3.jpg
+DESCRIPTION:
+Eplie reads the LinkedIn post you pick and drafts a comment in your own words, which you review and post yourself. I built:
+• Chrome extension that drafts comments and replies in your voice
+• Web app dashboard that shares the extension's account
+• AI model chain with automatic fallback when a model hangs
+• 26 free social media tools plus comparison and feature pages
+• Blog from Sanity CMS and consent-first analytics
+• CI checks on every push and automatic Cloudflare deploys
+
+Stack: React, TypeScript, Chrome Extension, Hono, Cloudflare, Sanity
+
+==================================================================
+4) PROJECT NAME: Ask Datok - RAG AI Chat Over Company Data
+INDUSTRY: Marketing (or Data Analytics)
+DURATION: 1-3 months     COST: 1000     STARTED: February 2026
+IMAGES: 4-datok-cover.jpg, 4-datok-mockup.jpg, 4-datok-2.jpg, 4-datok-3.jpg
+DESCRIPTION:
+Datok brings a company's marketing data (Google Analytics 4, Search Console and more) into one model and reports spend, revenue, ROAS and channel performance. I built Ask Datok, the RAG chat that lets leaders ask questions in plain language:
+• Retrieves the relevant records from the workspace before answering
+• Answers grounded in the company's own synced data, not the model's guesses
+• Plain-language questions about spend, revenue, ROAS and channels
+• Chat built right into the reporting dashboard
+
+Stack: RAG, LLM APIs, embeddings, Next.js
+
+==================================================================
+5) PROJECT NAME: Leagun - Lead Generation Website
+INDUSTRY: Landscaping (or Marketing)
+DURATION: 7-30 days     COST: 800     STARTED: September 2025
+IMAGES: 5-leagun-cover.jpg, 5-leagun-mockup.jpg, 5-leagun-2.jpg, 5-leagun-3.jpg
+DESCRIPTION:
+Leagun Technologies helps US tree service, landscaping and lawn care companies book more jobs. I took their website from concept to launch:
+• Brand, logo and every page of the site
+• Growth Estimator: ad budget and job size in, projected jobs and revenue out
+• Lead form with SMS consent wording
+• Campaign case studies and the founder's story
+• On-page SEO, structured data and Google Search Console from day one
+• Pages load in under 2 seconds
+
+Stack: Next.js, React, SEO, Vercel
+
+==================================================================
+6) PROJECT NAME: Noor ul Quran - Quran Reading Web App
+INDUSTRY: Religion (or Education)
+DURATION: 7-30 days     COST: 400     STARTED: January 2026
+IMAGES: 6-noor-cover.jpg, 6-noor-2.jpg, 6-noor-mobile.jpg
+DESCRIPTION:
+A calm, fast web app to read, search and listen to the Holy Quran:
+• Browse by Surah (114), Juz (30), Page and Sajda
+• Multiple translations and audio recitations on every verse
+• Instant search across every verse
+• Light and dark reading modes
+• Font loading tuned for Arabic script performance
+
+Stack: Next.js, TypeScript, Tailwind CSS, Quran API
+
+==================================================================
+7) PROJECT NAME: MNSUAM Research Portal - University Dashboard
+INDUSTRY: Education
+DURATION: 1-3 months     COST: 600     STARTED: March 2026
+IMAGES: 7-mnsuam-cover.jpg, 7-mnsuam-2.jpg, 7-mnsuam-3.jpg
+DESCRIPTION:
+A peer-review and research dashboard for MNS University of Agriculture, Multan, bringing 153 faculty members, their projects and publications into one searchable portal:
+• Faculty, department and people search
+• Key metrics for faculty, projects, publications and supervision
+• Research analytics by department with six-year trends
+• Sections for ORIC and Central Labs
+• Role-based login for faculty and admins
+
+Stack: Next.js, TypeScript, Prisma, PostgreSQL
+
+==================================================================
+8) PROJECT NAME: TechEon - Agency Website
+INDUSTRY: Technology (or IT Services)
+DURATION: 7-30 days     COST: 500     STARTED: September 2025
+IMAGES: 8-techeon-cover.jpg, 8-techeon-mockup.jpg, 8-techeon-2.jpg, 8-techeon-3.jpg
+DESCRIPTION:
+The main website for TechEon Partners, a growth systems agency, built from scratch to turn visitors into strategy calls:
+• Services, solutions, industries, case work and insights pages
+• Fully responsive, conversion-focused design
+• On-page SEO and structured content
+• Scalable architecture for adding new service pages
+• Deployment and hosting owned end to end
+
+Stack: Next.js, React, Tailwind CSS, Vercel

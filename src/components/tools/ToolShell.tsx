@@ -86,8 +86,8 @@ export default function ToolShell({ tool, children, guideTitle, guidePoints }: T
 
       {/* Practical engineering guide (real value for search visitors + SEO depth) */}
       <section className="py-16 md:py-24" aria-labelledby="guide-heading">
-        <div className="wrap grid gap-12 lg:grid-cols-[0.95fr_1.35fr]">
-          <div>
+        <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)]">
+          <div className="min-w-0">
             <h2 id="guide-heading" className="text-[clamp(1.9rem,3.6vw,2.75rem)] leading-[1.04]">
               {guideTitle}
             </h2>
@@ -113,8 +113,8 @@ export default function ToolShell({ tool, children, guideTitle, guidePoints }: T
 
       {/* FAQs (matches FAQPage JSON-LD 1:1) */}
       <section className="border-t border-line bg-white py-16 md:py-24" aria-labelledby="faq-heading">
-        <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.4fr]">
-          <div>
+        <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)]">
+          <div className="min-w-0">
             <h2 id="faq-heading" className="text-[clamp(1.9rem,3.6vw,2.75rem)] leading-[1.04]">
               Common{" "}
               <span className="relative inline-block">

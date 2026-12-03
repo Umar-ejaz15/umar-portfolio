@@ -24,8 +24,8 @@ export default function Footer() {
   return (
     <footer className="border-t border-line bg-white">
       <div className="wrap py-16 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
-          <div>
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,2fr)]">
+          <div className="min-w-0">
             <Link href="/" className="group mb-5 inline-flex items-center gap-3">
               <Logo size={38} className="shrink-0 shadow-sm transition-transform duration-300 group-hover:-rotate-6" />
               <div className="leading-tight">

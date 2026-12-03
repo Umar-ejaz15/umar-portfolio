@@ -220,8 +220,8 @@ Sitemap: ${cleanBase}/sitemap.xml
       </div>
 
       {/* Form + Generated Output */}
-      <div className="grid gap-8 lg:grid-cols-[0.95fr_1.15fr] lg:items-start">
-        <div className="space-y-4 rounded-3xl border border-line bg-white p-6">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
+        <div className="min-w-0 space-y-4 rounded-3xl border border-line bg-white p-5 sm:p-6">
           <h2 className="text-xl font-semibold text-ink">Brand &amp; Site Details</h2>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -306,32 +306,32 @@ Sitemap: ${cleanBase}/sitemap.xml
             />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-4">
             <div>
-              <label htmlFor="gen-pages" className="mb-1 block font-mono text-[0.74rem] text-body">Key Pages (`path | label`)</label>
+              <label htmlFor="gen-pages" className="mb-1 block font-mono text-[0.74rem] text-body">Key Pages (path | label)</label>
               <textarea
                 id="gen-pages"
                 rows={4}
                 value={pages}
                 onChange={(e) => setPages(e.target.value)}
-                className="w-full rounded-xl border border-line bg-paper p-3 font-mono text-[0.78rem] text-ink focus:border-blue focus:outline-none"
+                className="w-full rounded-xl border border-line bg-paper p-3 font-mono text-[0.8rem] text-ink focus:border-blue focus:outline-none"
               />
             </div>
             <div>
               <label htmlFor="gen-socials" className="mb-1 block font-mono text-[0.74rem] text-body">Social / Authority URLs (one per line)</label>
               <textarea
                 id="gen-socials"
-                rows={4}
+                rows={3}
                 value={socials}
                 onChange={(e) => setSocials(e.target.value)}
-                className="w-full rounded-xl border border-line bg-paper p-3 font-mono text-[0.78rem] text-ink focus:border-blue focus:outline-none"
+                className="w-full rounded-xl border border-line bg-paper p-3 font-mono text-[0.8rem] text-ink focus:border-blue focus:outline-none"
               />
             </div>
           </div>
         </div>
 
         {/* Right: Output Code */}
-        <div className="rounded-3xl border border-line bg-white p-6 lg:sticky lg:top-24">
+        <div className="min-w-0 rounded-3xl border border-line bg-white p-5 sm:p-6 lg:sticky lg:top-24">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex gap-1 rounded-full bg-wash p-1 font-mono text-[0.74rem]">
               {([
@@ -369,7 +369,7 @@ Sitemap: ${cleanBase}/sitemap.xml
             </div>
           </div>
 
-          <pre className="mt-4 max-h-[30rem] overflow-auto rounded-2xl bg-ink p-5 font-mono text-[0.78rem] leading-relaxed text-white/90">
+          <pre className="mt-4 max-h-[34rem] w-full max-w-full overflow-x-auto overflow-y-auto whitespace-pre-wrap break-words rounded-2xl bg-ink p-5 font-mono text-[0.78rem] leading-relaxed text-white/90">
             {currentOutput}
           </pre>
 
