@@ -117,7 +117,14 @@ export function pageMeta({
   };
 }
 
-const sameAs = [profile.links.linkedin, profile.links.github];
+const sameAs = [
+  profile.links.linkedin,
+  profile.links.github,
+  profile.links.contra,
+  profile.links.wellfound,
+  profile.links.peerlist,
+  profile.links.guru,
+];
 
 /** Global structured data: Brand Logo, Person, WebSite, and ProfessionalService for SEO & GEO. */
 export function siteJsonLd() {
@@ -209,6 +216,7 @@ export function siteJsonLd() {
         "React Native Mobile App Development",
         "Speed & Technical SEO Audits",
       ],
+      sameAs,
     },
     {
       "@context": "https://schema.org",

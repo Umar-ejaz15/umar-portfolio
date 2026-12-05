@@ -99,9 +99,9 @@ function buildChunks(): RagChunk[] {
       `Education: ${profile.education.degree} at ${profile.education.school} (${profile.education.years}).`,
       `Track record: ${numbers.map((n) => `${n.value}${n.suffix} ${n.label}`).join(", ")}.`,
       `Skills: ${skills.map((s) => `${s.group} (${s.items.join(", ")})`).join(". ")}.`,
-      `Contact: website ${profile.links.website}, email ${profile.email}, LinkedIn ${profile.links.linkedin}, GitHub ${profile.links.github}.`,
+      `Contact: website ${profile.links.website}, email ${profile.email}, LinkedIn ${profile.links.linkedin}, GitHub ${profile.links.github}, Contra ${profile.links.contra}, Wellfound ${profile.links.wellfound}, Peerlist ${profile.links.peerlist}, Guru ${profile.links.guru}.`,
     ].join(" "),
-    keywords: ["umer", "about", "bio", "skills", "stack", "location", "education", "contact", "hire", "linkedin", "email", "github"],
+    keywords: ["umer", "about", "bio", "skills", "stack", "location", "education", "contact", "hire", "linkedin", "email", "github", "contra", "wellfound", "peerlist", "guru", "braintrust", "freelance"],
   });
 
   // 2. Dedicated AI Automations, Mobile & Desktop capabilities chunk

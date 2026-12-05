@@ -11,7 +11,7 @@ export function GET() {
     "",
     `> The complete text behind ${SITE_URL}. A shorter guide is at ${SITE_URL}/llms.txt.`,
     "",
-    `Contact: ${profile.email}, ${profile.links.linkedin}, ${profile.links.github}`,
+    `Contact: ${profile.email}, ${profile.links.linkedin}, ${profile.links.github}, ${profile.links.contra}, ${profile.links.wellfound}, ${profile.links.peerlist}, ${profile.links.guru}`,
     "",
     "# Experience",
     "",
