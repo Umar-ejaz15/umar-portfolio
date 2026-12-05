@@ -36,11 +36,14 @@ Adding it to `projects` in `src/data/site.ts` is enough: the page, metadata, OG 
 
 ## Before deploying
 
-1. Set `NEXT_PUBLIC_SITE_URL` to the real domain (no trailing slash) in Vercel → Project → Environment Variables. Canonical URLs, sitemap and OG URLs all use it.
-2. `npm run build` and check these exist in the output: `/sitemap.xml`, `/robots.txt`, `/opengraph-image`, `/work/<slug>/opengraph-image`.
-3. Validate structured data: paste a page URL into https://search.google.com/test/rich-results
-4. Preview share cards: https://www.opengraph.xyz
-5. Add the site to Google Search Console, verify the domain, submit `/sitemap.xml`.
+1. Set `NEXT_PUBLIC_SITE_URL` to the real domain (no trailing slash) in Vercel → Project → Environment Variables, e.g. `https://www.umerejaz.com`. Canonical URLs, sitemap, JSON-LD, and OG URLs all use it.
+2. Set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in Vercel Environment Variables to verify your property automatically in Google Search Console (and optionally `NEXT_PUBLIC_BING_SITE_VERIFICATION` for Bing Webmaster Tools).
+3. `npm run build` (or `npx next build --webpack` on Windows) and verify: `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/opengraph-image`, `/tools`, and `/work/<slug>/opengraph-image`.
+4. Validate structured data in Google Rich Results Test (`https://search.google.com/test/rich-results`) on `/`, `/pricing`, `/contact`, `/tools/seo-geo-checker`, and a `/work/[slug]` page.
+5. In Google Search Console:
+   - Submit `https://www.umerejaz.com/sitemap.xml` under **Indexing → Sitemaps**.
+   - Use **URL Inspection** to test live rendering and request indexing on `/`, `/work`, `/pricing`, `/services`, `/tools`, and all 4 `/tools/*` routes.
+   - Monitor **Page Indexing**, **Performance**, **Core Web Vitals**, and **Rich Results (FAQ / Breadcrumbs / Software / Profile)** reports weekly.
 
 ## Audit checklist (run on request)
 

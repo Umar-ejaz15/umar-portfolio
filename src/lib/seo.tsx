@@ -216,9 +216,39 @@ export function siteJsonLd() {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: "Umer Ejaz | Next.js, SaaS & AI Automation Developer",
+      description: DEFAULT_DESCRIPTION,
       inLanguage: "en",
       publisher: { "@id": `${SITE_URL}/#person` },
     },
+  ];
+}
+
+/** ContactPage + FAQPage + BreadcrumbList JSON-LD for /contact. */
+export function contactPageJsonLd(faqs: { q: string; a: string }[]) {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "@id": `${SITE_URL}/contact#page`,
+      url: `${SITE_URL}/contact`,
+      name: "Contact & Hire Umer Ejaz",
+      description:
+        "Hire Umer Ejaz for a Next.js website, SaaS product, AI automation, online store, or a speed and SEO audit.",
+      mainEntity: { "@id": `${SITE_URL}/#person` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: f.a,
+        },
+      })),
+    },
+    breadcrumbJsonLd("Contact", "/contact"),
   ];
 }
 

@@ -10,7 +10,7 @@ export default function BootGate({ children, className = "" }: { children: React
   const phase = useBootPhase();
   const on = phase !== "loading";
   return (
-    <div key={on ? "on" : "off"} className={`${className} ${on ? "" : "invisible"}`}>
+    <div key={on ? "on" : "off"} className={className}>
       {children}
     </div>
   );

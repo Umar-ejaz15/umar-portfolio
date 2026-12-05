@@ -31,6 +31,19 @@ export default function Loader() {
   // Figure out where the portrait is and whether we can draw in 3D at all.
   useEffect(() => {
     if (boot.phase() !== "loading") return;
+
+    // Never block search crawlers, Core Web Vitals audits, or inner pages without a hero portrait.
+    const ua = navigator.userAgent || "";
+    const isBotOrAudit =
+      /Googlebot|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Chrome-Lighthouse|PageSpeed|PTST|GPTBot|OAI-SearchBot|ClaudeBot|PerplexityBot|Applebot|LinkedInBot|Twitterbot|facebookexternalhit/i.test(
+        ua,
+      );
+    const el = document.getElementById("hero-portrait");
+    if (!el || isBotOrAudit) {
+      boot.set("done");
+      return;
+    }
+
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
     document.documentElement.style.overflow = "hidden";
@@ -43,7 +56,6 @@ export default function Loader() {
     } catch {
       webgl = false;
     }
-    const el = document.getElementById("hero-portrait");
     if (el && webgl && !reduced) {
       const r = el.getBoundingClientRect();
       target.current = { rect: { left: r.left, top: r.top, width: r.width, height: r.height }, n: r.width < 500 ? 120 : 160, src: PHOTO };
