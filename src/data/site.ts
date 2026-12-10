@@ -21,6 +21,8 @@ export const profile = {
     wellfound: "https://wellfound.com/u/umar-ejaz-2",
     peerlist: "https://peerlist.io/umerejazdev",
     guru: "https://www.guru.com/freelancers/umer-ejaz-dev",
+    arc: "https://arc.dev/@umerejaz",
+    upwork: "https://www.upwork.com/freelancers/~014294207fbabf4838",
     oldPortfolio: "https://umarmernstack.vercel.app",
   },
   followers: "10,400+",

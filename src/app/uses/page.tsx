@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMeta, JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { CtaBand } from "@/components/Bits";
 import { Keycaps } from "@/components/Toys";
@@ -22,7 +23,7 @@ export default function UsesPage() {
         <div className="wrap grid min-h-[70svh] items-center gap-10 py-16 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <h1 className="text-[clamp(3rem,8vw,6.25rem)] leading-[0.92]"><SplitWords text="What I use" inView={false} /></h1>
-            <Reveal delay={0.2}><p className="copy mt-6">The tools behind every project on this site. Throw the keys around while you read.</p></Reveal>
+            <Reveal immediate><p className="copy mt-6">The tools behind every project on this site. Throw the keys around while you read.</p></Reveal>
           </div>
           <div className="h-[320px] overflow-hidden rounded-3xl border border-line bg-white sm:h-[420px]">
             <Keycaps labels={keys} />
@@ -44,6 +45,16 @@ export default function UsesPage() {
               </Stagger>
             </div>
           ))}
+        </div>
+        <div className="wrap mt-16 border-t border-line pt-12">
+          <h2 className="text-2xl font-semibold">How I pick a stack for client builds</h2>
+          <p className="copy mt-4">
+            Every choice above is optimized for shipping reliable products without maintenance drag. For marketing sites, SaaS products,
+            and e-commerce stores, Next.js with TypeScript and PostgreSQL or MongoDB gives fast initial HTML, predictable Core Web Vitals,
+            and straightforward handoff to in-house teams. See how these tools come together in{" "}
+            <Link href="/work" prefetch={false} className="mlink">shipped case studies</Link> or explore{" "}
+            <Link href="/services" prefetch={false} className="mlink">development and SEO services</Link>.
+          </p>
         </div>
       </section>
       <CtaBand />

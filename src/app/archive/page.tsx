@@ -29,7 +29,7 @@ export default function ArchivePage() {
           <Stagger as="ul" className="mt-10 grid gap-x-10 gap-y-14 md:grid-cols-2">
             {earlier.map((p) => (
               <StaggerItem key={p.slug}>
-                <Link href={`/work/${p.slug}`} className="group block">
+                <Link href={`/work/${p.slug}`} prefetch={false} className="group block">
                   <DeviceCard slug={p.slug} name={p.name} sizes="(min-width: 768px) 40rem, 100vw" />
                   <div className="mt-5 flex items-baseline justify-between gap-4">
                     <h3 className="text-2xl transition-colors group-hover:text-blue md:text-[1.7rem]">{p.name}</h3>

@@ -19,7 +19,7 @@ export function PageHead({
       <div className={`wrap grid items-center gap-8 py-16 md:py-20 ${visual ? "lg:grid-cols-[1fr_1.1fr] lg:py-12" : ""}`}>
         <div>
           <h1 className="display">{typeof title === "string" ? <SplitWords text={title} inView={false} /> : title}</h1>
-          <Reveal delay={0.2}>
+          <Reveal immediate>
             <p className="copy mt-6">{lede}</p>
             {children}
           </Reveal>

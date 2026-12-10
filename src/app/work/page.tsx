@@ -19,6 +19,7 @@ export const metadata: Metadata = pageMeta({
 
 export default function WorkPage() {
   const featured = projects.filter((p) => p.featured);
+  const archived = projects.filter((p) => !p.featured);
   const count = (c: string) => featured.filter((p) => p.category === c).length;
   const kinds = [
     { label: "Client sites", n: count("Client work"), note: "Agencies, a university, a YouTube creator" },
@@ -38,13 +39,13 @@ export default function WorkPage() {
               <SplitWords text="Shipped" inView={false} />{" "}
               <span className="serif-accent text-[1.06em] text-blue">projects</span>
             </h1>
-            <Reveal delay={0.2}>
+            <Reveal immediate>
               <p className="copy mt-6">
                 Platforms, SaaS products, dashboards and online stores. Every one is live, and every one has its own page with HD
                 screenshots, a phone view and how it was built.
               </p>
               <p className="mt-6 font-mono text-[0.85rem] text-body">
-                Older work lives in the <Link href="/archive" className="mlink">archive</Link>.
+                Older work lives in the <Link href="/archive" prefetch={false} className="mlink">archive</Link>.
               </p>
             </Reveal>
           </div>
@@ -69,6 +70,36 @@ export default function WorkPage() {
       <section className="py-16 md:py-24">
         <div className="wrap">
           <WorkGrid projects={featured} />
+        </div>
+      </section>
+
+      <section className="border-t border-line py-14 md:py-20" aria-labelledby="more-projects">
+        <div className="wrap">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <div>
+              <h2 id="more-projects" className="text-2xl font-semibold md:text-3xl">More shipped builds &amp; earlier case studies</h2>
+              <p className="mt-2 font-mono text-[0.84rem] text-body">
+                Client websites, AI experiments, dashboards and stores also documented in the <Link href="/archive" prefetch={false} className="mlink">full archive</Link>.
+              </p>
+            </div>
+          </div>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {archived.map((p) => (
+              <li key={p.slug}>
+                <Link
+                  href={`/work/${p.slug}`}
+                  prefetch={false}
+                  className="group flex items-baseline justify-between gap-3 rounded-2xl border border-line bg-white px-5 py-4 transition-colors hover:border-blue/40 hover:bg-wash"
+                >
+                  <span className="min-w-0">
+                    <span className="block font-semibold text-ink group-hover:text-blue">{p.name}</span>
+                    <span className="mt-0.5 block truncate font-mono text-[0.76rem] text-body">{p.tagline}</span>
+                  </span>
+                  <span className="shrink-0 font-mono text-[0.72rem] text-faint">{p.year}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

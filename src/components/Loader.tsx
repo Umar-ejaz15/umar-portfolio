@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { boot, useBootPhase } from "@/lib/boot";
 import { Logo } from "./Logo";
@@ -19,6 +20,8 @@ const LINES = ["Compiling pixels", "Warming up the GPU", "Waking the rubber duck
  * then flies into the hero and becomes the portrait.
  */
 export default function Loader() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const phase = useBootPhase();
   const [pct, setPct] = useState(0);
   const [line, setLine] = useState(0);
@@ -31,6 +34,11 @@ export default function Loader() {
   // Figure out where the portrait is and whether we can draw in 3D at all.
   useEffect(() => {
     if (boot.phase() !== "loading") return;
+
+    if (!isHome) {
+      boot.set("done");
+      return;
+    }
 
     // Never block search crawlers, Core Web Vitals audits, or inner pages without a hero portrait.
     const ua = navigator.userAgent || "";
@@ -126,7 +134,7 @@ export default function Loader() {
       cancelAnimationFrame(raf);
       window.clearInterval(lines);
     };
-  }, []);
+  }, [isHome]);
 
   // Start of the hand-off: re-measure the portrait (fonts may have moved it).
   useEffect(() => {
@@ -150,11 +158,11 @@ export default function Loader() {
   const onReady = useCallback(() => setSceneReady(true), []);
   const onEnd = useCallback(() => boot.set("done"), []);
 
-  if (phase === "done") return null;
+  if (!isHome || phase === "done") return null;
   const leaving = phase === "morph";
 
   return (
-    <div id="boot-loader" className="fixed inset-0 z-[200]" style={{ pointerEvents: leaving ? "none" : "auto" }} role="status" aria-live="polite" aria-label={`Loading, ${pct} percent`}>
+    <div id="boot-loader" data-nosnippet className="fixed inset-0 z-[200]" style={{ pointerEvents: leaving ? "none" : "auto" }} role="status" aria-live="polite" aria-label={`Loading, ${pct} percent`}>
       {/* the page shows through as soon as the robot takes off */}
       <div className="dots absolute inset-0 bg-paper transition-opacity duration-700 ease-out" style={{ opacity: leaving ? 0 : 1 }} />
       {scene === "3d" && targetState !== undefined && (

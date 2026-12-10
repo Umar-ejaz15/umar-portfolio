@@ -6,7 +6,6 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Loader from "@/components/Loader";
-import { preload } from "react-dom";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import { ScrollProgress } from "@/components/motion/Fx";
 import CursorGlow from "@/components/motion/CursorGlow";
@@ -59,8 +58,6 @@ export const viewport: Viewport = { themeColor: "#f9fafd" };
 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // the hero portrait is the first thing the loader needs
-  preload("/tex/events/profile-photo.webp", { as: "image", fetchPriority: "high" });
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${instrumentSerif.variable}`}>
       <body>

@@ -62,7 +62,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const p = projects[i];
   const prev = projects[(i - 1 + projects.length) % projects.length];
   const next = projects[(i + 1) % projects.length];
-  const related = projects.filter((x) => x.slug !== p.slug && x.category === p.category && x.featured).slice(0, 3);
+  const sameCategory = projects.filter((x) => x.slug !== p.slug && x.category === p.category);
+  const start = sameCategory.length > 0 ? i % sameCategory.length : 0;
+  const related = [
+    ...sameCategory.slice(start),
+    ...sameCategory.slice(0, start),
+  ].slice(0, 3);
   const host = p.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
   const g = gallery[p.slug] ?? { desktop: [], mobile: [] };
   const items = [
@@ -96,9 +101,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <header className="dots border-b border-line">
         <div className="wrap grid min-h-[calc(100svh-4rem)] items-center gap-8 py-12 lg:grid-cols-[1fr_1.15fr] lg:py-8">
           <div>
-            <Reveal y={10}>
+            <Reveal immediate>
               <nav aria-label="Breadcrumb" className="font-mono text-[0.8rem] text-body">
-                <Link href="/work" className="hover:text-blue">Projects</Link>
+                <Link href="/work" prefetch={false} className="hover:text-blue">Projects</Link>
                 <span className="px-2 text-faint">/</span>
                 <span className="text-ink">{p.name}</span>
               </nav>
@@ -106,7 +111,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <h1 className="mt-5 text-[clamp(2.6rem,10vw,4.75rem)] lg:text-[clamp(2.75rem,min(6.5vw,11svh),5.5rem)] leading-[0.95]">
               <SplitWords text={p.name} inView={false} delay={0.05} />
             </h1>
-            <Reveal delay={0.25}>
+            <Reveal immediate>
               <p className="copy mt-5">{p.tagline}</p>
               <ul className="mt-6 flex flex-wrap gap-2">
                 <li className="rounded-full bg-yellow px-3 py-1 font-mono text-[0.75rem] font-semibold">{p.category}</li>
@@ -166,7 +171,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:items-center">
           <div>
             <h2 id="stack" className="h2"><SplitWords text="Built with" /></h2>
-            <Reveal><p className="copy mt-4">Click a key to throw it. Here is what each one does in {p.name}:</p></Reveal>
+            <Reveal>
+              <p className="copy mt-4">
+                {p.name} is a {p.category.toLowerCase()} build shipped in {p.year}{p.client ? ` for ${p.client}` : " as an independent product"}, deployed live at {host} using {p.stack.join(", ")}.
+                The architecture prioritizes fast mobile rendering, clean semantic markup, structured metadata, and straightforward handoff so every core user flow stays reliable in production and discoverable in search.
+              </p>
+              <p className="mt-3 font-mono text-[0.82rem] text-body">Click any keycap to throw it, or review what each layer handles in {p.name}:</p>
+            </Reveal>
             <Stagger as="div" className="mt-8 divide-y divide-line border-y border-line">
               {p.stack.map((s) => (
                 <StaggerItem as="div" key={s} className="grid grid-cols-[8.5rem_1fr] gap-4 py-3.5 font-mono text-[0.84rem]">
@@ -220,7 +231,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <Stagger as="ul" className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r) => (
                 <StaggerItem key={r.slug}>
-                  <Link href={`/work/${r.slug}`} className="group block">
+                  <Link href={`/work/${r.slug}`} prefetch={false} className="group block">
                     <div className="transition-transform duration-500 group-hover:-translate-y-1"><Shot src={r.image} alt={`${r.name} home page`} url={r.url} sizes="(min-width: 768px) 24rem, 100vw" /></div>
                     <h3 className="mt-4 text-xl group-hover:text-blue">{r.name}</h3>
                     <p className="font-mono text-[0.8rem] text-body">{r.tagline}</p>
@@ -234,12 +245,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {/* Prev / next */}
       <nav aria-label="More projects" className="grid bg-ink text-white md:grid-cols-2">
-        <Link href={`/work/${prev.slug}`} className="group border-b border-white/10 p-8 md:border-b-0 md:border-r md:p-14">
+        <Link href={`/work/${prev.slug}`} prefetch={false} className="group border-b border-white/10 p-8 md:border-b-0 md:border-r md:p-14">
           <p className="font-mono text-[0.8rem] text-white/50">Previous project</p>
           <p className="mt-3 text-[clamp(1.8rem,4vw,3.25rem)] font-semibold leading-none tracking-[-0.04em] transition-colors group-hover:text-yellow">{prev.name}</p>
           <p className="mt-2 font-mono text-[0.8rem] text-white/55">{prev.tagline}</p>
         </Link>
-        <Link href={`/work/${next.slug}`} className="group p-8 md:p-14 md:text-right">
+        <Link href={`/work/${next.slug}`} prefetch={false} className="group p-8 md:p-14 md:text-right">
           <p className="font-mono text-[0.8rem] text-white/50">Next project</p>
           <p className="mt-3 text-[clamp(1.8rem,4vw,3.25rem)] font-semibold leading-none tracking-[-0.04em] transition-colors group-hover:text-yellow">{next.name}</p>
           <p className="mt-2 font-mono text-[0.8rem] text-white/55">{next.tagline}</p>

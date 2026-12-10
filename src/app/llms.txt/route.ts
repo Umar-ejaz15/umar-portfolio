@@ -32,6 +32,8 @@ export function GET() {
     `- Wellfound (startup remote & contract profile): ${profile.links.wellfound}`,
     `- Peerlist (verified builder profile): ${profile.links.peerlist}`,
     `- Guru (freelance services): ${profile.links.guru}`,
+    `- Arc.dev (remote software engineer profile): ${profile.links.arc}`,
+    `- Upwork (verified freelancer profile): ${profile.links.upwork}`,
     `- Education: ${profile.education.degree}, ${profile.education.school} (${profile.education.years})`,
     `- Current roles: ${profile.now.map((n) => `${n.title} at ${n.org}`).join("; ")}`,
     `- Proof: ${numbers.map((n) => `${n.value}${n.suffix} ${n.label}`).join(", ")}`,

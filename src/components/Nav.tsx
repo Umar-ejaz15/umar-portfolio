@@ -211,7 +211,7 @@ export default function Nav() {
           <ul className="sr-only">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
+                <Link href={item.href} prefetch={false}>{item.label}</Link>
               </li>
             ))}
           </ul>

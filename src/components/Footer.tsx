@@ -46,7 +46,7 @@ export default function Footer() {
                 <p className="font-mono text-[0.78rem] text-faint">{c.title}</p>
                 <ul className="mt-4 grid gap-2.5 font-mono text-[0.86rem]">
                   {c.links.map(([href, label]) => (
-                    <li key={href}><Link href={href} className="navlink text-ink hover:text-blue">{label}</Link></li>
+                    <li key={href}><Link href={href} prefetch={false} className="navlink text-ink hover:text-blue">{label}</Link></li>
                   ))}
                 </ul>
               </div>
@@ -55,7 +55,7 @@ export default function Footer() {
               <p className="font-mono text-[0.78rem] text-faint">Recent work</p>
               <ul className="mt-4 grid gap-2.5 font-mono text-[0.86rem]">
                 {recent.map((p) => (
-                  <li key={p.slug}><Link href={`/work/${p.slug}`} className="navlink text-ink hover:text-blue">{p.name}</Link></li>
+                  <li key={p.slug}><Link href={`/work/${p.slug}`} prefetch={false} className="navlink text-ink hover:text-blue">{p.name}</Link></li>
                 ))}
               </ul>
             </div>
@@ -77,8 +77,8 @@ export default function Footer() {
             <span>© 2026 Umer Ejaz. Built with Next.js, Three.js and too much chai.</span>
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            <Link href="/legal" className="hover:text-blue">Privacy &amp; Terms</Link>
-            <Link href="/colophon" className="hover:text-blue">Colophon</Link>
+            <Link href="/legal" prefetch={false} className="hover:text-blue">Privacy &amp; Terms</Link>
+            <Link href="/colophon" prefetch={false} className="hover:text-blue">Colophon</Link>
             <p className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-[#28c26a]" aria-hidden="true" />All systems operational</p>
           </div>
         </div>

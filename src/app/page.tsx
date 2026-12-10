@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { CtaBand } from "@/components/Bits";
 import { ArrowDown, Scribble } from "@/components/Icons";
 import { Logo } from "@/components/Logo";
@@ -16,6 +17,7 @@ import { JourneyStory } from "@/components/sections/StoryBlocks";
 import { numbers, projects, stackFlat, wins } from "@/data/site";
 
 export default function Home() {
+  preload("/tex/events/profile-photo.webp", { as: "image", fetchPriority: "high" });
   const featured = projects.filter((p) => p.featured);
   const bySlug = (s: string) => featured.find((p) => p.slug === s)!;
   const picks = ["vieromind", "datok", "eplie", "zp-battle-zone", "leagun", "slidy"].map(bySlug);

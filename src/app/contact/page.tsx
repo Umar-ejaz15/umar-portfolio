@@ -57,7 +57,7 @@ export default function ContactPage() {
             Tell me what you&apos;re building, or send your URL with the word &ldquo;audit&rdquo;. The fastest way to reach me is a
             LinkedIn message or direct email.
           </p>
-          <Reveal delay={0.2} className="mt-9 flex flex-wrap gap-3">
+          <Reveal immediate className="mt-9 flex flex-wrap gap-3">
             <HoverToy name="plane"><Magnetic><a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-blue">
               <LinkedInIcon /> MESSAGE ON LINKEDIN
             </a></Magnetic></HoverToy>

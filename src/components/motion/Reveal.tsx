@@ -12,22 +12,24 @@ export function Reveal({
   y = 26,
   className = "",
   as = "div",
+  immediate = false,
 }: {
   children: React.ReactNode;
   delay?: number;
   y?: number;
   className?: string;
   as?: "div" | "li" | "section" | "p" | "span";
+  immediate?: boolean;
 }) {
   const reduce = useReducedMotion();
   const M = motion[as];
   return (
     <M
       className={className}
-      style={reduce ? undefined : { transformPerspective: 1200 }}
-      initial={reduce ? false : { opacity: 0, y, rotateX: 8, scale: 0.985 }}
+      style={reduce || immediate ? undefined : { transformPerspective: 1200 }}
+      initial={reduce || immediate ? false : { opacity: 0, y, rotateX: 8, scale: 0.985 }}
       whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.78, ease, delay }}
     >
       {children}
@@ -44,7 +46,7 @@ export function Stagger({ children, className = "", gap = 0.075, as = "ul" }: { 
       className={className}
       initial={reduce ? false : "hide"}
       whileInView="show"
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      viewport={{ once: true, amount: "some" }}
       variants={{ show: { transition: { staggerChildren: gap } } }}
     >
       {Children.map(children, (c) => c)}

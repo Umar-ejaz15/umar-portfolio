@@ -124,6 +124,8 @@ const sameAs = [
   profile.links.wellfound,
   profile.links.peerlist,
   profile.links.guru,
+  profile.links.arc,
+  profile.links.upwork,
 ];
 
 /** Global structured data: Brand Logo, Person, WebSite, and ProfessionalService for SEO & GEO. */
@@ -339,7 +341,6 @@ export function pricingJsonLd() {
 
 /** CollectionPage + ItemList JSON-LD for /work. */
 export function workJsonLd() {
-  const featured = projects.filter((p) => p.featured);
   return [
     {
       "@context": "https://schema.org",
@@ -349,8 +350,8 @@ export function workJsonLd() {
       about: { "@id": `${SITE_URL}/#person` },
       mainEntity: {
         "@type": "ItemList",
-        numberOfItems: featured.length,
-        itemListElement: featured.map((p, idx) => ({
+        numberOfItems: projects.length,
+        itemListElement: projects.map((p, idx) => ({
           "@type": "ListItem",
           position: idx + 1,
           name: p.name,

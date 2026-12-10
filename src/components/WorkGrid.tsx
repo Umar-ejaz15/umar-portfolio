@@ -39,19 +39,19 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
 
       <motion.ul layout className="mt-12 grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2 md:gap-x-10">
         <AnimatePresence mode="popLayout">
-          {shown.map((p) => (
+          {shown.map((p, idx) => (
             <motion.li
               layout
               key={p.slug}
               className="min-w-0"
-              style={{ transformPerspective: 1200 }}
-              initial={{ opacity: 0, y: 28, rotateX: 8, scale: 0.97 }}
+              style={idx < 2 ? undefined : { transformPerspective: 1200 }}
+              initial={idx < 2 ? false : { opacity: 0, y: 24, rotateX: 6, scale: 0.98 }}
               whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-              viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+              viewport={{ once: true, amount: "some" }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             >
-              <Link href={`/work/${p.slug}`} className="group block">
+              <Link href={`/work/${p.slug}`} prefetch={false} className="group block">
                 <Tilt className="rounded-3xl" max={6}>
                   <DeviceCard slug={p.slug} name={p.name} sizes="(min-width: 768px) 40rem, 100vw" />
                 </Tilt>
